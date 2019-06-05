@@ -5,7 +5,7 @@ To make sure this is working, open your python3 interpreter and try to do the fo
 from AaronTools.geometry import Geometry
 </pre>
 
-==Loading and modifying a Geometry object==
+==Loading Geometry object==
 A Geometry object can be read from many file types. The following example is for reading from an xyz file found in the current directory and printing the center of mass for heavy atoms:
 <pre>
 from AaronTools.geometry import Geometry
