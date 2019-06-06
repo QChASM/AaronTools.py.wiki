@@ -15,7 +15,7 @@ print(geom.COM(heavy_only=True, mass_weight=True))
 </pre>
 
 ==Getting help==
-Documentation can be read by using the pydoc command (see <code>pydoc --help</code>).
+Documentation can be read in a man-page like fashion by using the pydoc command (see <code>pydoc --help</code>).
 For all help available for a module:
  pydoc AaronTools.fileIO
 For help with a specific class (eg: Geometry object)
