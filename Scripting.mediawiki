@@ -24,3 +24,7 @@ Or for a specific method:
  pydoc AaronTools.geometry.Geometry.RMSD
 Help can also be opened in a web-browser for more user-friendly navigation:
  pydoc -b
+Finally, help can be accessed from within the python interpreter:
+ $ python3
+ > from AaronTools.geometry import Geometry
+ > help(Geometry)
