@@ -1,0 +1,133 @@
+= Getting Started =
+
+The available flags for any of the command line scripts can be determined by running the script with the <code>-h</code> flag:
+
+<pre>
+$> printFreqBild.py -h
+usage: printFreqBild.py [-h] [-m MODE_STR] [-s SCALE] [-r]
+                        [-c COLOR [COLOR ...]]
+                        input_file
+
+print Chimera bild file with vectors for the specified normal modes to std out
+
+positional arguments:
+  input_file            a frequency output
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -m MODE_STR, --mode MODE_STR
+                        mode(s) to print (1-index) default is to print all
+                        imaginary modes separately; comma (,) delimited modes
+                        will be printed separately; plus (+) delimited modes
+                        will be combined
+  -s SCALE, --scale SCALE
+                        scale the longest vector to be this many Angstroms
+                        long ; default is 1.5 ; may be delimited in accordance
+                        with the --mode option
+  -r, --remove-mass     remove mass-weighting from normal modes
+  -c COLOR [COLOR ...], --color COLOR [COLOR ...]
+                        color of vectors
+$>
+</pre>
+
+For reference, these 'help' messages are duplicated here, along with more details on how each script can be used and subtle details that might be relevant.
+
+= Geometry Analysis =
+
+Below are command line scripts related to analyzing one or more structures.
+
+== interpolate ==
+
+=== description and potential use cases ===
+<code>interpolate.py</code> can be used to interpolate a structure or energy between two or more input geometries. In order to interpolate energies, the input structures must be completed Gaussian output files. If an input file is marked as incomplete (as is the case for .xyz files), the input structure will be ignored. This can be overridden with the <code>-u</code> flag, but then the interpolated energies will be nonsense. 
+
+A number of interpolated structures can be printed:
+<pre>
+$> interpolate.py min0.log ts1.log min1.log -n 51
+</pre>
+The output structures could then be loaded into a trajectory visualizer (''e.g.'' UCSF Chimera) to make an animation. The user can also request for the script to numerically search for local maxima and minima.
+
+=== command line flags ===
+One of the following flags must be used in order for <code>interpolate.py</code> to be productive: <code>-n</code>, <code>-e</code>, <code>-min</code>, <code>-max</code>, <code>-t</code>
+
+<pre>
+usage: interpolate.py [-h] [-n N_STRUC] [-max] [-min] [-e] [-o OUTFILE] [-u]
+                      [-t SPECIFIC_TS [SPECIFIC_TS ...]] [-q FREQ_FILE]
+                      [infile [infile ...]]
+
+interpolate between input structures
+
+positional arguments:
+  infile                one or more input coordinate files
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n N_STRUC, --print-nstruc N_STRUC
+                        number of interpolated structures to print
+  -max, --print-maxima  print coordinates for potential energy maxima instead
+                        of a fixed number of structures
+  -min, --print-minima  print coordinates for potential energy minima instead
+                        of a fixed number of structures
+  -e, --print-energy    print energy and energy derivative instead of
+                        structures (use with --print-nstruc)
+  -o OUTFILE, --output-destination OUTFILE
+                        output destination (default: traj-&i.xyz for
+                        structures) - "&i" will be replaced with zero-padded
+                        numbers
+  -u, --use-unfinished  use unfinished geometries (e.g. optimization still
+                        running)
+  -t SPECIFIC_TS [SPECIFIC_TS ...], --print-ts SPECIFIC_TS [SPECIFIC_TS ...]
+                        space-separated list of t values, at which to print
+                        structures {t| 0 <= t <= 1}
+  -q FREQ_FILE, --use-normal-modes FREQ_FILE
+                        use normal mode displacements from specified file for
+                        interpolation coordinates
+</pre>
+
+=== more details ===
+The interpolation algorithm does cubic splines interpolation between input structures. In order to solve for these polynomials exactly, two additional constraints are assumed: the 1<sup>st</sup> derivative of each coordinate is zero at t=0 and at t=1 (''i.e.'' the first and last input structures are assumed to be stationary points). 
+
+The overall interpolation is valid on the domain 0 <= t <= 1. This cubic splines function can be thought of as a set of cubic functions that are each valid on the region between two neighboring input structures. Input t values are mapped to inputs for the appropriate cubic function based on how much the coordinates change between two neighboring input structures. 
+
+= Thermal Data and Frequencies =
+
+Below are command line scripts relating to thermal corrections and normal vibrational modes.
+
+== printFreqBild ==
+=== description and potential use cases ===
+<code>printFreqBild.py</code> prints a Chimera BILD file that depicts the normal mode displacements for any specified vibrational modes. By default, BILD files for all imaginary modes are printed. The default color for the displacement vectors is green. 
+
+The BILD file can be loaded into UCSF Chimera alongside the molecule to show how the atoms are moving in, for example, a transition state structure's imaginary mode.
+
+=== command line flags ===
+<pre>
+usage: printFreqBild.py [-h] [-m MODE_STR] [-s SCALE] [-r]
+                        [-c COLOR [COLOR ...]]
+                        input file
+
+print Chimera bild file with vectors for the specified normal modes to std out
+
+positional arguments:
+  input file            a frequency output
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -m MODE_STR, --mode MODE_STR
+                        mode(s) to print (1-index) default is to print all
+                        imaginary modes separately; comma (,) delimited modes
+                        will be printed separately; plus (+) delimited modes
+                        will be combined
+  -s SCALE, --scale SCALE
+                        scale the longest vector to be this many Angstroms
+                        long ; default is 1.5 ; may be delimited in accordance
+                        with the --mode option
+  -r, --remove-mass     remove mass-weighting from normal modes
+  -c COLOR [COLOR ...], --color COLOR [COLOR ...]
+                        color of vectors
+</pre>
+
+=== more details ===
+
+Vectors shorter than 0.1 Å are not printed. 
+
+Gaussian prints normal mode displacements relative to the "standard orientation" and not the "input orientation" unless the 'nosymm' keyword is used. It is recommended to grab the "standard orientation" coordinates instead of using nosymm. 
