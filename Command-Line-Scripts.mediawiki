@@ -333,7 +333,6 @@ When given a SMILES for the substituent, the substituent atom that connects to y
 
 Substituents generated from IUPAC names or SMILES may have structural defects. The structures are retrieved from https://cactus.nci.nih.gov/chemical/structure. 
 
-Atoms are usually reordered after running <code>substitute.py</code>. 
 
 = Thermal Data and Frequencies =
 
