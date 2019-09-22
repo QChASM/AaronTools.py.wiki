@@ -37,7 +37,6 @@ For reference, these 'help' messages are duplicated here, along with more detail
 Below are command line scripts related to analyzing one or more structures.
 
 == angle ==
-=== description and potential use cases ===
 <code>angle.py</code> can measure, modify, or set the angle defined by three atoms. Measuring will result in the angle being printed to output. When an angle is modified or set, the new structure will be printed to output. Multiple angles can be measured, modified, or set, or any combination of these, at once. 
 
 === command line flags ===
@@ -71,7 +70,6 @@ optional arguments:
 The order of operations is set, then modify, then measure. 
 
 == bond ==
-=== description and potential use cases ===
 <code>bond.py</code> can measure, modify, or set the distance between two atoms. Measuring will result in the distance being printed to output. When a bond is modified or set, the new structure will be printed to output. Multiple distances can be measured, modified, or set, or any combination of these, at once. 
 === command line flags ===
 <pre>
@@ -103,7 +101,6 @@ optional arguments:
 The order of operations is set, then modify, then measure. 
 
 == dihedral ==
-=== description and potential use cases ===
 <code>dihedral.py</code> can measure, modify, or set the torsional angle defined by a set of four atoms (i-j-k-l). Measuring will result in the angle being printed to output. When a dihedral is modified or set, the new structure will be printed to output. Multiple dihedrals can be measured, modified, or set, or any combination of these, at once. 
 === command line flags ===
 <pre>
@@ -137,7 +134,6 @@ optional arguments:
 The order of operations is set, then modify, then measure. 
 
 == printXYZ ==
-=== description and potential use cases ===
 <code>printXYZ.py</code> grabs a molecular structure from a file and prints the structure in XYZ format. 
 === command line flags ===
 <pre>
@@ -161,7 +157,6 @@ optional arguments:
 </pre>
 
 == rmsd_align ==
-=== description and potential use cases ===
 <code>rmsd_align.py</code> aligns structures to a reference. The file is written in XYZ format with the RMSD in the comment line. 
 === command line flags ===
 <pre>
@@ -194,7 +189,6 @@ optional arguments:
 </pre>
 
 == translate ==
-=== description and potential use cases ===
 <code>translate.py</code> moves a molecule or fragment in a structure. By default, the input structure's center of mass is moved to the origin. 
 === command line flags ===
 <pre>
@@ -236,7 +230,6 @@ optional arguments:
 </pre>
 
 == interpolate ==
-=== description and potential use cases ===
 <code>interpolate.py</code> can be used to interpolate a structure or energy between two or more input geometries. In order to interpolate energies, the input structures must be completed Gaussian output files. If an input file is marked as incomplete (as is the case for .xyz files), the input structure will be ignored. This can be overridden with the <code>-u</code> flag, but then the interpolated energies will be nonsense. 
 
 A number of interpolated structures can be printed:
@@ -288,7 +281,6 @@ The overall interpolation is valid on the domain 0 <= t <= 1. This cubic splines
 Below are scripts that can be used to change one molecule into another.
 
 == substitute ==
-=== description and potential use cases ===
 <code>substitute.py</code> swaps substituents on a structure for new ones, and can also change the element of a particular atom. 
 
 Substituent names can be specified in several formats:
@@ -333,17 +325,49 @@ When given a SMILES for the substituent, the substituent atom that connects to y
 
 Substituents generated from IUPAC names or SMILES may have structural defects. The structures are retrieved from https://cactus.nci.nih.gov/chemical/structure. 
 
+== close_ring ==
+<code>close_ring.py</code> can close an incomplete ring. The selected atoms should be the ends of the ring you'd like to complete. 
+
+=== command line flags ===
+<pre>
+usage: close_ring.py [-h] [-if {xyz,log,com,sd}] -r atom1 atom2 ring atom1
+                     atom2 ring atom1 atom2 ring
+                     [-f {from_library,iupac,smiles,element}]
+                     [-o output destination]
+                     [input file [input file ...]]
+
+close rings on a geometry
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
+                        file format of input, required if input is stdin
+  -r atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring, --ring atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring
+                        substitution instructions
+                        atom1 and atom2 specify the position to add the new ring
+  -f {from_library,iupac,smiles,element}, --format {from_library,iupac,smiles,element}
+                        how to get substituents given their names
+                        Default: from_library
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+</pre>
+
+=== more details ===
+Rings can be loaded from the RingFragments library, from an IUPAC name, or from SMILES. When a ring is not loaded from the library, the script guesses that the ring ends are the first two atoms. The IUPAC name or SMILES should be for a completed ring (''e.g.'' benzene, cyclopentane).
 
 = Thermal Data and Frequencies =
 
 Below are command line scripts relating to thermal corrections and normal vibrational modes.
 
 == follow ==
-=== description and potential use cases ===
 <code>follow.py</code> moves the input structure in the direction of the specified normal mode. It can also be used to create a series of structures along a normal mode to facilitate the animation of the normal mode. 
 === command line flags ===
 <pre>
-usage: follow.py [-h] [-m mode 1 [mode 2 ...]] [-r] [-a frames]
+usage: follow.py [-h] [-m mode 1 [mode 2 ...]] [-r] [-a frames] [-rt]
                  [-s max displacement] [-o mode 1 [mode 2 ...]]
                  input file
 
@@ -359,6 +383,7 @@ optional arguments:
   -r, --reverse         follow the normal mode in the opposite direction
   -a frames, --animate frames
                         print specified number of structures to make an animation
+  -rt, --roundtrip      make animation roundtrip
   -s max displacement, --scale max displacement
                         scale the normal mode so that this is the maximum amount an
                         atom is displaced
@@ -369,7 +394,6 @@ optional arguments:
 </pre>
 
 == printFreqBild ==
-=== description and potential use cases ===
 <code>printFreqBild.py</code> prints a Chimera BILD file that depicts the normal mode displacements for any specified vibrational modes. By default, BILD files for all imaginary modes are printed. The default color for the displacement vectors is green. 
 
 The BILD file can be loaded into UCSF Chimera alongside the molecule to show how the atoms are moving in, for example, a transition state structure's imaginary mode.
