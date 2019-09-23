@@ -1,0 +1,79 @@
+=Overview=
+AaronTools is packaged with a number of ring fragments in the built-in "RingFragments" library. Additional ring fragments may be easily added to your personal AARON library. 
+
+=Adding Ring Fragments to Your AARON Library=
+Currently, there is no command line utility to add ring fragments to your library, but fragments can be added manually. 
+
+The Python implementation of AaronTools expects your personal AARON ring fragment library to be located at <code>$HOME/Aaron_libs/RingFrags</code> or <code>$AARONLIB/RingFrags</code>, where <code>$HOME</code> and <code>$AARONLIB</code> are environment variables.
+
+When adding a new ring fragment, 
+#use a structure for a completed ring (''e.g.'' for cyclohexane, your file should contain 18 atoms)
+#decide which members of the ring are a part of the fragment
+#look at which atoms in the ring are bonded to the fragment
+#determine the path between the atoms connected to the fragment
+#*this path should not pass through the fragment
+#*only hydrogen atoms should be bonded to atoms along the path
+
+See [[#Format of Ring Fragment XYZ File]] for how this information should be incorporated in the ring fragment's file. 
+
+=Format of Ring Fragment XYZ File=
+When AaronTools finds a file with the appropriate name, it will then read the file's comment for information about what portion of the file's contents is not necessarily part of the ring fragment. An example benzene ring fragment file is shown below:
+
+<pre>
+12
+E:1,2,6,5
+C         -4.20339       -0.06691       -0.00131
+C         -4.19394       -1.46592       -0.00065
+C         -2.99654        0.64078       -0.00092
+C         -1.78023       -0.05054        0.00013
+C         -1.77078       -1.44955        0.00079
+C         -2.97763       -2.15724        0.00040
+H         -2.97032       -3.23955        0.00091
+H         -0.82981       -1.98437        0.00161
+H         -5.12759       -2.01341       -0.00096
+H         -5.14436        0.46792       -0.00213
+H         -0.84658        0.49695        0.00044
+H         -3.00385        1.72310       -0.00143
+</pre>
+
+This is a six-membered ring. The atoms specified in the comment may or may not be part of the fragment, as discussed in more detail below. As such, this ring fragment can be used to close a ring that already has two or four members (the path between selected atoms on the incomplete ring should be two or four atoms). For reference, here is an image of this structure:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/ring%20fragment%20comment%20example.png|width=400px]]
+
+The carbon atoms highlighted in yellow or purple are those specified by the comment. The yellow carbon atoms are the first and last atoms specified by the comment. The purple carbon atoms indicate the path between the yellow atoms, as defined by the comment. The atoms along the path (purple) will always be removed when this fragment is used to close a ring. The atoms highlighted in yellow will only be removed when closing a ring with just two members already present. 
+
+To add a ring fragment to your personal library, modify the comment line to be
+<pre>
+E:atom connected to ring fragment,path from first atom to last atom,other atom connected to ring fragment
+</pre>
+
+If the two atoms connected to the ring fragment are bonded to each other, like in the cyclopentane example below, the comment would just be
+<pre>
+E:atom connected to ring fragment,other atom connected to ring fragment
+</pre>
+
+Image for cyclopentane example:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/ring%20fragment%20comment%20example%202.png|width=400px]]
+
+File for cyclopentane example:
+
+<pre>
+15
+E:1,2
+C    -1.0414    0.7696    0.0732
+C    -1.0417   -0.7692    0.0732
+C     0.4112   -1.2101   -0.1993
+C     1.2664   -0.0002    0.2522
+C     0.4117    1.2100   -0.1993
+H    -1.6983    1.1431   -0.7123
+H    -1.3690    1.1430    1.0434
+H    -1.3695   -1.1425    1.0434
+H    -1.6988   -1.1424   -0.7123
+H     0.6587   -2.0933    0.3897
+H     0.5577   -1.4056   -1.2616
+H     1.3946   -0.0003    1.3346
+H     2.2327   -0.0004   -0.2523
+H     0.5582    1.4054   -1.2616
+H     0.6595    2.0930    0.3897
+</pre>
