@@ -1,0 +1,22 @@
+=Ligands=
+
+=Substituents=
+
+=Ring Fragments=
+Ring fragments are rings that can be used to close an incomplete ring. Closing rings can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#close_ring <code>closering</code>] command line script, or with the <code>ring_substitute</code> subroutine of the Geometry object. 
+
+To better understand how ring fragments are attached to molecules, consider this example. Say you want to make tetralin from your benzene structure using the cyclohexane ring fragment below (note - a cyclohexene fragment might produce a better structure):
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/ring%20path.png|height=300px]]
+
+You would select two target hydrogen atoms that are ''ortho'' to each other:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/benzene.png|height=400px]]
+
+Between these two hydrogen atoms, there are two carbon atoms. Therefore, the total path from one target atom to the other is four atoms long. AaronTools will find a path around the cyclohexane ring fragment that is four atoms long and starts with atom 1 and atom 2. Thus, AaronTools will find the path atom 1 &rarr; 2 &rarr; 3 &rarr; 12. The first and last atoms in this path will replace the targeted hydrogen atoms on the original benzene structure. The middle atoms on the cyclohexane fragment (2 and 3) and any hydrogens on them will be deleted. In the image below, atoms highlighted in red will be deleted, and atoms highlighted in blue will replace atoms on the original benzene structure:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/ring%20deleted.png|height=300px]]
+
+The fusion carbons on the resulting tetralin structure will come from the original benzene structure. In the tetralin structure shown below, atoms highlighted in purple come from the original benzene structure, whereas non-highlighted atoms come from the ring fragment:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/tetralin.png|height=400px]]
