@@ -156,13 +156,13 @@ optional arguments:
                         comment line
 </pre>
 
-== rmsd_align ==
-<code>rmsd_align.py</code> aligns structures to a reference. The file is written in XYZ format with the RMSD in the comment line. 
+== rmsdAlign ==
+<code>rmsdAlign.py</code> aligns structures to a reference. The file is written in XYZ format with the RMSD in the comment line. 
 === command line flags ===
 <pre>
-usage: rmsd_align.py [-h] [-if {xyz,log,com,sd}] [-r REF] [-it targets]
-                     [-rt targets] [-o OUTFILE]
-                     [input file [input file ...]]
+usage: rmsdAlign.py [-h] [-if {xyz,log,com,sd}] [-r REF] [-it targets]
+                    [-rt targets] [-o OUTFILE]
+                    [input file [input file ...]]
 
 align structure to reference
 
@@ -185,6 +185,54 @@ optional arguments:
                         target atoms on reference (1-indexed)
   -o OUTFILE, --output OUTFILE
                         output destination
+                        Default: stdout
+</pre>
+
+== rotate ==
+<code>rotate.py</code> will rotate all or part of a structure about an axis. Through the use of different flags, the axis can be defined as a vector, a bond, the x, y, or z coordinate axis, or the vector from the origin to the centroid of a group of atoms.
+
+=== command line flags ===
+<pre>
+usage: rotate.py [-h] [-if INPUT_FORMAT] [-t targets] [-c targets] [-v x y z]
+                 [-b a1 a2] [-x {x,y,z}] [-g targets] [-a angle] [-r] [-n num]
+                 [-o OUTFILE]
+                 [input file [input file ...]]
+
+rotate a fragment or molecule's coordinates
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if INPUT_FORMAT, --input-format INPUT_FORMAT
+                        file format of input - required if input is stdin
+  -t targets, --targets targets
+                        target atoms to rotate (1-indexed)
+                        comma- and/or hyphen-separated list
+                        hyphens denote a range of atoms; commas separate individual atoms or ranges
+                        Default: whole structure
+  -c targets, --center targets
+                        translate the centroid of the specified atoms to the
+                        origin before rotating
+  -v x y z, --vector x y z
+                        rotate about the vector from the origin to (x, y, z)
+  -b a1 a2, --bond a1 a2
+                        rotate about the vector from atom a1 to
+                        atom a2 (1-indexed)
+  -x {x,y,z}, --axis {x,y,z}
+                        rotate about specified axis
+  -g targets, --group targets
+                        rotate about axis from origin to the centroid of the specified atoms
+  -a angle, --angle angle
+                        angle of rotation (in degrees by default)
+  -r, --radians         use when angle is specified in radians instead of degrees
+  -n num, --number num  when angle is specified, rotate num times by angle
+                        when angle is not specified, rotate 360/num degrees num times
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        $INFILE, $AXIS, $ANGLE will be replaced with the name of the
+                        input file, rotation axis, and angle or rotation, respectively
                         Default: stdout
 </pre>
 
@@ -244,7 +292,6 @@ One of the following flags must be used in order for <code>interpolate.py</code>
 <pre>
 usage: interpolate.py [-h] [-n number of structures] [-max] [-min] [-e]
                       [-o output destination] [-u] [-t t1 [t2 ...]]
-                      [-q frequency_job.log]
                       [infile [infile ...]]
 
 interpolate between input structures
@@ -267,9 +314,6 @@ optional arguments:
   -t t1 [t2 ...], --print-ts t1 [t2 ...]
                         space-separated list of t values at which to print structures
                         {t| 0 <= t <= 1}
-  -q frequency_job.log, --use-normal-modes frequency_job.log
-                        use normal mode displacements from specified file for
-                        interpolation coordinates
 </pre>
 
 === more details ===
@@ -325,16 +369,16 @@ When given a SMILES for the substituent, the substituent atom that connects to y
 
 Substituents generated from IUPAC names or SMILES may have structural defects. The structures are retrieved from https://cactus.nci.nih.gov/chemical/structure. 
 
-== close_ring ==
-<code>close_ring.py</code> can close an incomplete ring. The selected atoms should be the ends of the ring you'd like to complete. 
+== closeRing ==
+<code>closeRing.py</code> can close an incomplete ring. The selected atoms should be the ends of the ring you'd like to complete. 
 
 === command line flags ===
 <pre>
-usage: close_ring.py [-h] [-if {xyz,log,com,sd}] -r atom1 atom2 ring atom1
-                     atom2 ring atom1 atom2 ring
-                     [-f {from_library,iupac,smiles,element}]
-                     [-o output destination]
-                     [input file [input file ...]]
+usage: closeRing.py [-h] [-if {xyz,log,com,sd}] -r atom1 atom2 ring atom1
+                    atom2 ring atom1 atom2 ring
+                    [-f {from_library,iupac,smiles,element}]
+                    [-o output destination]
+                    [input file [input file ...]]
 
 close rings on a geometry
 
