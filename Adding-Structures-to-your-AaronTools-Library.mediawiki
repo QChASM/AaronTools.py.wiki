@@ -1,16 +1,31 @@
 =Overview=
-AaronTools is packaged with a number of ring fragments in the built-in "RingFragments" library. Additional ring fragments may be easily added to your personal AARON library. 
+AaronTools is packaged with a number of ring fragments, ligands, and substituents in its built-in library. Here, you'll find information about adding more items to your personal AaronTools library. 
 
-=Adding Ring Fragments to Your AARON Library=
-Currently, there is no command line utility to add ring fragments to your library, but fragments can be added manually. 
+=Ligands=
+==Adding Ligands to Your Personal Library==
+==Format of Ligand XYZ File==
+=Substituents=
+==Adding Substituents to Your Personal Library==
+==Format of Substituent XYZ File==
+=Ring Fragments=
+==Adding Ring Fragments to Your Personal Library==
+New ring fragments can be added to your personal library with the <code>libaddRing</code> command line script:
 
-The Python implementation of AaronTools expects your personal AARON ring fragment library to be located at <code>$HOME/Aaron_libs/RingFrags</code> or <code>$AARONLIB/RingFrags</code>, where <code>$HOME</code> and <code>$AARONLIB</code> are environment variables.
+<pre>
+libaddRing.py ring.xyz -n NAME -w WALK
+</pre>
 
-When adding a new ring fragment, 
-#use a structure for a completed ring (''e.g.'' for cyclohexane, your file should contain 18 atoms)
-#decide which direction the ring should be traversed
+When adding a new ring fragment, you should use a structure for a completed ring (''e.g.'' for cyclohexane, your file should contain 18 atoms). You also need to decide which direction the ring should be traversed. 
 
-=Format of Ring Fragment XYZ File=
+As an example, we'll use <code>libaddRing</code> to add cyclohexane (using the structure in [[#Format of Ring Fragment XYZ File]]) to our personal library. 
+
+Let's say we want AaronTools to go around the ring starting with atom 1 and going to atom 2. See [[https://github.com/QChASM/AaronTools.py/wiki/AaronTools-Libraries#ring-fragments|the AaronTools library]] page for information on how AaronTools uses rings. We can add this to our personal library:
+
+<pre>
+libaddRing.py cyclohexane.xyz -n my_cyclohexane -w 1,2
+</pre>
+
+==Format of Ring Fragment XYZ File==
 When AaronTools finds a file with the appropriate name, it will then read the file's comment for information about which direction to traverse the ring for when it's attaching the ring fragment to another structure. An example cyclohexane ring fragment file is shown below:
 
 <pre>
