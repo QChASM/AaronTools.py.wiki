@@ -17,9 +17,9 @@ libaddRing.py ring.xyz -n NAME -w WALK
 
 When adding a new ring fragment, you should use a structure for a completed ring (''e.g.'' for cyclohexane, your file should contain 18 atoms). You also need to decide which direction the ring should be traversed. 
 
-As an example, we'll use <code>libaddRing</code> to add cyclohexane (using the structure in [[#Format of Ring Fragment XYZ File]]) to our personal library. 
+As an example, we'll use <code>libaddRing</code> to add cyclohexane (using the structure in [https://github.com/QChASM/AaronTools.py/wiki/Adding-Structures-to-your-AaronTools-Library/_edit#format-of-ring-fragment-xyz-file Format of Ring Fragment XYZ File]) to our personal library.
 
-Let's say we want AaronTools to go around the ring starting with atom 1 and going to atom 2. See [[https://github.com/QChASM/AaronTools.py/wiki/AaronTools-Libraries#ring-fragments|the AaronTools library]] page for information on how AaronTools uses rings. We can add this to our personal library:
+Let's say we want AaronTools to go around the ring starting with atom 1 and going to atom 2. See the [https://github.com/QChASM/AaronTools.py/wiki/AaronTools-Libraries#ring-fragments AaronTools library page] for information on how AaronTools uses rings. We can add this to our personal library:
 
 <pre>
 libaddRing.py cyclohexane.xyz -n my_cyclohexane -w 1,2
