@@ -17,3 +17,8 @@ mkdir $AARONLIB/Ligands
 mkdir $AARONLIB/Subs
 mkdir $AARONLIB/TS_geoms
 </pre>
+
+To access the AaronTools command line scripts more easily, you can add AaronTools/bin to your PATH environment variable. In your shell's startup file (''e.g.'' .bashrc):
+<pre>
+export PATH=$PATH:/home/username/QChASM/AaronTools/bin
+</pre>
