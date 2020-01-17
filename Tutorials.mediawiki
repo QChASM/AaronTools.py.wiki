@@ -1,0 +1,225 @@
+=Overview=
+Here, you will find tutorials and explanations for using AaronTools' various features. In some cases, there is a command line script that can be used to access a feature without having to write any python code. In such cases, the tutorial will show both the command line script usage and the relevant python classes and functions. 
+=Finding Atoms=
+The <code>Geometry</code> class has two methods that make finding atoms easier: <code>find</code> and <code>find_exact</code>. Most of our command line scripts that require atom targets (''e.g.'' <code>substitute.py</code>, <code>translate.py</code>, <code>rotate.py</code>) use one of these methods. For example, to turn a benzene molecule into perfluorobenzene, we can substitute all hydrogens with fluorines:
+<pre>
+substitute.py benzene.xyz -s H=F
+</pre>
+
+The <code>find</code> method returns any number of atoms given one or more atom specifiers. 
+
+The <code>find_exact</code> method returns the same number of atoms as specifiers passed to the method.
+
+==atom specifiers==
+<code>find</code> can take several input arguments and returns a list of atoms matching the input arguments. The following can be passed to <code>find</code>, along with an example:
+* '''element symbol'''
+```python
+geom = Geometry('benzene.xyz')
+geom.find('C')
+```
+this will return all carbon atoms on the "benzene.xyz" geometry:
+```python
+[  C    -4.20339000   -0.06691000   -0.00131000   0  1,
+   C    -4.19394000   -1.46592000   -0.00065000   0  2,
+   C    -2.99654000    0.64078000   -0.00092000   0  3,
+   C    -1.78023000   -0.05054000    0.00013000   0  4,
+   C    -1.77078000   -1.44955000    0.00079000   0  5,
+   C    -2.97763000   -2.15724000    0.00040000   0  6]
+```
+* '''atom name'''
+Atom names for atoms loaded from a file, the name will be a string corresponding to the position of the atom in the input file (1-indexed). For example, to find the first atom in the "benzene.xyz" file, 
+```python
+geom = Geometry('benzene.xyz')
+geom.find('1')
+```
+Atoms added to a Geometry by <code>Geometry.substitute</code> or some other structure-editing routine may have decimals in their name.
+* '''atom tags'''
+Atoms may have associated tags. For instance, the key atoms on a ligand have a "key" tag. For a <code>Catalyst</code> with one or more ligands, all key atoms can be found easily:
+```python
+catalyst.find("key")
+```
+* '''hyphenated atom specifiers'''
+Element symbols, names, and tags can be separated by commas to return all atoms between the first atom matching the first specifier to the first atom matching the second specifier. For example:
+```python
+geom = Geometry('benzene.xyz')
+geom.find('C-H')
+```
+will return
+```python
+[  C    -4.20339000   -0.06691000   -0.00131000   0  1,
+   C    -4.19394000   -1.46592000   -0.00065000   0  2,
+   C    -2.99654000    0.64078000   -0.00092000   0  3,
+   C    -1.78023000   -0.05054000    0.00013000   0  4,
+   C    -1.77078000   -1.44955000    0.00079000   0  5,
+   C    -2.97763000   -2.15724000    0.00040000   0  6,
+   H    -2.97032000   -3.23955000    0.00091000   0  7]
+```
+The first six atoms in benzene.xyz are carbons and the seventh atom is the first hydrogen, so this returns the first seven atoms.
+* '''comma-separated atom specifiers'''
+Element symbols, names, and tags can be separated by commas to return all atoms matching any of those specifiers:
+```python
+geom = Geometry('benzene.xyz')
+geom.find('C,H')
+```
+This example would return all atoms, because all benzene atoms are either carbons or hydrogens. 
+
+To get the first two atoms of this benzene, we can use
+```python
+geom.find('1,2')
+```
+This can also be combined with hyphens:
+```python
+geom = Geometry('benzene.xyz')
+geom.find('C-H,12')
+```
+This will return
+```python
+[  C    -4.20339000   -0.06691000   -0.00131000   0  1,
+   C    -4.19394000   -1.46592000   -0.00065000   0  2,
+   C    -2.99654000    0.64078000   -0.00092000   0  3,
+   C    -1.78023000   -0.05054000    0.00013000   0  4,
+   C    -1.77078000   -1.44955000    0.00079000   0  5,
+   C    -2.97763000   -2.15724000    0.00040000   0  6,
+   H    -2.97032000   -3.23955000    0.00091000   0  7,
+   H    -3.00385000    1.72310000   -0.00143000   0  12]
+```
+==combining specifiers==
+A list of atom specifiers can be given to get a list of all atoms matching any of the specifiers in the list. For example:
+```python
+geom = Geometry('benzene.xyz')
+geom.find(['1','2'])
+```
+This will return the first two atoms in benzene.xyz. This is equivalent to 
+```python
+geom = Geometry('benzene.xyz')
+geom.find('1,2')
+```
+
+If atom specifiers are passed as separate arguments, the returned atoms will match all of the arguments. For example, if we have a <code>Catalyst</code> with a PNP ligand coordinating some transition metal, we can easily find the nitrogen that is bound to the metal:
+```python
+catalyst.find('key', 'N')
+```
+=Structure Modification=
+==Changing Substituents==
+In this tutorial, we will be building 2,4,6-trinitrotoluene (TNT) from benzene and the substituents in the AaronTools Library. Here is the benzene structure we are starting with:
+<pre>
+12
+
+C         -4.20339       -0.06691       -0.00131
+C         -4.19394       -1.46592       -0.00065
+C         -2.99654        0.64078       -0.00092
+C         -1.78023       -0.05054        0.00013
+C         -1.77078       -1.44955        0.00079
+C         -2.97763       -2.15724        0.00040
+H         -2.97032       -3.23955        0.00091
+H         -0.82981       -1.98437        0.00161
+H         -5.12759       -2.01341       -0.00096
+H         -5.14436        0.46792       -0.00213
+H         -0.84658        0.49695        0.00044
+H         -3.00385        1.72310       -0.00143
+</pre>
+For reference, here is how the atoms are ordered:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/tutorials/substitute/benzene.png]]
+===Command Line===
+We can get to by running AaronTools' <code>substitute.py</code> script twice. First, let's turn our benzene into toluene by changing atom 7 into a methyl group:
+
+<pre>
+substitute.py benzene.xyz -s 7=Me -o toluene.xyz
+</pre>
+
+Our benzene structure is in benzene.xyz. "Me" is the name of the methyl substituent in the AaronTools library. The resulting structure will be saved to toluene.xyz.
+
+Now, we can change some hydrogens into nitro groups. Because of the nature of our first substitution, all of the remaining hydrogens on the ring still have the same numbering. Therefore, our ''ortho'' and ''para'' positions are 8, 9, and 12. We can run the <code>substitute.py</code> script again to turn these into nitro groups:
+
+<pre>
+substitute.py toluene.xyz -s 8,9,12=NO2 -o tnt.xyz
+</pre>
+
+We're using the toluene.xyz that we created in the previous step. "NO2" is the name of the nitro substituent in the AaronTools library. We are writing this to a file named tnt.xyz. 
+
+We could combine these two steps into one by simply specifying both substitution instructions:
+
+<pre>
+substitute.py benzene.xyz -s 7=Me 8,9,12=NO2 -o tnt.xyz
+</pre>
+
+===Coding===
+To start, we'll need to import the <code>Geometry</code> and <code>Substituent</code> classes:
+
+```python
+from AaronTools.geometry import Geometry
+from AaronTools.substituent import Substituent
+```
+
+To create a geometry for our benzene, we can simply pass the path to our benzene structure file to <code>Geometry</code>:
+
+```python
+geom = Geometry('benzene.xyz')
+```
+
+Next, we'll load a methyl <code>Substituent</code>. This is as simple as passing "Me" (the name of the methyl substituent in the AaronTools substituent library) to <code>Substituent</code>. We can change the benzene to toluene by passing the methyl and a position to the <code>substitute</code> method of our <code>geom</code>. The position argument can be anything that <code>Geometry.find</code> can handle. 
+
+```python
+methyl = Substituent('Me')
+geom.substitute(methyl, '7')
+```
+
+This will work, but only once. The <code>methyl</code> atoms will be added to <code>geom</code>, so if we wanted to place a methyl somewhere else, we'd have to create a new <code>Substituent</code>. A safer alternative to the above code is 
+
+```python
+methyl = Substituent('Me')
+geom.substitute(methyl.copy(), '7')
+```
+
+Now, we can install some nitro groups on <code>geom</code>. First, let's create a nitro <code>Substituent</code>:
+
+```python
+nitro = Substituent('NO2')
+```
+
+The <code>substitute</code> method will only modify one position at a time. However, we can determine all of the positions at once using the <code>Geometry.find</code> method. This will make it easy to loop over the positions when substituting. 
+
+```python
+positions = geom.find('8,9,12')
+for position in positions:
+    geom.substitute(nitro.copy(), position)
+```
+=Writing Geometry to a File=
+==Command Line==
+The <code>printXYZ.py</code> command can be used to convert any AaronTools-readable file (.xyz, Gaussian09 .log file, Gaussian .com file) into an XYZ file:
+
+<pre>
+~>printXYZ.py benzene.log
+12
+
+C     -4.20339   -0.06691   -0.00131
+C     -4.19394   -1.46592   -0.00065
+C     -2.99654    0.64078   -0.00092
+C     -1.78023   -0.05054    0.00013
+C     -1.77078   -1.44955    0.00079
+C     -2.97763   -2.15724    0.00040
+H     -2.97032   -3.23955    0.00091
+H     -0.82981   -1.98437    0.00161
+H     -5.12759   -2.01341   -0.00096
+H     -5.14436    0.46792   -0.00213
+H     -0.84658    0.49695    0.00044
+H     -3.00385    1.72310   -0.00143
+</pre>
+==Coding==
+The <code>Geometry.write</code> method can be used to write the Geometry to either get the contents of an XYZ file for the Geometry or to write the Geometry to a file. To get the contents of the XYZ file without actually writing a file, pass <code>False</code> to the <code>outfile</code> keyword argument:
+
+```python
+from AaronTools.geometry import Geometry
+geom = Geometry('benzene.xyz')
+...
+content = geom.write(outfile=False)
+```
+
+If you'd like to write to a file instead, you can pass the path to the file to outfile:
+```python
+from AaronTools.geometry import Geometry
+geom = Geometry('benzene.xyz')
+...
+geom.write(outfile='tnt.xyz')
+```
