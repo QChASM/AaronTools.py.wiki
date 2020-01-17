@@ -1,13 +1,14 @@
 == Download from GitHub ==
+Clone AaronTools.py from GitHub into a directory named "AaronTools". 
 <pre>
 cd ~/QChASM
-git clone https://github.com/QChASM/AaronTools.py.git
+git clone https://github.com/QChASM/AaronTools.py.git AaronTools
 </pre>
 
 == Set up environment ==
 In your <code>.bashrc</code> or similar:
 <pre>
-export PYTHONPATH=/home/username/QChASM/AaronTools.py:$PYTHONPATH
+export PYTHONPATH=/home/username/QChASM/AaronTools:$PYTHONPATH
 export AARONLIB=/home/username/Aaron_libs
 </pre>
 The AARONLIB environmental variable can actually be set to any location, however the example above assumes you already have a user-specific library as described in the perl-version AaronTools wiki. If this is not the case, the following should be run at the command line:
