@@ -1,4 +1,4 @@
-Welcome to the AaronTools.py wiki!
+Welcome to the Python AaronTools wiki!
 
 == Getting Started ==
 
@@ -6,4 +6,4 @@ Welcome to the AaronTools.py wiki!
 
 [[Scripting]]
 
-[[Tutorials]]
+[[Tutorials: Making and Modifying Geometries]]
