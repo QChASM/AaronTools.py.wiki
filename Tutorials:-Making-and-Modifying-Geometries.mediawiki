@@ -1,5 +1,157 @@
 =Overview=
 Here, you will find tutorials and explanations for using AaronTools' various features. In some cases, there is a command line script that can be used to access a feature without having to write any python code. In such cases, the tutorial will show both the command line script usage and the relevant python classes and functions. 
+=File Input/Output=
+==Reading a File==
+===Command Line===
+To get a command line script to read a file, it can be as simple as passing the path to the file to the script:
+<pre>
+printXYZ.py benzene.log
+</pre>
+
+If the file can an unexpected extension, you can pass the format to the <code>-if</code> flag:
+<pre>
+printXYZ.py benzene.gout -if log
+</pre>
+
+Many of our scripts also support reading the structure from standard input (''e.g.'' pipes (<code>|</code>), here documents (<code><</code>)). The <code>-if</code> flag must be specified when using standard input. This can be used to avoid writing intermediate files.
+<pre>
+substitute.py benzene.xyz -s H=F | bond.py -if xyz -c 6 7 0.3
+</pre>
+
+===Coding===
+The code for creating a Geometry from a file can be as simple as passing the path to the file to <code>Geometry</code>:
+```python
+from AaronTools.geometry import Geometry
+
+geom = Geometry("benzene.xyz")
+```
+
+If you'd like more information from the file or you are using an unexpected file extension, you can use the <code>FileReader</code> class:
+
+```python
+from AaronTools.fileIO import FileReader
+
+fr = FileReader("benzene.log", get_all=True, just_geom=False)
+```
+
+The file "benzene.log" will be read as a Gaussian output file because of the .log extension. Creating a Geometry from this FileReader is as simple as passing it to <code>Geometry</code>:
+```python
+from AaronTools.geometry import Geometry
+
+geom = Geometry(fr)
+```
+
+If the file has an unexpected extension, we should specify it for AaronTools:
+
+```python
+fr = FileReader(("benzene.gout", "log", None), get_all=True, just_geom=False)
+```
+Here, we've replaced the filename with a tuple containing
+# the path to the file
+# the format AaronTools should read the file as
+# the content of the file we've read so far
+
+Because we haven't read anything from the file yet, we specify <code>None</code> in our tuple. The <code>content</code> can also be a string containing the contents of a file of the specified format or a file-like object (''e.g.'' <code>sys.stdin</code>).
+
+As for the other arguments, 
+
+* <code>just_geom=False</code> means AaronTools will try to take other information from the file. For Gaussian output files, this means grabbing frequency information. This information will be stored as a dictionary in the FileReader's <code>other</code> attribute. 
+* <code>get_all=True</code> means all structures in the output file will be saved. These structures are stored in the FileReader's <code>all_geom</code> attribute:
+
+```python
+~>print(fr.all_geom)
+[('benzene', 
+ [  C    -4.20339000   -0.06691000   -0.00131000   0  1,
+    C    -4.19394000   -1.46592000   -0.00065000   0  2,
+    C    -2.99654000    0.64078000   -0.00092000   0  3,
+    C    -1.78023000   -0.05054000    0.00013000   0  4,
+    C    -1.77078000   -1.44955000    0.00079000   0  5,
+    C    -2.97763000   -2.15724000    0.00040000   0  6,
+    H    -2.97032000   -3.23955000    0.00091000   0  7,
+    H    -0.82981000   -1.98437000    0.00161000   0  8,
+    H    -5.12759000   -2.01341000   -0.00096000   0  9,
+    H    -5.14436000    0.46792000   -0.00213000   0  10,
+    H    -0.84658000    0.49695000    0.00044000   0  11,
+    H    -3.00385000    1.72310000   -0.00143000   0  12]
+)]
+```
+The <code>all_geom</code> attribute stores the structures in a list of tuples. These tuples contain the comment (for XYZ files) and a list of AaronTools <code>Atom</code> objects. Because <code>Geometry</code> objects can be created from a list of <code>Atom</code> objects, we can turn <code>fr.all_geom</code> into a list of <code>Geometry</code> objects:
+
+```python
+from AaronTools.atoms import Atom
+
+geom_list = []
+for struc in fr.all_geom:
+    from item in struc:
+        if isinstance(item, list) and all([isinstance(x, Atom) for x in item]):
+            geom_list.append(Geometry(item))
+```
+
+==Writing Geometry to a File==
+===Command Line===
+Many of our scripts accept the <code>-o</code> flag to specify the destination of the output. If no <code>-o</code> flag is specified, the script's normal output will be printed to the standard output.
+
+The <code>printXYZ.py</code> command can be used to convert any AaronTools-readable file (.xyz, Gaussian09 .log file, Gaussian .com file) into an XYZ file:
+
+<pre>
+~>printXYZ.py benzene.log
+12
+
+C     -4.20339   -0.06691   -0.00131
+C     -4.19394   -1.46592   -0.00065
+C     -2.99654    0.64078   -0.00092
+C     -1.78023   -0.05054    0.00013
+C     -1.77078   -1.44955    0.00079
+C     -2.97763   -2.15724    0.00040
+H     -2.97032   -3.23955    0.00091
+H     -0.82981   -1.98437    0.00161
+H     -5.12759   -2.01341   -0.00096
+H     -5.14436    0.46792   -0.00213
+H     -0.84658    0.49695    0.00044
+H     -3.00385    1.72310   -0.00143
+</pre>
+===Coding===
+====Simple XYZ Format====
+The <code>Geometry.write</code> method can be used to write the Geometry to either get the contents of an XYZ file for the Geometry or to write the Geometry to a file. To get the contents of the XYZ file without actually writing a file, pass <code>False</code> to the <code>outfile</code> keyword argument:
+
+```python
+from AaronTools.geometry import Geometry
+geom = Geometry('benzene.xyz')
+...
+content = geom.write(outfile=False)
+```
+
+If you'd like to write to a file instead, you can pass the path to the file to <code>outfile</code>:
+```python
+from AaronTools.geometry import Geometry
+geom = Geometry('benzene.xyz')
+...
+geom.write(outfile='tnt.xyz')
+```
+====Other Formats====
+At the time of writing, only writing XYZ files is supported. 
+
+To write a file in one of the other formats AaronTools supports, you'll need to use a FileWriter class method:
+
+```python
+from AaronTools.geometry import Geometry
+from AaronTools.fileIO import FileWriter
+
+geom = Geometry("benzene.xyz")
+...
+FileWriter.write_file(geom, style="xyz", append=True, outfile="tnt.xyz")
+```
+or 
+```python
+FileWriter.write_xyz(geom, append=True, outfile="tnt.xyz")
+```
+
+Here, we've specified a path to the output file using the <code>outfile</code> keyword. If we did not specify an output file or specified <code>outfile=None</code>, the name of the output file would be <code>geom.name</code> with an ".xyz" extension. 
+
+<code>append=True</code> means AaronTools will open the output file, "tnt.xyz", in append mode. 
+
+
+
 =Finding Atoms=
 The <code>Geometry</code> class has two methods that make finding atoms easier: <code>find</code> and <code>find_exact</code>. Most of our command line scripts that require atom targets (''e.g.'' <code>substitute.py</code>, <code>translate.py</code>, <code>rotate.py</code>) use one of these methods. For example, to turn a benzene molecule into perfluorobenzene, we can substitute all hydrogens with fluorines:
 <pre>
@@ -184,42 +336,4 @@ The <code>substitute</code> method will only modify one position at a time. Howe
 positions = geom.find('8,9,12')
 for position in positions:
     geom.substitute(nitro.copy(), position)
-```
-=Writing Geometry to a File=
-==Command Line==
-The <code>printXYZ.py</code> command can be used to convert any AaronTools-readable file (.xyz, Gaussian09 .log file, Gaussian .com file) into an XYZ file:
-
-<pre>
-~>printXYZ.py benzene.log
-12
-
-C     -4.20339   -0.06691   -0.00131
-C     -4.19394   -1.46592   -0.00065
-C     -2.99654    0.64078   -0.00092
-C     -1.78023   -0.05054    0.00013
-C     -1.77078   -1.44955    0.00079
-C     -2.97763   -2.15724    0.00040
-H     -2.97032   -3.23955    0.00091
-H     -0.82981   -1.98437    0.00161
-H     -5.12759   -2.01341   -0.00096
-H     -5.14436    0.46792   -0.00213
-H     -0.84658    0.49695    0.00044
-H     -3.00385    1.72310   -0.00143
-</pre>
-==Coding==
-The <code>Geometry.write</code> method can be used to write the Geometry to either get the contents of an XYZ file for the Geometry or to write the Geometry to a file. To get the contents of the XYZ file without actually writing a file, pass <code>False</code> to the <code>outfile</code> keyword argument:
-
-```python
-from AaronTools.geometry import Geometry
-geom = Geometry('benzene.xyz')
-...
-content = geom.write(outfile=False)
-```
-
-If you'd like to write to a file instead, you can pass the path to the file to outfile:
-```python
-from AaronTools.geometry import Geometry
-geom = Geometry('benzene.xyz')
-...
-geom.write(outfile='tnt.xyz')
 ```
