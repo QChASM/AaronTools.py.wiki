@@ -6,4 +6,6 @@ Welcome to the Python AaronTools wiki!
 
 [[Scripting]]
 
-[[Tutorials: Making and Modifying Geometries]]
+[[Tutorials: Command Line Scripts]]
+
+[[Tutorials: Coding with Geometries]]
