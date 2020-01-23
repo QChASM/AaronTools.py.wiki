@@ -41,7 +41,7 @@ H     -3.00385    1.72310   -0.00143
 </pre>
 
 =Finding Atoms=
-The <code>Geometry</code> class has two methods that make finding atoms easier: <code>find</code> and <code>find_exact</code>. Most of our command line scripts that require atom targets (''e.g.'' <code>substitute.py</code>, <code>translate.py</code>, <code>rotate.py</code>) use one of these methods. For example, to turn a benzene molecule into perfluorobenzene, we can substitute all hydrogens with fluorines:
+Atoms can be specified by index (1-indexed) or by element. For example, to turn a benzene molecule into perfluorobenzene, we can substitute all hydrogens with fluorines:
 <pre>
 substitute.py benzene.xyz -s H=F
 </pre>
