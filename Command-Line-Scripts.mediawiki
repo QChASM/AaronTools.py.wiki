@@ -37,9 +37,9 @@ For reference, these 'help' messages are duplicated here, along with more detail
 Below are command line scripts related to analyzing one or more structures.
 
 == angle ==
-<code>angle.py</code> can measure, modify, or set the angle defined by three atoms. Measuring will result in the angle being printed to output. When an angle is modified or set, the new structure will be printed to output. Multiple angles can be measured, modified, or set, or any combination of these, at once. 
+<code>angle.py</code> can measure, modify, or set the angle defined by three atoms. Measuring will result in the angle being printed to output. When an angle is modified or set, the new structure will be printed to output. Multiple angles can be measured, modified, or set, or any combination of these, at once. The order of operations is set, then modify, then measure. 
 
-=== command line flags ===
+'''command line flags'''
 <pre>
 usage: angle.py [-h] [-if {xyz,log,com,sd}] [-m atom1 center atom3]
                 [-c atom1 center atom3 increment]
@@ -66,12 +66,11 @@ optional arguments:
                         output destination
                         Default: stdout
 </pre>
-=== more details ===
-The order of operations is set, then modify, then measure. 
 
 == bond ==
-<code>bond.py</code> can measure, modify, or set the distance between two atoms. Measuring will result in the distance being printed to output. When a bond is modified or set, the new structure will be printed to output. Multiple distances can be measured, modified, or set, or any combination of these, at once. 
-=== command line flags ===
+<code>bond.py</code> can measure, modify, or set the distance between two atoms. Measuring will result in the distance being printed to output. When a bond is modified or set, the new structure will be printed to output. Multiple distances can be measured, modified, or set, or any combination of these, at once. The order of operations is set, then modify, then measure. 
+
+'''command line flags'''
 <pre>
 usage: bond.py [-h] [-if {xyz,log,com,sd}] [-m atom1 atom2]
                [-c atom1 atom2 increment] [-s atom1 atom2 distance]
@@ -97,12 +96,11 @@ optional arguments:
                         output destination
                         Default: stdout
 </pre>
-=== more details ===
-The order of operations is set, then modify, then measure. 
 
 == dihedral ==
-<code>dihedral.py</code> can measure, modify, or set the torsional angle defined by a set of four atoms (i-j-k-l). Measuring will result in the angle being printed to output. When a dihedral is modified or set, the new structure will be printed to output. Multiple dihedrals can be measured, modified, or set, or any combination of these, at once. 
-=== command line flags ===
+<code>dihedral.py</code> can measure, modify, or set the torsional angle defined by a set of four atoms (i-j-k-l). Measuring will result in the angle being printed to output. When a dihedral is modified or set, the new structure will be printed to output. Multiple dihedrals can be measured, modified, or set, or any combination of these, at once. The order of operations is set, then modify, then measure. 
+
+'''command line flags'''
 <pre>
 usage: dihedral.py [-h] [-if input format] [-m atom1 atom2 atom3 atom4]
                    [-c atom1 atom2 atom3 atom4 increment]
@@ -130,12 +128,11 @@ optional arguments:
                         output destination
                         Default: stdout
 </pre>
-=== more details ===
-The order of operations is set, then modify, then measure. 
 
 == printXYZ ==
 <code>printXYZ.py</code> grabs a molecular structure from a file and prints the structure in XYZ format. 
-=== command line flags ===
+
+'''command line flags'''
 <pre>
 usage: printXYZ.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd}] [-c COMMENT]
                    [input file [input file ...]]
@@ -158,7 +155,8 @@ optional arguments:
 
 == rmsdAlign ==
 <code>rmsdAlign.py</code> aligns structures to a reference. The file is written in XYZ format with the RMSD in the comment line. 
-=== command line flags ===
+
+'''command line flags'''
 <pre>
 usage: rmsdAlign.py [-h] [-if {xyz,log,com,sd}] [-r REF] [-it targets]
                     [-rt targets] [-o OUTFILE]
@@ -191,7 +189,7 @@ optional arguments:
 == rotate ==
 <code>rotate.py</code> will rotate all or part of a structure about an axis. Through the use of different flags, the axis can be defined as a vector, a bond, the x, y, or z coordinate axis, or the vector from the origin to the centroid of a group of atoms.
 
-=== command line flags ===
+'''command line flags'''
 <pre>
 usage: rotate.py [-h] [-if INPUT_FORMAT] [-t targets] [-c targets] [-v x y z]
                  [-b a1 a2] [-x {x,y,z}] [-g targets] [-a angle] [-r] [-n num]
@@ -238,7 +236,8 @@ optional arguments:
 
 == translate ==
 <code>translate.py</code> moves a molecule or fragment in a structure. By default, the input structure's center of mass is moved to the origin. 
-=== command line flags ===
+
+'''command line flags'''
 <pre>
 usage: translate.py [-h] [-if INPUT_FORMAT] [-t targets] [-f targets]
                     [-v x y z] [-d DISTANCE] [-dest x y z] [-com] [-cent]
@@ -286,7 +285,9 @@ $> interpolate.py min0.log ts1.log min1.log -n 51
 </pre>
 The output structures could then be loaded into a trajectory visualizer (''e.g.'' UCSF Chimera) to make an animation. The user can also request for the script to numerically search for local maxima and minima.
 
-=== command line flags ===
+The overall interpolation is valid on the domain 0 <= t <= 1. The interpolation algorithm does cubic splines interpolation between input structures, assuming that the 1<sup>st</sup> derivative of each coordinate is zero at t=0 and at t=1 (''i.e.'' the first and last input structures are assumed to be stationary points). 
+
+'''command line flags'''
 One of the following flags must be used in order for <code>interpolate.py</code> to be productive: <code>-n</code>, <code>-e</code>, <code>-min</code>, <code>-max</code>, <code>-t</code>
 
 <pre>
@@ -316,67 +317,53 @@ optional arguments:
                         {t| 0 <= t <= 1}
 </pre>
 
-=== more details ===
-The interpolation algorithm does cubic splines interpolation between input structures. In order to solve for these polynomials exactly, two additional constraints are assumed: the 1<sup>st</sup> derivative of each coordinate is zero at t=0 and at t=1 (''i.e.'' the first and last input structures are assumed to be stationary points). 
-
-The overall interpolation is valid on the domain 0 <= t <= 1. This cubic splines function can be thought of as a set of cubic functions that are each valid on the region between two neighboring input structures. Input t values are mapped to inputs for the appropriate cubic function based on how much the coordinates change between two neighboring input structures. 
-
 = Alchemy =
 Below are scripts that can be used to change one molecule into another.
 
-== substitute ==
-<code>substitute.py</code> swaps substituents on a structure for new ones, and can also change the element of a particular atom. 
+== changeElement ==
+<code>changeElement.py</code> changes an atom's element. Hydrogens and VSEPR geometry can also be adjusted. 
 
-Substituent names can be specified in several formats:
-#<code>from_library</code>: substituent exists in the AaronTools substituent library (''e.g.'' Ph)
-#<code>iupac</code>: valid IUPAC name of the substituent
-#<code>smiles</code>: SMILES for the substituent
-#<code>element</code>: element name
-
-=== command line flags ===
+'''command line flags'''
 <pre>
-usage: substitute.py [-h] [-if {xyz,log,com,sd}]
-                     [-s [n=new substituent [n=new substituent ...]]]
-                     [-f {from_library,iupac,smiles,element}] [-m]
-                     [-o output destination]
-                     [input file [input file ...]]
+usage: changeElement.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd}] -t TARGETS -e
+                        ELEMENT [-b] [-c [N]] [-g GEOMETRY]
+                        [input file [input file ...]]
 
-replace an atom or substituent with another
+change and element and/or adjust the VSEPR geometry at a site
 
 positional arguments:
   input file            a coordinate file
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input, required if input is stdin
-  -s [n=new substituent [n=new substituent ...]], --substitute [n=new substituent [n=new substituent ...]]
-                        substitution instructions
-                        n is the 1-indexed position of the starting position of the
-                        substituent you are replacing
-  -f {from_library,iupac,smiles,element}, --format {from_library,iupac,smiles,element}
-                        how to get substituents given their names
-                        Default: from_library
-  -m, --minimize        minimize LJ potential for added substituents
-  -o output destination, --output output destination
+  -o OUTFILE, --output OUTFILE
                         output destination
                         Default: stdout
+  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
+                        file format of input - required if input is stdin
+  -t TARGETS, --targets TARGETS
+                        comma- or hyphen-separated list of target atoms
+  -e ELEMENT, --element ELEMENT
+                        symbol for new element
+  -b, --fix-bonds       adjust bond lengths for the new element
+  -c [N], --change-hydrogens [N]
+                        change the number of hydrogens by the specified amount
+                        Specify nothing to automatically determine how many hydrogens
+                        to add or remove. If nothing is specified, the new geometry will
+                        also be determined automatically.
+  -g GEOMETRY, --geometry GEOMETRY
+                        specify the geometry to use with the new element
+                        if the argument is not supplied, the geometry will remain the same as the previous element's
 </pre>
-=== more details ===
-IUPAC names should be the name of a radical (''e.g.'' 1-naphthyl). 
 
-When given a SMILES for the substituent, the substituent atom that connects to your structure should be the first atom in square brackets <code>[]</code>, as it is expected to be a radical (''e.g.'' [C]1=CC=CC2=CC=CC=C12 for 1-naphthyl). 
-
-Substituents generated from IUPAC names or SMILES may have structural defects. The structures are retrieved from https://cactus.nci.nih.gov/chemical/structure. 
 
 == closeRing ==
 <code>closeRing.py</code> can close an incomplete ring. The selected atoms should be the ends of the ring you'd like to complete. 
 
-=== command line flags ===
+'''command line flags'''
 <pre>
-usage: closeRing.py [-h] [-if {xyz,log,com,sd}] -r atom1 atom2 ring atom1
-                    atom2 ring atom1 atom2 ring
-                    [-f {from_library,iupac,smiles,element}]
+usage: closeRing.py [-h] [-ls] [-if {xyz,log,com,sd}]
+                    [-r atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring]
                     [-o output destination]
                     [input file [input file ...]]
 
@@ -387,21 +374,76 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+  -ls, --list           list available rings
   -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
                         file format of input, required if input is stdin
   -r atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring, --ring atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring
                         substitution instructions
                         atom1 and atom2 specify the position to add the new ring
-  -f {from_library,iupac,smiles,element}, --format {from_library,iupac,smiles,element}
-                        how to get substituents given their names
-                        Default: from_library
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+
+</pre>
+
+== mapLigand ==
+<code>mapLigand.py</code> swaps the ligand on a structure for a new one. 
+
+'''command line flags'''
+<pre>
+usage: mapLigand.py [-h] [-ls] [-if {xyz,log,com,sd}] [-l ligand]
+                    [-k index [index ...]] [-o output destination]
+                    [input file [input file ...]]
+
+replace a ligand on an organometallic system
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -ls, --list           list available ligands
+  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
+                        file format of input, required if input is stdin
+  -l ligand, --ligand ligand
+                        ligand used to replace the current one
+  -k index [index ...], --key-atoms index [index ...]
+                        indices of key atoms on the ligand being replaced (1-indexed)
   -o output destination, --output output destination
                         output destination
                         Default: stdout
 </pre>
 
-=== more details ===
-Rings can be loaded from the RingFragments library, from an IUPAC name, or from SMILES. When a ring is not loaded from the library, the script guesses that the ring ends are the first two atoms. The IUPAC name or SMILES should be for a completed ring (''e.g.'' benzene, cyclopentane).
+
+== substitute ==
+<code>substitute.py</code> swaps substituents on a structure for new ones. 
+
+'''command line flags'''
+<pre>
+usage: substitute.py [-h] [-ls] [-if {xyz,log,com,sd}]
+                     [-s [n=new substituent [n=new substituent ...]]]
+                     [-o output destination]
+                     [input file [input file ...]]
+
+replace an atom or substituent with another
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -ls, --list           list available substituents
+  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
+                        file format of input, required if input is stdin
+  -s [n=new substituent [n=new substituent ...]], --substitute [n=new substituent [n=new substituent ...]]
+                        substitution instructions
+                        n is the 1-indexed position of the starting position of the
+                        substituent you are replacing
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+
+</pre>
 
 = Thermal Data and Frequencies =
 
@@ -409,7 +451,8 @@ Below are command line scripts relating to thermal corrections and normal vibrat
 
 == follow ==
 <code>follow.py</code> moves the input structure in the direction of the specified normal mode. It can also be used to create a series of structures along a normal mode to facilitate the animation of the normal mode. 
-=== command line flags ===
+
+'''command line flags'''
 <pre>
 usage: follow.py [-h] [-m mode 1 [mode 2 ...]] [-r] [-a frames] [-rt]
                  [-s max displacement] [-o mode 1 [mode 2 ...]]
@@ -437,12 +480,43 @@ optional arguments:
                         Default: stdout
 </pre>
 
+== grabThermo ==
+<code>grabThermo.py</code> will compute thermal corrections and thermochemistry when supplied with a frequency file. The script will print RRHO enthalpy, RRHO free energy, quasi-RRHO free energy, and quasi-harmonic free energy. 
+
+'''command line flags'''
+<pre>
+usage: grabThermo.py [-h] [-o OUTFILE] [-if {.log}] [-sp SP_FILE] [-t TEMP]
+                     [-w0 W0]
+                     [frequency output file [frequency output file ...]]
+
+print thermal corrections and free energy
+
+positional arguments:
+  frequency output file
+                        completed QM output file with frequency info
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {.log}, --input-format {.log}
+                        file format of input - required if input is stdin
+  -sp SP_FILE, --single-point SP_FILE
+                        file containing single-point energy
+  -t TEMP, --temperature TEMP
+                        compute thermal corrections using the specified temperature (K)
+  -w0 W0, --frequency-cutoff W0
+                        cutoff frequency for quasi free energy corrections (1/cm)
+                        Default: 100 cm^-1
+</pre>
+
 == printFreqBild ==
-<code>printFreqBild.py</code> prints a Chimera BILD file that depicts the normal mode displacements for any specified vibrational modes. By default, BILD files for all imaginary modes are printed. The default color for the displacement vectors is green. 
+<code>printFreqBild.py</code> prints a Chimera BILD file that depicts the normal mode displacements for any specified vibrational modes. By default, BILD files for all imaginary modes are printed. The default color for the displacement vectors is green. Vectors shorter than 0.1 Å are not printed. 
 
-The BILD file can be loaded into UCSF Chimera alongside the molecule to show how the atoms are moving in, for example, a transition state structure's imaginary mode.
+The BILD file can be loaded into UCSF Chimera alongside the molecule to show how the atoms are moving in, for example, a transition state structure's imaginary mode. Gaussian prints normal mode displacements relative to the "standard orientation" and not the "input orientation" (unless the 'nosymm' keyword is used). 
 
-=== command line flags ===
+'''command line flags'''
 <pre>
 usage: printFreqBild.py [-h] [-m 1,2+3,4] [-s max displacement] [-r]
                         [-c BILD 1 color [BILD 2 color ...]]
@@ -469,8 +543,69 @@ optional arguments:
                         color of vectors
 </pre>
 
-=== more details ===
+= Library =
+These scripts are used to add things to your personal AaronTools library.
 
-Vectors shorter than 0.1 Å are not printed. 
+== libaddLigand ==
+Add a ligand to your library.
 
-Gaussian prints normal mode displacements relative to the "standard orientation" and not the "input orientation" unless the 'nosymm' keyword is used. It is recommended to grab the "standard orientation" coordinates instead of using nosymm. 
+'''command line flags'''
+<pre>
+usage: libaddLigand.py [-h] [-n NAME] input file
+
+add a ligand to your personal library
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n NAME, --name NAME  Name of ligand being added to the library
+                        if no name is given, the ligand will be printed to STDOUT
+</pre>
+
+== libaddRing ==
+add a ring to your library.
+
+'''command line flags'''
+<pre>
+usage: libaddRing.py [-h] [-n NAME] -w WALK input file
+
+add a ring fragment to your personal library
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n NAME, --name NAME  Name of ring being added to the library
+                        if no name is given, the ring will be printed to STDOUT
+  -w WALK, --walk WALK  comma-separated list of atoms to define
+                        the direction the ring is traversed (1-indexed)
+</pre>
+
+== libaddSubstituent ==
+Add a substituent to your library. 
+
+'''command line flags'''
+<pre>
+usage: libaddSubstituent.py [-h] [-n NAME] -t TARGET -a AVOID -c CONFORMERS
+                            ANGLE
+                            input file
+
+add a substituent to your personal library
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n NAME, --name NAME  Name of substituent being added to the library
+                        if no name is given, the substituent will be printed to STDOUT
+  -t TARGET, --target TARGET
+                        substituent atom connected to the rest of the molecule (1-indexed)
+  -a AVOID, --avoid AVOID
+                        atom on the molecule that is connected to the substituent
+  -c CONFORMERS ANGLE, --conf CONFORMERS ANGLE
+                        number of conformers and the rotation angle (degrees) used to generate each conformer
+</pre>
