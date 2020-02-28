@@ -76,7 +76,7 @@ for struc in fr.all_geom:
 ```
 
 == Calculation Information ==
-The <code>just_geom</code> keyword controls whether the <code>FileReader</code> grabs more than the file's structure. Additional information will be stored as a dictionary in the <code>FileReader</code>'s <code>other</code> attribute. Below is a list of dictionary keys, what they are, and which of our file parsers can grab them. For QM output files, some information only usually gets printed for certain job types. 
+The <code>just_geom</code> keyword controls whether the <code>FileReader</code> grabs more than the file's structure. Additional information will be stored as a dictionary in the <code>FileReader</code>'s <code>other</code> attribute. Below is a list of dictionary keys, what they are, and which of our file parsers can grab them. For QM output files, some information only usually gets printed for certain job types. Most of these are noted in the table. 
 
 
 {| class="wikitable" 
@@ -98,30 +98,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 |-
-! scope="row" | frequency 
-| <code>Frequency</code> object 
-| no 
-| frequency only 
-| frequency only 
-| no 
-| no 
-|-
-! scope="row" | temperature 
-| temperature 
-| yes 
-| yes 
-| yes 
-| no 
-| no 
-|-
-! scope="row" | mass 
-| mass of structure in kg 
-| no 
-| yes 
-| frequency only 
-| no 
-| no 
-|-
 ! scope="row" | charge 
 | total charge of structure 
 | yes 
@@ -135,6 +111,22 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
+| no 
+| no 
+|-
+! scope="row" | frequency 
+| <code>Frequency</code> object 
+| no 
+| frequency only 
+| frequency only 
+| no 
+| no 
+|-
+! scope="row" | mass 
+| mass of structure in kg 
+| no 
+| yes 
+| frequency only 
 | no 
 | no 
 |-
@@ -234,6 +226,14 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 |-
+! scope="row" | temperature 
+| temperature 
+| yes 
+| yes 
+| yes 
+| no 
+| no 
+|-
 ! scope="row" | solvent 
 | solvent used 
 | yes 
@@ -260,6 +260,30 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 |-
 ! scope="row" | footer 
 | input file footer 
+| yes 
+| no 
+| no 
+| no 
+| no 
+|-
+! scope="row" | grid 
+| integration grid 
+| yes 
+| no 
+| no 
+| no 
+| no 
+|-
+! scope="row" | emp_dispersion
+| empirical dispersion 
+| yes 
+| no 
+| no 
+| no 
+| no 
+|-
+! scope="row" | method
+| functional and basis set 
 | yes 
 | no 
 | no 
