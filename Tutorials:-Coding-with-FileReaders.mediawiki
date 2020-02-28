@@ -24,7 +24,7 @@ fr = FileReader(("benzene.gout", "log", None))
 Here, we've replaced the filename with a tuple containing
 * the path to the file
 * the format AaronTools should read the file as
-* the content of the file we've read so far
+* the file content
 
 Because we haven't read anything from the file yet, we specify <code>None</code> in our tuple. The <code>content</code> can also be a string containing the contents of a file of the specified format or a file-like object (''e.g.'' <code>sys.stdin</code>).
 
