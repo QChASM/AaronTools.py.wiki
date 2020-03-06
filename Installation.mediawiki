@@ -11,7 +11,7 @@ In your <code>.bashrc</code> or similar:
 export PYTHONPATH=/home/username/QChASM/AaronTools:$PYTHONPATH
 export AARONLIB=/home/username/Aaron_libs
 </pre>
-The AARONLIB environmental variable can actually be set to any location, however the example above assumes you already have a user-specific library as described in the perl-version AaronTools wiki. If this is not the case, the following should be run at the command line:
+The AARONLIB environmental variable can actually be set to any location, however the example above assumes you already have a user-specific library as described in the [http://github.com/QChASM/AaronTools/wiki perl-version AaronTools wiki]. If this is not the case, the following should be run at the command line:
 <pre>
 source ~/.bashrc
 mkdir $AARONLIB/Ligands
