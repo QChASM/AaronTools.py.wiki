@@ -13,20 +13,13 @@ If you'd like more information from the file or you are using an unexpected file
 
 ```python
 from AaronTools.fileIO import FileReader
-
-fr = FileReader("benzene.log")
-```
-
-See the [https://github.com/QChASM/AaronTools.py/wiki/Tutorials:-Coding-with-FileReaders <code>FileReader</code> tutorial] for more information. 
-
-The file "benzene.log" will be read as a Gaussian output file because of the .log extension. Creating a Geometry from this FileReader is as simple as passing it to <code>Geometry</code>:
-```python
 from AaronTools.geometry import Geometry
 
+fr = FileReader("benzene.log")
 geom = Geometry(fr)
 ```
 
-For more information on the <code>FileReader</code> object, see 
+See the [https://github.com/QChASM/AaronTools.py/wiki/Tutorials:-Coding-with-FileReaders <code>FileReader</code> tutorial] for more information. 
 
 ==Writing Geometry to a File==
 ===Simple XYZ Format===
