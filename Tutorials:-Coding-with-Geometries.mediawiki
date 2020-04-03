@@ -212,7 +212,7 @@ methyl = Substituent('Me')
 geom.substitute(methyl, '7')
 ```
 
-This will work, but only once. The <code>methyl</code> atoms will be added to <code>geom</code>, so if we wanted to place a methyl somewhere else, we'd have to create a new <code>Substituent</code>. A safer alternative to the above code is 
+This will work, but only once. The <code>methyl</code> atoms will be added to <code>geom</code>. This can be useful if you want to do something with just those substituent atoms. If we wanted to place a methyl somewhere else, we'd have to create a new <code>Substituent</code>. An alternative to the above code is:
 
 ```python
 methyl = Substituent('Me')
