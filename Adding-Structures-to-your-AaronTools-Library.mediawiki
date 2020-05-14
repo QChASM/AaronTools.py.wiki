@@ -6,7 +6,65 @@ AaronTools is packaged with a number of rings, ligands, and substituents in its 
 ==Format of Ligand XYZ File==
 =Substituents=
 ==Adding Substituents to Your Personal Library==
+New substituents can be added to your personal library with the <code>libaddSubstituent</code> command line script:
+
+<pre>
+libaddSubstituent.py -n NAME -t TARGET -a AVOID -c CONFORMERS ANGLE
+</pre> 
+
+When adding a new substituent, you should use a structure with the substituent connected to another atom. The index of this atom should be used as <code>AVOID</code> for the <code>libaddSubstituent</code> script. The substituent atom connected to the "avoid" atom is the <code>TARGET</code>. The number of conformers for AARON's hierarchical search and the angle between each conformer are <code>CONFORMERS</code> and <code>ANGLE</code>, respectively. 
+
+As an example, we'll use <code>libaddSubstituent</code> to add a phenyl ring to our library starting from this toluene structure:
+
+<pre>
+15
+
+C     -4.20339   -0.06691   -0.00131
+C     -4.19394   -1.46592   -0.00065
+C     -2.99654    0.64078   -0.00092
+C     -1.78023   -0.05054    0.00013
+C     -1.77078   -1.44955    0.00079
+C     -2.97763   -2.15724    0.00040
+H     -2.97032   -3.23955    0.00091
+H     -0.82981   -1.98437    0.00161
+H     -5.12759   -2.01341   -0.00096
+H     -5.14436    0.46792   -0.00213
+H     -3.00385    1.72310   -0.00143
+C     -0.45179    0.72846    0.00057
+H     -0.49330    1.54892   -0.74677
+H      0.38697    0.04751   -0.25671
+H     -0.26821    1.16409    1.00552
+</pre>
+[[https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/SubstituentGuides/toluene.png]]
+
+The methyl group starts with atom 12 and connects to atom 4 of the phenyl ring. We'll consider 2 conformers that are 90 degrees apart. To add this structure (from toluene.xyz), run
+
+<pre>
+libaddSubstituent.py -n phenyl -t 4 -a 12 -c 2 90
+</pre> 
+
 ==Format of Substituent XYZ File==
+The comment line of the XYZ file contains the conformer information. The first atom in the file is the atom that connects to the rest of the structure. The substituent is also oriented so that the bond to the molecule is along the x-axis. If this substituent is used with the Perl version of AARON/AaronTools, the distance from the origin to the first atom should be roughly the length of the carbon-X bond (X is the atom's element). 
+
+The phenyl substituent from the example is
+<pre>
+11
+CF:2,90
+C      1.49318    0.00000   -0.00000
+C      2.15765   -1.20330   -0.28027
+C      2.23789    1.15606    0.27517
+C      4.28725   -0.09297   -0.01271
+C      3.63039    1.10760    0.26979
+C      3.54948   -1.24768   -0.28759
+H      1.56687   -2.08812   -0.48996
+H      4.06028   -2.18022   -0.50725
+H      5.37268   -0.12853   -0.01823
+H      4.20485    2.00355    0.48521
+H      1.72026    2.08265    0.49524
+</pre>
+
+[[https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/SubstituentGuides/phenyl.png]]
+
 =Rings=
 ==Adding Rings to Your Personal Library==
 New rings can be added to your personal library with the <code>libaddRing</code> command line script:
