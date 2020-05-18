@@ -27,6 +27,6 @@ export PATH=$PATH:/home/username/QChASM/AaronTools/bin
 </pre>
 
 =Windows=
-If you only need AaronTools.py to use with [http://github.com/QChASM/ChimAARON ChimAARON], then:
+If you only need AaronTools.py to use with [http://github.com/QChASM/ChimAARON SEQCROW], then:
 # Download [https://github.com/QChASM/AaronTools.py/archive/master.zip AaronTools.py-master.zip]
 # Unzip AaronTools.py-master.zip and move to a directory called AaronTools in C:\Users\[user]\AppData\Local\UCSF\ChimeraX\[version]\site-packages
