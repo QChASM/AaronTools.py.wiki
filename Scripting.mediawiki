@@ -1,30 +1,40 @@
 ==Importing AaronTools==
 The AaronTools module should be available if the PYTHONPATH environmental variable was set appropriately as described in [[Installation]].
 To make sure this is working, open your python3 interpreter and try to do the following:
-<pre>
+```python
 from AaronTools.geometry import Geometry
-</pre>
+```
 
 ==Loading Geometry object==
 A Geometry object can be read from many file types. The following example is for reading from an xyz file found in the current directory and printing the center of mass for heavy atoms:
-<pre>
+```python
 from AaronTools.geometry import Geometry
 
 geom = Geometry("my_geom.xyz")
 print(geom.COM(heavy_only=True, mass_weight=True))
-</pre>
+```
 
 ==Getting help==
-Documentation can be read in a man-page like fashion by using the pydoc command (see <code>pydoc --help</code>).
+Documentation can be read in a man-page like fashion by using the pydoc command (see <code>pydoc --help</code>; use <code>pydoc3</code> if the default <code>pydoc</code> uses Python 2).
 For all help available for a module:
- pydoc AaronTools.fileIO
+```sh
+pydoc AaronTools.fileIO
+```
 For help with a specific class (eg: Geometry object)
- pydoc AaronTools.geometry.Geometry
+```sh
+pydoc AaronTools.geometry.Geometry
+```
 Or for a specific method:
- pydoc AaronTools.geometry.Geometry.RMSD
+```sh
+pydoc AaronTools.geometry.Geometry.RMSD
+```
 Help can also be opened in a web-browser for more user-friendly navigation:
- pydoc -b
+```sh
+pydoc -b
+```
 Finally, help can be accessed from within the python interpreter:
+```sh
  $ python3
- > from AaronTools.geometry import Geometry
- > help(Geometry)
+ >>> from AaronTools.geometry import Geometry
+ >>> help(Geometry)
+```
