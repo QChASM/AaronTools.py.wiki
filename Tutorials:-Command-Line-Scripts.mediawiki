@@ -3,27 +3,27 @@ Here, you will find tutorials and generalizations for AaronTools' various comman
 =File Input/Output=
 ==Reading a File==
 To get a command line script to read a file, it can be as simple as passing the path to the file to the script:
-<pre>
-printXYZ.py benzene.log
-</pre>
+```sh
+$ printXYZ.py benzene.log
+```
 
 If the file can an unexpected extension, you can pass the format to the <code>-if</code> flag:
-<pre>
-printXYZ.py benzene.gout -if log
-</pre>
+```sh
+$ printXYZ.py benzene.gout -if log
+```
 
 Many of our scripts also support reading the structure from standard input (''e.g.'' pipes (<code>|</code>), here documents (<code><</code>)). The <code>-if</code> flag must be specified when using standard input. This can be used to avoid writing intermediate files.
-<pre>
-substitute.py benzene.xyz -s H=F | bond.py -if xyz -c 6 7 0.3
-</pre>
+```
+$ substitute.py benzene.xyz -s H=F | bond.py -if xyz -c 6 7 0.3
+```
 
 ==Writing Geometry to a File==
 Many of our scripts accept the <code>-o</code> flag to specify the destination of the output. If no <code>-o</code> flag is specified, the script's normal output will be printed to the standard output.
 
 The <code>printXYZ.py</code> command can be used to convert any AaronTools-readable file (.xyz, Gaussian09 .log file, Gaussian .com file) into an XYZ file:
 
-<pre>
-~>printXYZ.py benzene.log
+```
+$ printXYZ.py benzene.log
 12
 
 C     -4.20339   -0.06691   -0.00131
@@ -38,13 +38,14 @@ H     -5.12759   -2.01341   -0.00096
 H     -5.14436    0.46792   -0.00213
 H     -0.84658    0.49695    0.00044
 H     -3.00385    1.72310   -0.00143
-</pre>
+$
+```
 
 =Finding Atoms=
 Atoms can be specified by index (1-indexed) or by element. For example, to turn a benzene molecule into perfluorobenzene, we can substitute all hydrogens with fluorines:
-<pre>
-substitute.py benzene.xyz -s H=F
-</pre>
+```sh
+$ substitute.py benzene.xyz -s H=F
+```
 =Structure Modification=
 ==Changing Substituents==
 In this tutorial, we will be building 2,4,6-trinitrotoluene (TNT) from benzene and the substituents in the AaronTools Library. Here is the benzene structure we are starting with:
@@ -70,22 +71,22 @@ For reference, here is how the atoms are ordered:
 
 We can get to by running AaronTools' <code>substitute.py</code> script twice. First, let's turn our benzene into toluene by changing atom 7 into a methyl group:
 
-<pre>
-substitute.py benzene.xyz -s 7=Me -o toluene.xyz
-</pre>
+```sh
+$ substitute.py benzene.xyz -s 7=Me -o toluene.xyz
+```
 
 Our benzene structure is in benzene.xyz. "Me" is the name of the methyl substituent in the AaronTools library. The resulting structure will be saved to toluene.xyz.
 
 Now, we can change some hydrogens into nitro groups. Because of the nature of our first substitution, all of the remaining hydrogens on the ring still have the same numbering. Therefore, our ''ortho'' and ''para'' positions are 8, 9, and 12. We can run the <code>substitute.py</code> script again to turn these into nitro groups:
 
-<pre>
-substitute.py toluene.xyz -s 8,9,12=NO2 -o tnt.xyz
-</pre>
+```sh
+$ substitute.py toluene.xyz -s 8,9,12=NO2 -o tnt.xyz
+```
 
 We're using the toluene.xyz that we created in the previous step. "NO2" is the name of the nitro substituent in the AaronTools library. We are writing this to a file named tnt.xyz. 
 
 We could combine these two steps into one by simply specifying both substitution instructions:
 
-<pre>
-substitute.py benzene.xyz -s 7=Me 8,9,12=NO2 -o tnt.xyz
-</pre>
+```sh
+$ substitute.py benzene.xyz -s 7=Me 8,9,12=NO2 -o tnt.xyz
+```
