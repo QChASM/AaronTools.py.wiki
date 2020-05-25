@@ -1,32 +1,32 @@
 =Linux/Mac=
 == Download from GitHub ==
 Clone AaronTools.py from GitHub into a directory named "AaronTools". 
-<pre>
+```sh
 cd ~/QChASM
 git clone https://github.com/QChASM/AaronTools.py.git AaronTools
-</pre>
+```
 
 == Set up environment ==
 In your <code>.bashrc</code> or similar:
-<pre>
-export PYTHONPATH=/home/username/QChASM/AaronTools:$PYTHONPATH
+```sh
+export PYTHONPATH=/home/username/QChASM/:$PYTHONPATH
 export AARONLIB=/home/username/Aaron_libs
-</pre>
+```
 The AARONLIB environmental variable can be set to any location.
 If you have not already done so (for example to use the [http://github.com/QChASM/AaronTools/wiki Perl version of AaronTools], the following should be run at the command line:
-<pre>
+```sh
 source ~/.bashrc
 mkdir $AARONLIB/Ligands
 mkdir $AARONLIB/Subs
 mkdir $AARONLIB/TS_geoms
-</pre>
+```
 
 To access the AaronTools command line scripts more easily, you can add AaronTools/bin to your PATH environment variable. In your shell's startup file (''e.g.'' .bashrc):
-<pre>
+```sh
 export PATH=$PATH:/home/username/QChASM/AaronTools/bin
-</pre>
+```
 
 =Windows=
-If you only need AaronTools.py to use with [http://github.com/QChASM/ChimAARON SEQCROW], then:
+If you only need AaronTools.py to use with [http://github.com/QChASM/SEQCROW SEQCROW], then:
 # Download [https://github.com/QChASM/AaronTools.py/archive/master.zip AaronTools.py-master.zip]
 # Unzip AaronTools.py-master.zip and move to a directory called AaronTools in C:\Users\[user]\AppData\Local\UCSF\ChimeraX\[version]\site-packages
