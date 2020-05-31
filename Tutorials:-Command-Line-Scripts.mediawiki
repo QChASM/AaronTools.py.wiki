@@ -20,7 +20,7 @@ $ substitute.py benzene.xyz -s H=F | bond.py -if xyz -c 6 7 0.3
 ==Writing Geometry to a File==
 Many of our scripts accept the <code>-o</code> flag to specify the destination of the output. If no <code>-o</code> flag is specified, the script's normal output will be printed to the standard output.
 
-The <code>printXYZ.py</code> command can be used to convert any AaronTools-readable file (.xyz, Gaussian09 .log file, Gaussian .com file) into an XYZ file:
+The <code>printXYZ.py</code> command can be used to convert any AaronTools-readable file (.xyz, Gaussian .log file, Gaussian .com file, ORCA .out file) into an XYZ file:
 
 ```
 $ printXYZ.py benzene.log
