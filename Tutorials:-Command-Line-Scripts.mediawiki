@@ -12,9 +12,9 @@ If the file can an unexpected extension, you can pass the format to the <code>-i
 $ printXYZ.py benzene.gout -if log
 ```
 
-Many of our scripts also support reading the structure from standard input (''e.g.'' pipes (<code>|</code>), here documents (<code><<</code>)). The <code>-if</code> flag must be specified when using standard input. This can be used to avoid writing intermediate files.
+Many of our scripts also support reading the structure from standard input (''e.g.'' pipes (<code>|</code>), here documents (<code><<</code>)). The input is assumed to be in XYZ format, but <code>-if</code> can be used to specify other formats. This can be used to avoid writing intermediate files.
 ```
-$ substitute.py benzene.xyz -s H=F | bond.py -if xyz -c 6 7 0.3
+$ substitute.py benzene.xyz -s H=F | bond.py xyz -c 6 7 0.3
 ```
 
 ==Writing Geometry to a File==
