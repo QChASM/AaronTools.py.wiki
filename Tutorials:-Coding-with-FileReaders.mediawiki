@@ -83,7 +83,7 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 
 
 {| class="wikitable" 
-!colspan="7" | <code>FileReader.other</code> Dictionary Keys
+!colspan="8" | <code>FileReader.other</code> Dictionary Keys
 |-
 ! scope="col" | key  
 ! scope="col" | description 
