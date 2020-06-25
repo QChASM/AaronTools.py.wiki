@@ -27,6 +27,38 @@ export PATH=$PATH:/home/username/QChASM/AaronTools/bin
 ```
 
 =Windows=
+==SEQCROW==
 If you only need AaronTools.py to use with [http://github.com/QChASM/SEQCROW SEQCROW], then:
 # Download [https://github.com/QChASM/AaronTools.py/archive/master.zip AaronTools.py-master.zip]
 # Unzip AaronTools.py-master.zip and move to a directory called AaronTools in C:\Users\[user]\AppData\Local\UCSF\ChimeraX\[version]\site-packages
+
+==Windows 10==
+===Download from GitHub===
+====Command Prompt====
+*Open the Command Prompt. 
+*Clone AaronTools.py from GitHub into a directory named "AaronTools":
+```
+C:>cd %HOMEPATH%
+C:\Users\CoolUser>mkdir QChASM
+C:\Users\CoolUser>cd QChASM
+C:\Users\CoolUser\QChASM>git clone https://github.com/QChASM/AaronTools.py.git AaronTools
+```
+====GitHub Desktop====
+* File &rarr; Clone repository...
+* on the URL tab, enter https://github.com/QChASM/AaronTools.py.git
+* remove the '.py' from the end of the local path, or otherwise select a folder named AaronTools
+* click 'Clone'
+
+===Environment setup===
+* On the taskbar, search "Edit environment variables for your account". This should bring up the environment variable settings. 
+* If the PYTHONPATH environment variable is not set:
+** click 'New...'
+** in the 'Variable name' line, type PYTHONPATH
+** for the 'Variable value', click 'Browse Directory...' can locate the directory containing Aarontools (C:\Users\CoolUser\QChASM in the command prompt example above).
+** click 'OK'
+* If the PYTHONPATH environment variable is set:
+** select PYTHONPATH on the variable list and click 'Edit...'
+** add a semicolon (;) to the end of the current variable value
+** type out the path to the directory containing AaronTools (C:\Users\CoolUser\QChASM in the command prompt example above).
+** click 'OK'
+
