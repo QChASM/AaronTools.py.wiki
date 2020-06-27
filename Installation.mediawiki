@@ -61,4 +61,7 @@ C:\Users\CoolUser\QChASM>git clone https://github.com/QChASM/AaronTools.py.git A
 ** add a semicolon (;) to the end of the current variable value
 ** type out the path to the directory containing AaronTools (C:\Users\CoolUser\QChASM in the command prompt example above).
 ** click 'OK'
-
+* Setup your AaronTools libraries
+** set the AARONLIB environment variable to your AaronTools libraries folder
+*** If the variable is not set, it will default to a folder named 'Aaron_libs' in your user folder
+** Create folders named 'Ligands', 'Subs', and 'Rings' in your AaronTools libraries folder
