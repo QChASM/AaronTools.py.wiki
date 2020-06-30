@@ -172,8 +172,7 @@ from AaronTools.finders import BondsFrom
 geom = Geometry('benzene.xyz')
 h1 = geom.find('H')[0]
 
-meta_finder = (BondsFrom(h1, 4), 'H')
-meta_hs = geom.find(*meta_finder)
+meta_hs = geom.find(BondsFrom(h1, 4), 'H')
 ```
 
 To create your own working <code>Finder</code> subclass, you'll need to define a <code>get_matching_atoms</code> method, which is given a list of atoms and the geometry passed to <code>Geometry.find</code>. This method should return a list of the given atoms that match the <code>Finder</code>'s criteria. 
