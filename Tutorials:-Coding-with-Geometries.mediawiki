@@ -172,7 +172,7 @@ from AaronTools.finders import BondsFrom
 geom = Geometry('benzene.xyz')
 h1 = geom.find('H')[0]
 
-meta_finder = (bonds_from(h1, 4), 'H')
+meta_finder = (BondFrom(h1, 4), 'H')
 meta_hs = geom.find(*meta_finder)
 ```
 
