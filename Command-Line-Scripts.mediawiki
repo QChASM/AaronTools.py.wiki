@@ -2,7 +2,7 @@
 
 The available flags for any of the command line scripts can be determined by running the script with the <code>-h</code> flag:
 
-```sh
+```console-session
 $> printFreqBild.py -h
 usage: printFreqBild.py [-h] [-m MODE_STR] [-s SCALE] [-r]
                         [-c COLOR [COLOR ...]]
