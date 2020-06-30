@@ -280,63 +280,49 @@ geom = Geometry('benzene.xyz')
 benzene_ring = Ring('benzene')
 ```
 
-We could identify adjacent hydrogen atoms by opening the benzene structure in a molecule viewer. However, we won't be making TIPS-pentacene from benzene in one fell swoop. To find the positions we want to modify for each substitution, we would have to open intermediate structures between benzene and the final structure. Instead, we'll try to get clever with how we determine what positions we're modifying. We can find hydrogens that are on adjacent carbons by finding one hydrogen and looking for the closest hydrogen to that hydrogen:
+We could identify adjacent hydrogen atoms by opening the benzene structure in a molecule viewer. However, we won't be making TIPS-pentacene from benzene in one fell swoop. To find the positions we want to modify for each substitution, we would have to open intermediate structures between benzene and the final structure. Instead, we'll try to get clever with how we determine what positions we're modifying. We can find hydrogens that are on adjacent carbons by looking for hydrogen atoms that are three bonds away from each other:
 ```python
- hydrogens = geom.find('H')
+from AaronTools.finders import BondsFrom
+
+hydrogens = geom.find('H')
 h1 = hydrogens[0]
-min_dist = None
-for h in hydrogens[1:]:
-    d = h.dist(h1)
-    if min_dist is None or d < min_dist:
-        min_dist = d
-        h2 = h
+h2 = geom.find(BondsFrom(h1, 3), 'H')[0]
+
 ```
 
 Later, it'll be useful to know what carbons these hydrogens are connected to:
 ```python
-_, c1, c2, _ = geom.shortest_path(h1, h2)
+c1 = geom.find_exact(BondsFrom(h1, 1))[0]
+c2 = geom.find_exact(BondsFrom(h2, 1))[0]
 ```
-
-The <code>shortest_path</code> method will return a list of all atoms on the shortest bonding path between <code>h1</code> and <code>h2</code>, including <code>h1</code> and <code>h2</code>. 
 
 Now, we can attach the benzene ring to make naphthalene. We will then attach another benzene ring to make anthracene, and then two more benzene rings will get us to pentacene. A loop is well-suited for this repetitive task:
 ```python
 for i in range(0, 4):
     geom.ring_substitute([h1, h2], benzene_ring)
 
-    hydrogens = benzene_ring.find('H')
-    h1 = None
-    h2 = None
-    for h in hydrogens:
-        path1 = geom.shortest_path(c1, h)
-        path2 = geom.shortest_path(c2, h)
-        if len(path1) == 2*i + 4 and len(path2) == 2*i + 5:
-            h1 = h
-        if len(path2) == 2*i + 4 and len(path1) == 2*i + 5:
-            h2 = h
+    h1 = geom.find(BondsFrom(c1, 2*i + 3), BondsFrom(c2, 2*i + 4), \
+                   benzene_ring.atoms, 'H')[0]
+    h2 = geom.find(BondsFrom(c2, 2*i + 3), BondsFrom(c1, 2*i + 4), \
+                   benzene_ring.atoms, 'H')[0]
 
     benzene_ring = Ring('benzene')
 ```
 
-At the start of the outermost loop, we are attaching the new benzene ring at the <code>h1</code> and <code>h2</code> positions. Then, we need to find where we will attach the next benzene ring. We look at each hydrogen atom that's left on the newly-added benzene ring and see how far it is from the carbon atoms on the original benzene ring. Each ring adds two atoms between the original carbons and the next hydrogens. Finally, we grab a new benzene ring from the library for the next iteration of the loop. 
+At the start of the outermost loop, we are attaching the new benzene ring at the <code>h1</code> and <code>h2</code> positions. Then, we need to find where we will attach the next benzene ring. We look at each hydrogen atom that's left on the newly-added benzene ring and see how far it is from the carbon atoms on the original benzene ring. Each ring adds two bonds between the original carbons and the next hydrogens. Finally, we grab a new benzene ring from the library for the next iteration of the loop. 
 
 That loop will get us pentacene, but we haven't added the TIPS groups yet. An easy time to add the TIPS groups would be once we get to anthracene. At anthracene, there will be two hydrogens on the ring we just added that we can substitute with something else. We'll start by substituting each of those hydrogens with an alkynyl group. Then, we'll replace the alkynyl's hydrogen with a silyl. Finally, we'll replace the silyl group's hydrogens with isopropyl groups. These isopropyl groups will be a bit crowded, so we'll let AaronTools rotate them to decrease the LJ potential. We'll do all of this before we grab the new benzene ring so we can easily access the hydrogen atoms on the ring we just added:
 ```python
 for i in range(0, 4):
     geom.ring_substitute([h1, h2], benzene_ring)
 
-    hydrogens = benzene_ring.find('H')
-    h1 = None
-    h2 = None
-    for h in hydrogens:
-        path1 = geom.shortest_path(c1, h)
-        path2 = geom.shortest_path(c2, h)
-        if len(path1) == 2*i + 4 and len(path2) == 2*i + 5:
-            h1 = h
-        if len(path2) == 2*i + 4 and len(path1) == 2*i + 5:
-            h2 = h
+    h1 = geom.find(BondsFrom(c1, 2*i + 3), BondsFrom(c2, 2*i + 4), \
+                   benzene_ring.atoms, 'H')[0]
+    h2 = geom.find(BondsFrom(c2, 2*i + 3), BondsFrom(c1, 2*i + 4), \
+                   benzene_ring.atoms, 'H')[0]
     
     if i == 1:
+        hydrogens = benzene_ring.find('H')
         for h in hydrogens:
             if h not in [h1, h2]:
                 alkynyl = Substituent('CCH')
