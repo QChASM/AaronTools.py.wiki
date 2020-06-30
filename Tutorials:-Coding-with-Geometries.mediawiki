@@ -146,19 +146,6 @@ This will return
    H    -2.97032000   -3.23955000    0.00091000   0  7,
    H    -3.00385000    1.72310000   -0.00143000   0  12]
 ```
-==Finders==
-AaronTools also has a <code>Finder</code> class. An instance of a <code>Finder</code> can be passed to <code>Geometry.find</code> like an atom specifier. As an example, we can find the hydrogen atoms <i>meta</i> to another hydrogen on our benzene ring using <code>BondsFrom</code>, which is a subclass of <code>Finder</code>:
-```python
-from AaronTools.finders import BondsFrom
-
-geom = Geometry('benzene.xyz')
-h1 = geom.find('H')[0]
-
-meta_finder = (bonds_from(h1, 4), 'H')
-meta_hs = geom.find(*meta_finder)
-```
-
-To create your own working <code>Finder</code> subclass, you'll need to define a <code>get_matching_atoms</code> method, which is given a list of atoms and the geometry passed to <code>Geometry.find</code>. This method should return a list of the given atoms that match the <code>Finder</code>'s criteria. 
 
 ==combining specifiers==
 A list of atom specifiers can be given to get a list of all atoms matching any of the specifiers in the list. For example:
@@ -176,6 +163,20 @@ If atom specifiers are passed as separate arguments, the returned atoms will mat
 ```python
 cat.find('key', 'N')
 ```
+
+==Finders==
+AaronTools also has a <code>Finder</code> class. An instance of a <code>Finder</code> can be passed to <code>Geometry.find</code> like an atom specifier. As an example, we can find the hydrogen atoms <i>meta</i> to another hydrogen on our benzene ring using <code>BondsFrom</code>, which is a subclass of <code>Finder</code>:
+```python
+from AaronTools.finders import BondsFrom
+
+geom = Geometry('benzene.xyz')
+h1 = geom.find('H')[0]
+
+meta_finder = (bonds_from(h1, 4), 'H')
+meta_hs = geom.find(*meta_finder)
+```
+
+To create your own working <code>Finder</code> subclass, you'll need to define a <code>get_matching_atoms</code> method, which is given a list of atoms and the geometry passed to <code>Geometry.find</code>. This method should return a list of the given atoms that match the <code>Finder</code>'s criteria. 
 =Structure Modification=
 ==Changing Substituents==
 In this tutorial, we will be building 2,4,6-trinitrotoluene (TNT) from benzene and the substituents in the AaronTools Library. Here is the benzene structure we are starting with:
