@@ -37,7 +37,7 @@ If you only need AaronTools.py to use with [http://github.com/QChASM/SEQCROW SEQ
 ====Command Prompt====
 *Open the Command Prompt. 
 *Clone AaronTools.py from GitHub into a directory named "AaronTools":
-```
+```powershell
 C:>cd %HOMEPATH%
 C:\Users\CoolUser>mkdir QChASM
 C:\Users\CoolUser>cd QChASM
