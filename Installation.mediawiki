@@ -1,3 +1,8 @@
+=Requirement=
+python 3.x
+
+Numpy 1.x
+
 =Linux/Mac=
 == Download from GitHub ==
 Clone AaronTools.py from GitHub into a directory named "AaronTools". 
