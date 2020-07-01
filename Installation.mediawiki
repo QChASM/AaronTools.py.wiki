@@ -1,7 +1,6 @@
 =Requirement=
 python 3.x
-
-Numpy 1.x
+scipy 0.13.x 
 
 =Linux/Mac=
 == Download from GitHub ==
