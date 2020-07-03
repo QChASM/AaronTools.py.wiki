@@ -176,6 +176,21 @@ meta_hs = geom.find(BondsFrom(h1, 4), 'H')
 ```
 
 To create your own working <code>Finder</code> subclass, you'll need to define a <code>get_matching_atoms</code> method, which is given a list of atoms and the geometry passed to <code>Geometry.find</code>. This method should return a list of the given atoms that match the <code>Finder</code>'s criteria. 
+
+AaronTools has several built-in finders:
+* <code>BondsFrom(Atom, int)</code> - atoms <code>int</code> bonds away from <code>Atom</code>
+* <code>WithinBondsOf(Atom, int)</code> - atoms <code>int</code> bonds or fewer away from <code>Atom</code>
+* <code>BondedTo(Atom)</code> - atoms bonded to <code>Atom</code>
+* <code>WithinRadiusFromPoint(point, radius)</code> - atoms within <code>radius</code> of <code>point</code>
+* <code>WithinRadiusFromAtom(point, Atom)</code> - atoms within <code>radius</code> of <code>Atom</code>
+* <code>NotAny(*args)</code> - atoms not matching and of <code>*args</code>; <code>*args</code> can be anything <code>Geometry.find</code> accepts
+* <code>AnyTransitionMetal()</code> - any transition metal
+* <code>AnyNonTransitionMetal()</code> - any non-transition metal
+* <code>HasAttribute(attribute_name)</code> - atoms with an attribute named <code>attribute_name</code>
+* <code>VSEPR(geometry_name)</code> - atoms with specified VSEPR geometry - see Atom.get_shape for a list
+* <code>BondedElements(*elements, match_exact=bool)</code> - atoms bonded to specified elements; <code>match_exact</code> controls whether bonded elements need to match exactly
+* <code>NumberOfBonds(int)</code> - atoms bonded to <code>int</code> atoms
+
 =Structure Modification=
 ==Changing Substituents==
 In this tutorial, we will be building 2,4,6-trinitrotoluene (TNT) from benzene and the substituents in the AaronTools Library. Here is the benzene structure we are starting with:
