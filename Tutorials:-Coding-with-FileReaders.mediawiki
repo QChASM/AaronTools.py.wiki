@@ -194,7 +194,7 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 |-
 ! scope="row" | hpmodes 
-| whether high-precision frequencies were requested 
+| high-precision normal modes requested 
 | no 
 | yes 
 | no 
@@ -203,7 +203,7 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 |-
 ! scope="row" | finished 
-| if the computation has finished without error 
+| computation finished without error 
 | no 
 | yes 
 | yes 
@@ -224,8 +224,8 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | current status of convergence criteria 
 | no 
 | yes 
-| no 
-| no
+| yes 
+| yes 
 | no 
 | no 
 |-
