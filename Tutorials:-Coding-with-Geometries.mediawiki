@@ -39,29 +39,37 @@ geom = Geometry('benzene.xyz')
 ...
 geom.write(outfile='tnt.xyz')
 ```
-===Other Formats===
-At the time of writing, only writing XYZ files is supported. 
-
-To write a file in one of the other formats AaronTools supports, you'll need to use a FileWriter class method:
+===Other Keywords===
+The <code>style</code> keyword determines the file format. It can be <code>xyz</code>, <code>com</code>, <code>inp</code>, or <code>in</code>.
 
 ```python
 from AaronTools.geometry import Geometry
-from AaronTools.fileIO import FileWriter
 
 geom = Geometry("benzene.xyz")
 ...
-FileWriter.write_file(geom, style="xyz", append=True, outfile="tnt.xyz")
+geom.write_file(geom, style="xyz", append=True, outfile="tnt.xyz")
 ```
-or 
+<code>append=True</code> means AaronTools will open the output file in append mode instead of write mode. 
+Here, we've specified a path to the output file using the <code>outfile</code> keyword. If we did not specify an output file (same as <code>outfile=None</code>), the name of the output file would be <code>geom.name</code> plus <code>".xyz"</code>. 
+----
+Writing input files for Gaussian, ORCA, or Psi4 requires a <code>Theory</code> object. Additional options may be passed as a dictionary to the <code>other_kw_dict</code> keyword: 
 ```python
-FileWriter.write_xyz(geom, append=True, outfile="tnt.xyz")
+from AaronTools.theory import Basis, BasisSet, Functional, EmpiricalDispersion, Theory
+
+theory = Theory(charge=0, \
+                multiplicity=1, \
+                functional=Functional("PBE0", False), \
+                basis=BasisSet([Basis('6-31G', ['H']), Basis('6-31+G**', ['C', 'N', 'O'])]), \
+                empirical_dispersion=EmpiricalDispersion("Becke-Johnson damped Grimme D3"), \
+         )
+
+kw_dict = {Theory.GAUSSIAN_ROUTE: {"opt":  ['VeryTight'], \
+                                   "freq": ['hpmodes', 'noraman'], \
+           }
+}
+
+geom.write_file(style="com", step=1.1, theory=theory, other_kw_dict=kw_dict, outfile="tnt.com")
 ```
-
-Here, we've specified a path to the output file using the <code>outfile</code> keyword. If we did not specify an output file or specified <code>outfile=None</code>, the name of the output file would be <code>geom.name</code> with an ".xyz" extension. 
-
-<code>append=True</code> means AaronTools will open the output file, "tnt.xyz", in append mode. 
-
-
 
 =Finding Atoms=
 The <code>Geometry</code> class has two methods that make finding atoms easier: <code>find</code> and <code>find_exact</code>. Most of our command line scripts that require atom targets (''e.g.'' <code>substitute.py</code>, <code>translate.py</code>, <code>rotate.py</code>) use one of these methods. For example, to turn a benzene molecule into perfluorobenzene, we can substitute all hydrogens with fluorines:
