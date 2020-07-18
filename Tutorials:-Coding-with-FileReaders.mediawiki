@@ -188,7 +188,7 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | sum of elec. energy and free energy correction 
 | no 
 | yes (RRHO)
-| yes (Quasi-RRHO)<sup>[1]</sup>
+| yes (Quasi-RRHO)
 | yes (RRHO)
 | no 
 | no 
@@ -319,5 +319,3 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 |}
-
-# ORCA's documentation states that the quasi-RRHO treatment of vibrational entropy is only applied to modes below 35 cm<sup>-1</sup>. This differs from our implementation, which applies the treatment to all modes below the specified threshold.
