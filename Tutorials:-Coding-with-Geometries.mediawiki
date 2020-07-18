@@ -344,26 +344,25 @@ for i in range(0, 4):
                    benzene_ring.atoms, 'H')[0]
     
     if i == 1:
-        hydrogens = benzene_ring.find('H')
+        hydrogens = benzene_ring.find('H', NotAny(h1, h2))
         for h in hydrogens:
-            if h not in [h1, h2]:
-                alkynyl = Substituent('CCH')
-                geom.substitute(alkynyl, h)
+            alkynyl = Substituent('CCH')
+            geom.substitute(alkynyl, h)
                 
-                silyl = Substituent('SiH3')
-                alkynyl_h = alkynyl.find('H')[0]
-                geom.substitute(silyl, alkynyl_h)
+            silyl = Substituent('SiH3')
+            alkynyl_h = alkynyl.find('H')[0]
+            geom.substitute(silyl, alkynyl_h)
                 
-                silicon = silyl.find('Si')[0]
-                for silyl_h in silyl.find('H'):
-                    isopropyl = Substituent('iPr')
-                    isopropyl_start = isopropyl.atoms[0]
-                    geom.substitute(isopropyl, silyl_h)
+            silicon = silyl.find('Si')[0]
+            for silyl_h in silyl.find('H'):
+                isopropyl = Substituent('iPr')
+                isopropyl_start = isopropyl.atoms[0]
+                geom.substitute(isopropyl, silyl_h)
                     
-                    geom.minimize_torsion(isopropyl, 
-                                          silicon.bond(isopropyl_start), 
-                                          silicon,
-                                          increment=10)
+                geom.minimize_torsion(isopropyl, 
+                                      silicon.bond(isopropyl_start), 
+                                      silicon,
+                                      increment=10)
     
     benzene_ring = Ring('benzene')
 ```
