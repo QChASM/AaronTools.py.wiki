@@ -54,7 +54,7 @@ Here, we've specified a path to the output file using the <code>outfile</code> k
 ----
 Writing input files for Gaussian, ORCA, or Psi4 requires a <code>Theory</code> object. Additional options may be passed as a dictionary to the <code>other_kw_dict</code> keyword: 
 ```python
-from AaronTools.theory import Basis, BasisSet, Functional, EmpiricalDispersion, Theory
+from AaronTools.theory import *
 
 theory = Theory(charge=0, \
                 multiplicity=1, \
@@ -63,8 +63,8 @@ theory = Theory(charge=0, \
                 empirical_dispersion=EmpiricalDispersion("Becke-Johnson damped Grimme D3"), \
          )
 
-kw_dict = {Theory.GAUSSIAN_ROUTE: {"opt":  ['VeryTight'], \
-                                   "freq": ['hpmodes', 'noraman'], \
+kw_dict = {GAUSSIAN_ROUTE: {"opt":  ['VeryTight'], \
+                            "freq": ['hpmodes', 'noraman'], \
            }
 }
 
