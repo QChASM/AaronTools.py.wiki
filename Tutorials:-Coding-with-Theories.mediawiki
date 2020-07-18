@@ -1,0 +1,91 @@
+= Overview = 
+AaronTools' <code>Theory</code> object keeps much of the code for writing quantum chemistry input files similar across different software packages. Here, we will cover the basics of creating and using a <code>Theory</code>. 
+
+= Creation = 
+Several objects and variables must be passed to <code>Theory</code> to make it usable. Each of the necessary objects are found in the <code>AaronTools.theory</code> package. We'll briefly cover each of these. 
+== Functional ==
+The <code>Functional</code> object is used to keep functional keywords the same across different formats. As an example:
+```python
+from AaronTools.theory import Functional
+
+fun = Functional("PBE0", is_semiempirical=False)
+```
+When used with a Gaussian input file, this functional will use the Gaussian keyword for PBE0 (PBE1PBE). 
+
+== BasisSet ==
+The <code>BasisSet</code> object is a collection of <code>Basis</code> and <code>ECP</code> objects. 
+```python
+from AaronTools.theory import Basis, ECP, BasisSet
+
+basis = BasisSet([
+                  Basis("cc-pVTZ", ['C', 'H', 'O', 'N']), 
+                  Basis("cc-pVTZ", ['C', 'H', 'O', 'N'], aux_type='C'), 
+                  Basis("cc-pVTZ-PP", ['Ir']),
+                  Basis("cc-pVTZ-PP", ['Ir'], aux_type='C')
+                 ], [
+                  ECP("SK-MCDHF-RSC", ['Ir'])
+                 ]
+)
+```
+The <code>aux_type</code> keyword is used for ORCA and Psi4 input files to specify auxiliary basis sets. A list of elements that use that basis set must be given to a <code>Basis</code> or <code>ECP</code>. 
+
+== EmpiricalDispersion ==
+The <code>EmpiricalDispersion</code> object keeps specifying dispersion corrections consistent across different formats. 
+```python
+from AaronTools.theory import EmpiricalDispersion
+
+disp = EmpiricalDispersion("Grimme D2")
+```
+
+== IntegrationGrid == 
+As with other objects in the <code>AaronTools.theory</code> package, the <code>IntegrationGrid</code> object is a way to specify grids in a similar manner across different file formats. 
+```python
+from AaronTools.theory import IntegrationGrid
+
+grid = IntegrationGrid("SuperFineGrid")
+```
+Gaussian, ORCA, and Psi4 all have different methods of specifying integration grids. Gaussian and ORCA have grid keywords. When using an ORCA grid keyword to write a Gaussian input file, <code>IntegrationGrid</code> will try to approximate the ORCA grid's density. This will not be exact because ORCA using different grid density for different elements. Also, both programs use different pruning algorithms. 
+
+Psi4 specifies grid density by supplying a number of radial and angular points. Gaussian allows a similar specification. These can be specified as a string of the format "(radial, angular)". As an example, 
+```python
+grid = IntegrationGrid("(99, 590)")
+```
+This grid can be used with Gaussian and Psi4, and should give similar results (down to grid pruning and other algorithmic differences). 
+
+If you're going to write and ORCA input file, you can only give and ORCA grid keyword (<i>e.g.</i> Grid7). The same FinalGrid will be specified for ORCA. ORCA keywords can, however, be approximated when writing Gaussian and Psi4 input files.
+== Other Options ==
+* <code>structure</code> - <code>Geometry</code> object
+* <code>constraints</code> - dictionary - keys are 'atoms', 'bonds', 'angles', and 'torsions'. 'atoms' is a list atom <code>Atom</code> object, 'bonds' is a list of <code>Atom</code> object pairs, and so on. 
+* <code>charge</code> - overall charge
+* <code>multiplicity</code> - multiplicity
+* <code>processors</code> - allocated cores
+* <code>memory</code> - allocated RAM
+
+When writing an input file, a dictionary is passed to <code>Geometry.write</code> that specifies any other options. The keys for the dictionary can be imported from <code>AaronTools.theory</code>, and start with "GAUSSIAN_", "ORCA_", or "PSI4_". Below are examples of writing roughly equivalent input files for Gaussian, ORCA, and Psi4. 
+```python
+from AaronTools.geometry import Geometry
+from AaronTools.theory import *
+
+geom = Geometry('tnt_optimized.log')
+
+fun = Functional("B3LYP", is_semiempirical=False)
+basis_set = BasisSet([Basis("def2-SVP", ['C', 'H', 'N', 'O'])])
+int_grid = IntegrationGrid("Grid7")
+
+gaussian_freq = {GAUSSIAN_ROUTE:{'Freq':[]}
+orca_freq = {ORCA_ROUTE: ['Freq']}
+psi4_freq = {PSI4_JOB: {'frequencies': []}
+
+b3lyp_def2svp = Theory(functional=fun, 
+                       basis=basis_set, 
+                       grid=int_grid, 
+                       empirical_dispersion=disp, 
+                       charge=0, 
+                       multiplicity=1, 
+                       structure=geom, 
+)
+
+geom.write(outfile="tnt_freq.com", style='com', theory=b3lyp_def2svp, other_kw_dict=gaussian_freq)
+geom.write(outfile="tnt_freq.inp", style='inp', theory=b3lyp_def2svp, other_kw_dict=orca_freq)
+geom.write(outfile="tnt_freq.in", style='in', theory=b3lyp_def2svp, other_kw_dict=psi4_freq)
+```
