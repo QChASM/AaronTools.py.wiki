@@ -38,21 +38,17 @@ disp = EmpiricalDispersion("Grimme D2")
 ```
 
 == IntegrationGrid == 
-As with other objects in the <code>AaronTools.theory</code> package, the <code>IntegrationGrid</code> object is a way to specify grids in a similar manner across different file formats. 
+As with other objects in the <code>AaronTools.theory</code> package, the <code>IntegrationGrid</code> object is a way to specify grids in a similar manner across different file formats. In some cases, the grid can only be approximated. 
 ```python
 from AaronTools.theory import IntegrationGrid
 
 grid = IntegrationGrid("SuperFineGrid")
 ```
-Gaussian, ORCA, and Psi4 all have different methods of specifying integration grids. Gaussian and ORCA have grid keywords. When using an ORCA grid keyword to write a Gaussian input file, <code>IntegrationGrid</code> will try to approximate the ORCA grid's density. This will not be exact because ORCA using different grid density for different elements. Also, both programs use different pruning algorithms. 
-
-Psi4 specifies grid density by supplying a number of radial and angular points. Gaussian allows a similar specification. These can be specified as a string of the format "(radial, angular)". As an example, 
+Gaussian, ORCA, and Psi4 all have different methods of specifying integration grids. Gaussian and ORCA have grid keywords. When using an ORCA grid keyword to write a Gaussian input file, <code>IntegrationGrid</code> will try to approximate the ORCA grid's density. Psi4 specifies grid density by supplying a number of radial and angular points. Gaussian allows a similar specification. These can be specified as a string of the format "(radial, angular)". As an example, 
 ```python
 grid = IntegrationGrid("(99, 590)")
 ```
-This grid can be used with Gaussian and Psi4, and should give similar results (down to grid pruning and other algorithmic differences). 
-
-If you're going to write and ORCA input file, you can only give and ORCA grid keyword (<i>e.g.</i> Grid7). The same FinalGrid will be specified for ORCA. ORCA keywords can, however, be approximated when writing Gaussian and Psi4 input files.
+This grid can be used with Gaussian and Psi4, and should give similar results (down to grid pruning and other algorithmic differences). If you're going to write and ORCA input file with this grid, the number of radial points is set indirectly with the <code>IntAcc</code> option. <code>IntAcc</code> will be set for the number of radial points in the 2<sup>nd</sup> row of the periodic table. 
 
 == JobTypes ==
 There are three job types in the <code>theory</code> package:
