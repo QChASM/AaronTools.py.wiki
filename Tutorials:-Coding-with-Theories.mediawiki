@@ -74,7 +74,7 @@ There are three job types in the <code>theory</code> package:
 * <code>processors</code> - allocated cores
 * <code>memory</code> - allocated RAM
 
-When writing an input file, a dictionary is passed to <code>Geometry.write</code> that specifies any other options. The keys for the dictionary can be imported from <code>AaronTools.theory</code>, and start with "GAUSSIAN_", "ORCA_", or "PSI4_". 
+When writing an input file, additional keywords can be passed to <code>Geometry.write</code> that specify any other options. The keywords for the dictionary can be imported from <code>AaronTools.theory</code>, and start with "GAUSSIAN_", "ORCA_", or "PSI4_". Alternatively, you may use "GAUSSIAN_*", "ORCA_*", or "PSI4_*" instead of the value of these variables. 
 
 = Examples =
 Below are examples of writing roughly equivalent input files for Gaussian, ORCA, and Psi4. 
@@ -86,7 +86,7 @@ geom = Geometry('tnt.xyz')
 
 fun = Functional("B3LYP", is_semiempirical=False)
 basis_set = BasisSet([Basis("def2-SVP", ['C', 'H', 'N', 'O'])])
-int_grid = IntegrationGrid("Grid7")
+int_grid = IntegrationGrid("(99, 590)")
 
 jobs = [OptimizationJob(), FrequencyJob()]
 
@@ -102,7 +102,7 @@ b3lyp_def2svp = Theory(functional=fun,
 geom.write(outfile="tnt_freq.com", 
            style='com', 
            theory=b3lyp_def2svp, 
-           other_kw_dict={GAUSSIAN_ROUTE:{'freq':['HPModes', 'NoRaman']}}
+           GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
 )
 
 geom.write(outfile="tnt_freq.inp", 
