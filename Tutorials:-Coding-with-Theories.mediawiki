@@ -68,7 +68,7 @@ There are three job types in the <code>theory</code> package:
 * <code>SinglePointJob</code>
 
 == Other Options ==
-* <code>structure</code> - <code>Geometry</code> object (this will get overwritten if using any AaronTools method to write an input file)
+* <code>geometry</code> - <code>Geometry</code> object (this will get overwritten if using any AaronTools method to write an input file)
 * <code>charge</code> - overall charge
 * <code>multiplicity</code> - multiplicity
 * <code>processors</code> - allocated cores
