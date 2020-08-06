@@ -91,23 +91,18 @@ b3lyp_def2svp = Theory(functional=fun,
                        grid=int_grid, 
                        empirical_dispersion=disp, 
                        job_types=jobs, 
-                       charge=0, 
-                       multiplicity=1, 
 )
 
 geom.write(outfile="tnt_freq.com", 
-           style='com', 
            theory=b3lyp_def2svp, 
            GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
 )
 
 geom.write(outfile="tnt_freq.inp", 
-           style='inp', 
            theory=b3lyp_def2svp
 )
 
 geom.write(outfile="tnt_freq.in", 
-           style='in', 
            theory=b3lyp_def2svp
 )
 ```
