@@ -56,7 +56,7 @@ disp = EmpiricalDispersion("D2")
 disp = EmpiricalDispersion("-D2")
 ```
 
-Some dispersion methods are not available in all QM software programs. Check the <code>get_gaussian</code>, <code>get_orca</code>, etc. (or the respective manuals) for acceptable dispersion methods. 
+Some dispersion methods are not available in all QM software programs. Check the <code>get_gaussian</code>, <code>get_orca</code>, etc. methods of the <code>EmpiricalDispersion</code> class (or the respective manuals) for acceptable dispersion methods. 
 
 == IntegrationGrid == 
 As with other objects in the <code>AaronTools.theory</code> package, the <code>IntegrationGrid</code> object is a way to specify grids in a similar manner across different file formats. In some cases, the grid can only be approximated. 
