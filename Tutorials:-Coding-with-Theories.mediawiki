@@ -2,15 +2,22 @@
 AaronTools' <code>Theory</code> object keeps much of the code for writing quantum chemistry input files similar across different software packages. Here, we will cover the basics of creating and using a <code>Theory</code>. 
 
 = Creation = 
-Several objects and variables must be passed to <code>Theory</code> to make it usable. Each of the necessary objects are found in the <code>AaronTools.theory</code> package. We'll briefly cover each of these. 
+Several objects or variables must be passed to <code>Theory</code> to make it usable. Each of the necessary objects are found in the <code>AaronTools.theory</code> package. We'll briefly cover each of these. 
 == Functional ==
 The <code>Functional</code> object is used to keep functional keywords the same across different formats. As an example:
 ```python
 from AaronTools.theory import Functional
 
-fun = Functional("PBE0", is_semiempirical=False)
+fun = Functional("PBE0")
 ```
 When used with a Gaussian input file, this functional will use the Gaussian keyword for PBE0 (PBE1PBE). 
+
+<code>Functional</code> also takes a <code>is_semiempirical</code> argument:
+
+```python
+rm1 = Functional("RM1", is_semiempirical=True)
+```
+For Gaussian and ORCA input files, using a semi-empirical functional will cause basis set information to be omitted. 
 
 == BasisSet ==
 The <code>BasisSet</code> object is a collection of <code>Basis</code> and <code>ECP</code> objects. 
@@ -28,6 +35,9 @@ basis = BasisSet([
                  ]
 )
 ```
+
+The second argument given to each <code>Basis</code> determines which elements that basis applies to. By default, a <code>Basis</code> applies to all elements. An <code>ECP</code> applies to any transition metal. Appropriate <code>Finder</code>s may also be specified, as shown in the above example. 
+
 The <code>aux_type</code> keyword is used for ORCA and Psi4 input files to specify auxiliary basis sets. A list of elements or an appropriate <code>Finder</code> that use that basis set can be given to a <code>Basis</code> or <code>ECP</code>. 
 
 == EmpiricalDispersion ==
@@ -37,6 +47,16 @@ from AaronTools.theory import EmpiricalDispersion
 
 disp = EmpiricalDispersion("Grimme D2")
 ```
+
+The following are equivalent:
+```python
+disp = EmpiricalDispersion("Grimme D2")
+disp = EmpiricalDispersion("GD2")
+disp = EmpiricalDispersion("D2")
+disp = EmpiricalDispersion("-D2")
+```
+
+Some dispersion methods are not available in all QM software programs. Check the <code>get_gaussian</code>, <code>get_orca</code>, etc. (or the respective manuals) for acceptable dispersion methods. 
 
 == IntegrationGrid == 
 As with other objects in the <code>AaronTools.theory</code> package, the <code>IntegrationGrid</code> object is a way to specify grids in a similar manner across different file formats. In some cases, the grid can only be approximated. 
@@ -51,7 +71,7 @@ grid = IntegrationGrid("(99, 590)")
 ```
 This grid can be used with Gaussian and Psi4, and should give similar results (down to grid pruning and other algorithmic differences). If you're going to write and ORCA input file with this grid, the number of radial points is set indirectly with the <code>IntAcc</code> option. <code>IntAcc</code> will be set for the number of radial points in the 2<sup>nd</sup> row of the periodic table. 
 
-== JobTypes ==
+== JobType ==
 There are three job types in the <code>theory</code> package:
 * <code>OptimizationJob</code>, which accepts several keywords:
 ** <code>transition_state</code> - whether or not the job is a transition state optimization
@@ -61,11 +81,17 @@ There are three job types in the <code>theory</code> package:
 *** <code>angles</code> - <code>list(list(Atom, len=3))</code>, similar to <code>bonds</code>, but for angles defined by three atoms
 *** <code>torsions</code> - <code>list(list(Atom, len=4))</code>, similar to <code>bonds</code>, but for dihedral angles defined by four atoms
 ** <code>geom</code> - <code>Geometry</code>, required if constraints are used
-* <code>FrequencyJob</code>, which accepts the <code>temperature</code> keyword
+* <code>FrequencyJob</code>, which accepts the <code>temperature</code> and <code>numerical</code> keyword
 * <code>SinglePointJob</code>
 
+A single <code>JobType</code> can be given to a <code>Theory</code>. If multiple <code>JobType</code>s are specified, the job-related information will appear in the order it appears in the list. For example:
+```python
+jobs = [FrequencyJob(), OptimizationJob()]
+```
+
+A Psi4 input file that uses this list will specify <code>frequency</code> before <code>optimize</code>. 
+
 == Other Options ==
-* <code>geometry</code> - <code>Geometry</code> object (this will get overwritten if using any AaronTools method to write an input file)
 * <code>charge</code> - overall charge
 * <code>multiplicity</code> - multiplicity
 * <code>processors</code> - allocated cores
@@ -81,9 +107,10 @@ from AaronTools.theory import *
 
 geom = Geometry('tnt.xyz')
 
-fun = Functional("B3LYP", is_semiempirical=False)
-basis_set = BasisSet([Basis("def2-SVP", ['C', 'H', 'N', 'O'])])
+fun = Functional("B3LYP")
+basis_set = BasisSet([Basis("def2-SVP")])
 int_grid = IntegrationGrid("(99, 590)")
+disp = EmpiricalDispersion("D2")
 
 jobs = [OptimizationJob(), FrequencyJob()]
 
@@ -91,7 +118,37 @@ b3lyp_def2svp = Theory(functional=fun,
                        basis=basis_set, 
                        grid=int_grid, 
                        empirical_dispersion=disp, 
-                       job_types=jobs, 
+                       job_type=jobs, 
+)
+
+geom.write(outfile="tnt_freq.com", 
+           theory=b3lyp_def2svp, 
+           GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
+)
+
+geom.write(outfile="tnt_freq.inp", 
+           theory=b3lyp_def2svp
+)
+
+geom.write(outfile="tnt_freq.in", 
+           theory=b3lyp_def2svp
+)
+```
+
+Note that <code>Functional</code>, <code>BasisSet</code>, <code>IntegrationGrid</code>, and <code>EmpiricalDispersion</code> objects can be created automatically when creating a <code>Theory</code> object:
+```python
+from AaronTools.geometry import Geometry
+from AaronTools.theory import *
+
+geom = Geometry('tnt.xyz')
+
+jobs = [OptimizationJob(), FrequencyJob()]
+
+b3lyp_def2svp = Theory(functional="B3LYP", 
+                       basis="def2-SVP", 
+                       grid="(99, 590)", 
+                       empirical_dispersion="D2", 
+                       job_type=jobs, 
 )
 
 geom.write(outfile="tnt_freq.com", 
