@@ -32,7 +32,7 @@ $>
 
 For reference, these 'help' messages are duplicated here, along with more details on how each script can be used and subtle details that might be relevant.
 
-= Geometry Analysis and Modification =
+= Geometry Analysis and Adjustments =
 
 Below are command line scripts related to analyzing one or more structures.
 
@@ -41,7 +41,7 @@ Below are command line scripts related to analyzing one or more structures.
 
 '''command line flags'''
 <pre>
-usage: angle.py [-h] [-if {xyz,log,com,sd}] [-m atom1 center atom3]
+usage: angle.py [-h] [-if {xyz,log,com,sd,out,dat}] [-m atom1 center atom3]
                 [-c atom1 center atom3 increment]
                 [-s atom1 center atom3 angle] [-r] [-o output destination]
                 [input file [input file ...]]
@@ -53,8 +53,8 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input - required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -m atom1 center atom3, --measure atom1 center atom3
                         measure and print 1-2-3 angle (1-indexed)
   -c atom1 center atom3 increment, --change atom1 center atom3 increment
@@ -72,7 +72,7 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: bond.py [-h] [-if {xyz,log,com,sd}] [-m atom1 atom2]
+usage: bond.py [-h] [-if {xyz,log,com,sd,out,dat}] [-m atom1 atom2]
                [-c atom1 atom2 increment] [-s atom1 atom2 distance]
                [-o output destination]
                [input file [input file ...]]
@@ -84,8 +84,8 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input - required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -m atom1 atom2, --measure atom1 atom2
                         measure and print distance between atoms (1-indexed)
   -c atom1 atom2 increment, --change atom1 atom2 increment
@@ -102,7 +102,8 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: dihedral.py [-h] [-if input format] [-m atom1 atom2 atom3 atom4]
+usage: dihedral.py [-h] [-if {xyz,log,com,sd,out,dat}]
+                   [-m atom1 atom2 atom3 atom4]
                    [-c atom1 atom2 atom3 atom4 increment]
                    [-s atom1 atom2 atom3 atom4 angle] [-r]
                    [-o output destination]
@@ -115,8 +116,8 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if input format, --input-format input format
-                        file format of input - required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -m atom1 atom2 atom3 atom4, --measure atom1 atom2 atom3 atom4
                         measure and print the torsional angle (1-indexed)
   -c atom1 atom2 atom3 atom4 increment, --change atom1 atom2 atom3 atom4 increment
@@ -129,12 +130,47 @@ optional arguments:
                         Default: stdout
 </pre>
 
+== makeConf ==
+<code>makeConf.py</code> rotates substituents on a molecule to generate a number of conformers. 
+
+'''command line flags'''
+<pre>
+usage: makeConf.py [-h] [-ls] [-i] [-if {xyz,log,com,sd,out,dat}]
+                   [-s [(n=substituent|substituent name) [(n=substituent|substituent name) ...]]]
+                   [-o output destination]
+                   [input file [input file ...]]
+
+generate rotamers for substituents using a hierarchical method
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -ls, --list           list available substituents
+  -i, --info            list information on substituents to be generated
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
+  -s [(n=substituent|substituent name) [(n=substituent|substituent name) ...]], --substituent [(n=substituent|substituent name) [(n=substituent|substituent name) ...]]
+                        substituents to rotate
+                        n is the 1-indexed position of the starting position of the
+                        substituent you are rotating
+                        if only a substituent name is specified, all substituents with
+                        that name will be rotated
+                        Default: rotate any detected substituents
+  -o output destination, --output-destination output destination
+                        output destination
+                        $i in the filename will be replaced with conformer number
+                        if a directory is given, default is 'conformer-$i.xyz' in that directory
+                        Default: stdout
+</pre>
 == printXYZ ==
 <code>printXYZ.py</code> grabs a molecular structure from a file and prints the structure in XYZ format. 
 
 '''command line flags'''
 <pre>
-usage: printXYZ.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd}] [-c COMMENT]
+usage: printXYZ.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat}]
+                   [-c COMMENT]
                    [input file [input file ...]]
 
 print structure in xyz format
@@ -147,8 +183,8 @@ optional arguments:
   -o OUTFILE, --output OUTFILE
                         output destination
                         Default: stdout
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input - required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -c COMMENT, --comment COMMENT
                         comment line
 </pre>
@@ -158,8 +194,9 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: rmsdAlign.py [-h] [-if {xyz,log,com,sd}] [-r REF] [-it targets]
-                    [-rt targets] [-o OUTFILE]
+usage: rmsdAlign.py [-h] [-if {xyz,log,com,sd,out,dat}] [-r REF] [-it targets]
+                    [-rt targets] [-v | -csv] [-d {comma,semicolon,tab,space}]
+                    [-s] [-n] [-o OUTFILE]
                     [input file [input file ...]]
 
 align structure to reference
@@ -169,8 +206,8 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input - required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -r REF, --reference REF
                         reference structure
   -it targets, --input-targets targets
@@ -181,7 +218,55 @@ optional arguments:
                         Default: whole structure
   -rt targets, --ref-targets targets
                         target atoms on reference (1-indexed)
+  -s, --sort            sort atoms
+  -n, --non-hydrogen    ignore hydrogen atoms
+
+output options:
+  -v, --value           print RMSD only
+  -csv, --comma-seperated
+                        print output in CSV format
+  -d {comma,semicolon,tab,space}, --delimiter {comma,semicolon,tab,space}
+                        CSV delimiter
   -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+</pre>
+
+== substituentSterimol ==
+<code>substituentSterimol.py</code> prints the B<sub>1</sub>, B<sub>5</sub>, and L Sterimol parameters for specified substituents. 
+
+'''command line flags'''
+<pre>
+usage: substituentSterimol.py [-h] [-if {xyz,log,com,sd,out,dat}] -s TARGETS
+                              -a AVOID [-r {bondi,umn}] [-v]
+                              [-o output destination]
+                              [input file [input file ...]]
+
+calculate B1, B5, and L sterimol parameters for substituents
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input
+                        xyz is assumed if input is stdin
+  -s TARGETS, --substituent-atom TARGETS
+                        substituent atom
+                        1-indexed position of the starting position of the
+                        substituent of which you are calculating sterimol
+                        parameters
+  -a AVOID, --attached-to AVOID
+                        non-substituent atom
+                        1-indexed position of the starting position of the atom
+                        connected to the substituent of which you are calculating
+                        sterimol parameters
+  -r {bondi,umn}, --radii {bondi,umn}
+                        van der Waals radii - Bondi or Truhlar et. al.
+  -v, --vector          print Chimera bild file for vectors instead of
+                        parameter values
+  -o output destination, --output output destination
                         output destination
                         Default: stdout
 </pre>
@@ -191,9 +276,10 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: rotate.py [-h] [-if INPUT_FORMAT] [-t targets] [-c targets] [-v x y z]
-                 [-b a1 a2] [-x {x,y,z}] [-g targets] [-a angle] [-r] [-n num]
-                 [-o OUTFILE]
+usage: rotate.py [-h] [-if {xyz,log,com,sd,out,dat}] [-t targets | -f target]
+                 [-c targets]
+                 (-v x y z | -b a1 a2 | -x {x,y,z} | -g targets | -p targets)
+                 [-a angle] [-r] [-n num] [-o OUTFILE]
                  [input file [input file ...]]
 
 rotate a fragment or molecule's coordinates
@@ -203,25 +289,11 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if INPUT_FORMAT, --input-format INPUT_FORMAT
-                        file format of input - required if input is stdin
-  -t targets, --targets targets
-                        target atoms to rotate (1-indexed)
-                        comma- and/or hyphen-separated list
-                        hyphens denote a range of atoms; commas separate individual atoms or ranges
-                        Default: whole structure
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -c targets, --center targets
                         translate the centroid of the specified atoms to the
                         origin before rotating
-  -v x y z, --vector x y z
-                        rotate about the vector from the origin to (x, y, z)
-  -b a1 a2, --bond a1 a2
-                        rotate about the vector from atom a1 to
-                        atom a2 (1-indexed)
-  -x {x,y,z}, --axis {x,y,z}
-                        rotate about specified axis
-  -g targets, --group targets
-                        rotate about axis from origin to the centroid of the specified atoms
   -a angle, --angle angle
                         angle of rotation (in degrees by default)
   -r, --radians         use when angle is specified in radians instead of degrees
@@ -232,6 +304,27 @@ optional arguments:
                         $INFILE, $AXIS, $ANGLE will be replaced with the name of the
                         input file, rotation axis, and angle or rotation, respectively
                         Default: stdout
+
+rotated atoms (default is all atoms):
+  -t targets, --target targets
+                        atoms to rotate (1-indexed)
+                        comma- and/or hyphen-separated list
+                        hyphens denote a range of atoms; commas separate individual atoms or ranges
+  -f target, --fragment target
+                        rotate fragment containing target
+
+define vector:
+  -v x y z, --vector x y z
+                        rotate about the vector from the origin to (x, y, z)
+  -b a1 a2, --bond a1 a2
+                        rotate about the vector from atom a1 to atom a2 (1-indexed)
+  -x {x,y,z}, --axis {x,y,z}
+                        rotate about specified axis
+  -g targets, --group targets
+                        rotate about axis from origin (or center specified with '--center')
+                        to the centroid of the specified atoms
+  -p targets, --perpendicular targets
+                        rotate about a vector orthogonal to the plane of best fit containing targets
 </pre>
 
 == translate ==
@@ -239,9 +332,9 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: translate.py [-h] [-if INPUT_FORMAT] [-t targets] [-f targets]
-                    [-v x y z] [-d DISTANCE] [-dest x y z] [-com] [-cent]
-                    [-o OUTFILE]
+usage: translate.py [-h] [-if {xyz,log,com,sd,out,dat}] [-t targets]
+                    [-ct targets] [-v x y z] [-d DISTANCE] [-dest x y z]
+                    [-com | -cent] [-o OUTFILE]
                     [input file [input file ...]]
 
 translate a fragment or molecule's coordinates
@@ -251,29 +344,33 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if INPUT_FORMAT, --input-format INPUT_FORMAT
-                        file format of input - required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -t targets, --targets targets
-                        target atoms on input (1-indexed)
+                        atoms to move (default: whole structure)
+  -ct targets, --center-targets targets
+                        target atoms for -com or -cent arguments
                         comma (,) and/or hyphen (-) separated list
                         hyphens denote a range of atoms
                         commas separate individual atoms or ranges
-                        Default: whole structure
-  -f targets, --fragment targets
-                        fragment to move (default: whole structure)
-  -v x y z, --vector x y z
-                        translate in direction of this vector - vector is normalized when "-d" is used
+                        default: whole structure
   -d DISTANCE, --distance DISTANCE
-                        translate targets to a point
-  -dest x y z, --destination x y z
-                        translate fragment to a point
-                        Default: COM of targets
-  -com, --center-of-mass
-                        translate the center of mass of the targets to the destination
-  -cent, --centroid     translate the centroid of the targets to the destination
+                        distance translated - only applies to --vector/-v
   -o OUTFILE, --output OUTFILE
                         output destination
                         Default: stdout
+
+translation mode (default: move centroid to origin):
+  -v x y z, --vector x y z
+                        translate in direction of this vector
+                        vector is normalized when --distance/-d is used
+  -dest x y z, --destination x y z
+                        translate fragment to a point
+
+center (default: centroid):
+  -com, --center-of-mass
+                        translate the center of mass of the targets to the destination
+  -cent, --centroid     translate the centroid of the targets to the destination
 </pre>
 
 == interpolate ==
@@ -309,8 +406,8 @@ optional arguments:
   -e, --print-energy    print energy and energy derivative instead of structures
   -o output destination, --output-destination output destination
                         output destination
-                        "&i" will be replaced with zero-padded numbers
-                        Default: traj-&i.xyz for structures, stdout for energies
+                        "$i" will be replaced with zero-padded numbers
+                        Default: traj-$i.xyz for structures, stdout for energies
   -u, --use-unfinished  use unfinished geometries (e.g. optimization still running)
   -t t1 [t2 ...], --print-ts t1 [t2 ...]
                         space-separated list of t values at which to print structures
@@ -320,13 +417,50 @@ optional arguments:
 = Alchemy =
 Below are scripts that can be used to change one molecule into another.
 
+== changeChirality ==
+<code>changeChirality.py</code> swaps the R/S configuration of atoms to generate enantiomers or diastereomers.
+
+'''command line flags'''
+<pre>
+usage: changeChirality.py [-h] [-i] [-if {xyz,log,com,sd,out,dat}]
+                          [-t [TARGETS [TARGETS ...]]] [-d]
+                          [-o output destination]
+                          [input file [input file ...]]
+
+change handedness of chiral centers
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i, --info            list information on detected chiral centers
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
+  -t [TARGETS [TARGETS ...]], --targets [TARGETS [TARGETS ...]]
+                        chiral centers to invert
+                        Chiral centers must have at least two fragments not in a ring
+                        Detected chiral centers are atoms that:
+                            - have > 2 bonds
+                            - have a non-planar VSEPR shape
+                            - each connected fragment is distinct
+                        Default: change chirality of any detected chiral centers
+  -d, --diastereomers   print all diastereomers for selected chiral centers
+  -o output destination, --output-destination output destination
+                        output destination
+                        $i in the filename will be replaced with a number
+                        if a directory is given, default is 'diastereomer-$i.xyz' in that directory
+                        Default: stdout
+</pre>
+
 == changeElement ==
 <code>changeElement.py</code> changes an atom's element. Hydrogens and VSEPR geometry can also be adjusted. 
 
 '''command line flags'''
 <pre>
-usage: changeElement.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd}] -t TARGETS -e
-                        ELEMENT [-b] [-c [N]] [-g GEOMETRY]
+usage: changeElement.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat}] -e
+                        [target=element [target=element ...]] [-b] [-c [N]]
+                        [-g GEOMETRY]
                         [input file [input file ...]]
 
 change and element and/or adjust the VSEPR geometry at a site
@@ -339,12 +473,9 @@ optional arguments:
   -o OUTFILE, --output OUTFILE
                         output destination
                         Default: stdout
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input - required if input is stdin
-  -t TARGETS, --targets TARGETS
-                        comma- or hyphen-separated list of target atoms
-  -e ELEMENT, --element ELEMENT
-                        symbol for new element
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
+  -e [target=element [target=element ...]], --element [target=element [target=element ...]]
   -b, --fix-bonds       adjust bond lengths for the new element
   -c [N], --change-hydrogens [N]
                         change the number of hydrogens by the specified amount
@@ -362,7 +493,7 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: closeRing.py [-h] [-ls] [-if {xyz,log,com,sd}]
+usage: closeRing.py [-h] [-ls] [-if {xyz,log,com,sd,out,dat}]
                     [-r atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring]
                     [-o output destination]
                     [input file [input file ...]]
@@ -375,15 +506,14 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -ls, --list           list available rings
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input, required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -r atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring, --ring atom1 atom2 ring atom1 atom2 ring atom1 atom2 ring
                         substitution instructions
                         atom1 and atom2 specify the position to add the new ring
   -o output destination, --output output destination
                         output destination
                         Default: stdout
-
 </pre>
 
 == mapLigand ==
@@ -391,7 +521,7 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: mapLigand.py [-h] [-ls] [-if {xyz,log,com,sd}] [-l ligand]
+usage: mapLigand.py [-h] [-ls] [-if {xyz,log,com,sd,out,dat}] [-l ligand]
                     [-k index [index ...]] [-o output destination]
                     [input file [input file ...]]
 
@@ -403,8 +533,8 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -ls, --list           list available ligands
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input, required if input is stdin
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
   -l ligand, --ligand ligand
                         ligand used to replace the current one
   -k index [index ...], --key-atoms index [index ...]
@@ -420,8 +550,8 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: substitute.py [-h] [-ls] [-if {xyz,log,com,sd}]
-                     [-s [n=new substituent [n=new substituent ...]]]
+usage: substitute.py [-h] [-ls] [-if {xyz,log,com,sd,out,dat}]
+                     [-s [n=substituent [n=substituent ...]]] [-m]
                      [-o output destination]
                      [input file [input file ...]]
 
@@ -433,21 +563,43 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -ls, --list           list available substituents
-  -if {xyz,log,com,sd}, --input-format {xyz,log,com,sd}
-                        file format of input, required if input is stdin
-  -s [n=new substituent [n=new substituent ...]], --substitute [n=new substituent [n=new substituent ...]]
+  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+                        file format of input - xyz is assumed if input is stdin
+  -s [n=substituent [n=substituent ...]], --substitute [n=substituent [n=substituent ...]]
                         substitution instructions
                         n is the 1-indexed position of the starting position of the
                         substituent you are replacing
+  -m, --minimize        rotate substituents to try to minimize LJ energy
   -o output destination, --output output destination
                         output destination
                         Default: stdout
-
 </pre>
 
-= Thermal Data and Frequencies =
+= Output Analysis and Frequencies =
 
-Below are command line scripts relating to thermal corrections and normal vibrational modes.
+Below are command line scripts relating to thermal corrections, normal vibrational modes, and other output processing. If files are passed to standard input, the format must be specified. 
+
+== grabStatus ==
+<code>grabStatus.py</code> prints the progress of an optimization job. 
+
+'''command line flags'''
+<pre>
+usage: grabStatus.py [-h] [-if {log,out,dat}] [-o OUTFILE [OUTFILE ...]]
+                     [input file [input file ...]]
+
+move the structure along a normal mode
+
+positional arguments:
+  input file            input optimization file (i.e. Gaussian output where "opt" was specified)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {log,out,dat}, --input-format {log,out,dat}
+                        file format of input - required if input is stdin
+  -o OUTFILE [OUTFILE ...], --output OUTFILE [OUTFILE ...]
+                        output destination
+                        Default: stdout
+</pre>
 
 == follow ==
 <code>follow.py</code> moves the input structure in the direction of the specified normal mode. It can also be used to create a series of structures along a normal mode to facilitate the animation of the normal mode. 
@@ -455,7 +607,7 @@ Below are command line scripts relating to thermal corrections and normal vibrat
 '''command line flags'''
 <pre>
 usage: follow.py [-h] [-m mode 1 [mode 2 ...]] [-r] [-a frames] [-rt]
-                 [-s max displacement] [-o mode 1 [mode 2 ...]]
+                 [-s max displacement] [-o OUTFILE [OUTFILE ...]]
                  input file
 
 move the structure along a normal mode
@@ -474,9 +626,9 @@ optional arguments:
   -s max displacement, --scale max displacement
                         scale the normal mode so that this is the maximum amount an
                         atom is displaced
-  -o mode 1 [mode 2 ...], --output-destination mode 1 [mode 2 ...]
+  -o OUTFILE [OUTFILE ...], --output-destination OUTFILE [OUTFILE ...]
                         output destination
-                        "&i" in file name will be replaced with zero-padded numbers
+                        "$i" in file name will be replaced with zero-padded numbers
                         Default: stdout
 </pre>
 
@@ -485,8 +637,10 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: grabThermo.py [-h] [-o OUTFILE] [-if {.log}]
+usage: grabThermo.py [-h] [-o OUTFILE] [-if {log,out,dat}]
                      [-sp [SP_FILE [SP_FILE ...]]] [-t TEMP] [-w0 W0] [-csv]
+                     [-d {comma,semicolon,tab,space}]
+                     [-r [PATTERN [PATTERN ...]]]
                      [frequency output file [frequency output file ...]]
 
 print thermal corrections and free energy
@@ -500,7 +654,7 @@ optional arguments:
   -o OUTFILE, --output OUTFILE
                         output destination
                         Default: stdout
-  -if {.log}, --input-format {.log}
+  -if {log,out,dat}, --input-format {log,out,dat}
                         file format of input - required if input is stdin
   -sp [SP_FILE [SP_FILE ...]], --single-point [SP_FILE [SP_FILE ...]]
                         file containing single-point energy
@@ -511,6 +665,10 @@ optional arguments:
                         Default: 100 cm^-1
   -csv, --comma-seperated
                         print output in CSV format
+  -d {comma,semicolon,tab,space}, --delimiter {comma,semicolon,tab,space}
+                        CSV delimiter
+  -r [PATTERN [PATTERN ...]], --recursive [PATTERN [PATTERN ...]]
+                        search subdirectories of current directory for files matching PATTERN
 </pre>
 
 == printFreqBild ==
@@ -539,7 +697,7 @@ optional arguments:
   -s max displacement, --scale max displacement
                         scale the longest vector to be this many Angstroms long
                         default is 1.5
-                         may be delimited in accordance with the --mode option
+                        may be delimited in accordance with the --mode option
   -r, --remove-mass     remove mass-weighting from normal modes
   -c BILD 1 color [BILD 2 color ...], --color BILD 1 color [BILD 2 color ...]
                         color of vectors
@@ -591,7 +749,7 @@ Add a substituent to your library.
 
 '''command line flags'''
 <pre>
-usage: libaddSubstituent.py [-h] [-n NAME] -t TARGET -a AVOID -c CONFORMERS
+usage: libaddSubstituent.py [-h] [-n NAME] -s TARGET -a AVOID -c CONFORMERS
                             ANGLE
                             input file
 
@@ -604,9 +762,9 @@ optional arguments:
   -h, --help            show this help message and exit
   -n NAME, --name NAME  Name of substituent being added to the library
                         if no name is given, the substituent will be printed to STDOUT
-  -t TARGET, --target TARGET
+  -s TARGET, --substituent-atom TARGET
                         substituent atom connected to the rest of the molecule (1-indexed)
-  -a AVOID, --avoid AVOID
+  -a AVOID, --attached-to AVOID
                         atom on the molecule that is connected to the substituent
   -c CONFORMERS ANGLE, --conf CONFORMERS ANGLE
                         number of conformers and the rotation angle (degrees) used to generate each conformer
