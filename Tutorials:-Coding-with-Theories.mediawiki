@@ -3,21 +3,21 @@ AaronTools' <code>Theory</code> object keeps much of the code for writing quantu
 
 = Creation = 
 Several objects or variables must be passed to <code>Theory</code> to make it usable. Each of the necessary objects are found in the <code>AaronTools.theory</code> package. We'll briefly cover each of these. 
-== Functional ==
-The <code>Functional</code> object is used to keep functional keywords the same across different formats. As an example:
+== Method ==
+The <code>Method</code> object is used to keep method keywords the same across different formats. As an example:
 ```python
 from AaronTools.theory import Functional
 
-fun = Functional("PBE0")
+pbe0 = Method("PBE0")
 ```
-When used with a Gaussian input file, this functional will use the Gaussian keyword for PBE0 (PBE1PBE). 
+When used with a Gaussian input file, this <code>Method</code> will use the Gaussian keyword for PBE0 (PBE1PBE). 
 
-<code>Functional</code> also takes a <code>is_semiempirical</code> argument:
+<code>Method</code> also takes a <code>is_semiempirical</code> argument:
 
 ```python
-rm1 = Functional("RM1", is_semiempirical=True)
+rm1 = Method("RM1", is_semiempirical=True)
 ```
-For Gaussian and ORCA input files, using a semi-empirical functional will cause basis set information to be omitted. 
+For Gaussian and ORCA input files, using a semi-empirical method will cause basis set information to be omitted. 
 
 == BasisSet ==
 The <code>BasisSet</code> object is a collection of <code>Basis</code> and <code>ECP</code> objects. 
@@ -31,12 +31,12 @@ basis = BasisSet([
                   Basis("cc-pVTZ-PP", AnyTransitionMetal()),
                   Basis("cc-pVTZ-PP", AnyTransitionMetal(), aux_type='C')
                  ], [
-                  ECP("SK-MCDHF-RSC", AnyTransitionMetal())
+                  ECP("SK-MCDHF-RSC")
                  ]
 )
 ```
 
-The second argument given to each <code>Basis</code> determines which elements that basis applies to. By default, a <code>Basis</code> applies to all elements. An <code>ECP</code> applies to any transition metal. Appropriate <code>Finder</code>s may also be specified, as shown in the above example. 
+The second argument given to each <code>Basis</code> determines which elements that basis applies to. By default, a <code>Basis</code> applies to all elements. An <code>ECP</code> applies to any transition metal. These elements will be overridden if another argument is supplied when creating an <code>ECP</code> or <code>Basis</code> (<i>i.e.</i> list of elements or [https://github.com/QChASM/AaronTools.py/wiki/Tutorials:-Coding-with-Geometries#Finders <code>Finder</code>s]). 
 
 The <code>aux_type</code> keyword is used for ORCA and Psi4 input files to specify auxiliary basis sets. A list of elements or an appropriate <code>Finder</code> that use that basis set can be given to a <code>Basis</code> or <code>ECP</code>. 
 
