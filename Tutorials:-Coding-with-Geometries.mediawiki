@@ -52,7 +52,7 @@ geom.write_file(geom, style="xyz", append=True, outfile="tnt.xyz")
 <code>append=True</code> means AaronTools will open the output file in append mode instead of write mode. 
 Here, we've specified a path to the output file using the <code>outfile</code> keyword. If we did not specify an output file (same as <code>outfile=None</code>), the name of the output file would be <code>geom.name</code> plus <code>".xyz"</code>. 
 ----
-Writing input files for Gaussian, ORCA, or Psi4 requires a <code>Theory</code> object. Additional options may be passed as a dictionary to the <code>other_kw_dict</code> keyword: 
+Writing input files for Gaussian, ORCA, or Psi4 requires a [https://github.com/QChASM/AaronTools.py/wiki/Tutorials:-Coding-with-Theories <code>Theory</code>] object. Additional options may be passed as a dictionary to the <code>other_kw_dict</code> keyword: 
 ```python
 from AaronTools.theory import *
 
@@ -235,42 +235,27 @@ To create a geometry for our benzene, we can simply pass the path to our benzene
 geom = Geometry('benzene.xyz')
 ```
 
-Next, we'll load a methyl <code>Substituent</code>. This is as simple as passing "Me" (the name of the methyl substituent in the AaronTools substituent library) to <code>Substituent</code>. We can change the benzene to toluene by passing the methyl and a position to the <code>substitute</code> method of our <code>geom</code>. The position argument can be anything that <code>Geometry.find</code> can handle. 
+Next, we'll attach a methyl substituent. This is as simple as passing "Me" (the name of the methyl substituent in the AaronTools substituent library) to <code>Geometry.substitute</code>, along with a position. The position argument can be anything that <code>Geometry.find</code> can handle. 
 
 ```python
-methyl = Substituent('Me')
-geom.substitute(methyl, '7')
+geom.substitute("Me", '7')
 ```
 
-This will work, but only once. The <code>methyl</code> atoms will be added to <code>geom</code>. This can be useful if you want to do something with just those substituent atoms. If we wanted to place a methyl somewhere else, we'd have to create a new <code>Substituent</code>. An alternative to the above code is:
-
-```python
-methyl = Substituent('Me')
-geom.substitute(methyl.copy(), '7')
-```
-
-Now, we can install some nitro groups on <code>geom</code>. First, let's create a nitro <code>Substituent</code>:
-
-```python
-nitro = Substituent('NO2')
-```
-
-The <code>substitute</code> method will only modify one position at a time. However, we can determine all of the positions at once using the <code>Geometry.find</code> method. This will make it easy to loop over the positions when substituting. 
+Now, we can install some nitro groups (NO2) on <code>geom</code>. The <code>substitute</code> method will only modify one position at a time. However, we can determine all of the positions at once using the <code>Geometry.find</code> method. This will make it easy to loop over the positions when substituting:
 
 ```python
 positions = geom.find('8,9,12')
 for position in positions:
-    geom.substitute(nitro.copy(), position)
+    geom.substitute("NO2", position)
 ```
 
 ==Removing Substituents==
-In this tutorial, we'll start from the TNT structure from the previous example and turn it into 1,3,5-tricyanobenzene. To accomplish this, we'll remove the methyl group from TNT and change the nitro groups into cyano groups. We'll start by reading in the TNT structure and grabbing a cyano substituent:
+In this tutorial, we'll start from the TNT structure from the previous example and turn it into 1,3,5-tricyanobenzene. To accomplish this, we'll remove the methyl group from TNT and change the nitro groups into cyano groups. We'll start by reading in the TNT structure:
 ```python
 from AaronTools.geometry import Geometry
 from AaronTools.substituent import Substituent
 
 geom = Geometry('tnt.xyz')
-cyano = Substituent('CN')
 ```
 
 Now, we need to find where the methyl and nitro groups are. We could open the TNT structure in a molecule viewer. For this example, we will let AaronTools detect the substituents:
@@ -288,7 +273,7 @@ for sub in geom.substituents:
     
     if sub.name == 'NO2':
         nitro_nitrogen = sub.find('N')
-        geom.substitute(cyano.copy(), nitro_nitrogen, sub.end)
+        geom.substitute("CN", nitro_nitrogen, sub.end)
 ```
 
 ==Creating Fused Rings==
