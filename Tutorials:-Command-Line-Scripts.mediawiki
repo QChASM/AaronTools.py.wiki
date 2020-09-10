@@ -88,5 +88,5 @@ We're using the toluene.xyz that we created in the previous step. "NO2" is the n
 We could combine these two steps into one by simply specifying both substitution instructions:
 
 ```sh
-$ substitute.py benzene.xyz -s 7=Me 8,9,12=NO2 -o tnt.xyz
+$ substitute.py benzene.xyz -s 7=Me -s 8,9,12=NO2 -o tnt.xyz
 ```
