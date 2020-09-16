@@ -1,0 +1,55 @@
+AaronTools provides INI configuration file parsing with AaronTools.config.Config("/path/to/config.ini") allowing one to cleanly pass information AaronTools needs.
+
+Built-in configuration defaults are provided in $QCHASM/AaronTools/config.ini and user-defined defaults can be put in $AARONLIB/config.ini to stream-line job-specific configuration files.
+
+== INI configuration format overview ==
+<pre>
+global_option1 = value
+
+[Section]
+foo = bar
+multi-word option = multi-word value
+
+[Other Section]
+hello = world
+</pre>
+
+
+== Configuration sections and their options ==
+=== [DEFAULT] ===
+This is the global section, and option/value pairs are available in all sections. The [DEFAULT] section header is optional as long as the global option/value pairs come at the top of the file.
+
+Option descriptions:
+* name - a name for AaronTools to use for the structure/job; defaults to the filename of the current Geometry() object
+
+== [Job] ==
+This section is used to specify options that will be used during a computation.
+
+Option descriptions:
+* charge - the charge of the Geometry() structure
+* multiplicity - the multiplicity of the Geometry() structure
+* method - the name of the DFT or ab initio method requested
+* basis - the name of the basis set to use
+* denfit - true to use density fitting, false to not (optionally used depending on method)
+* temperature - the temperature in Kelvin
+* solvent - the solvent name (defaults to gas)
+* solvent model - the solvent model to use (unused if solvent=gas)
+
+== [HPC] ==
+These options are used to define how to connect to the HPC and request resources when running jobs.
+
+Option descriptions:
+* user - the username used to login to the HPC
+* host - the host name used to login to the HPC
+* transfer_host - if a different host name is used for transferring files, the option is available
+* scratch_dir - the top of the user's scratch directory
+* exec_type - the computational software to use (currently only "gaussian", "orca", or "psi4")
+* queue_type - the type of queuing system used on the HPC (eg: PBS, SLURM, etc.)
+* queue - the name of the queue to submit to
+* memory - the amount of memory to request (eg: memory=4GB)
+* exec_memory - the amount of memory to tell the executable to use (only use if different than memory)
+* procs - the number of processors to request
+* nodes - the number of nodes to request
+* wall - the wall time to request
+
+=== Using functions ===
