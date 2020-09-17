@@ -1,6 +1,6 @@
-AaronTools provides INI configuration file parsing with AaronTools.config.Config("/path/to/config.ini") allowing one to cleanly pass information AaronTools needs.
+AaronTools provides INI configuration file parsing with <code>AaronTools.config.Config("/path/to/config.ini")</code> allowing one to cleanly pass information AaronTools needs.
 
-Built-in configuration defaults are provided in $QCHASM/AaronTools/config.ini and user-defined defaults can be put in $AARONLIB/config.ini to stream-line job-specific configuration files.
+Built-in configuration defaults are provided in <code>$QCHASM/AaronTools/config.ini</code> and user-defined defaults can be put in <code>$AARONLIB/config.ini</code> to stream-line job-specific configuration files.
 
 == INI configuration format overview ==
 <pre>
