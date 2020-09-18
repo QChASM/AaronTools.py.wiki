@@ -159,7 +159,7 @@ before_job = print("AaronTools is cool"); activate(auto_fragments())
 
 comments uses the same format as before_molecule, etc., though the "#" should be omitted.
 
-=== Basis Options ===
+== Basis Options ==
 Basis sets and effective core potentials can be specified with the <code>basis</code> and <code>ecp</code> options, respectively. By default, basis sets will by used for all elements, and ECP's will only apply to d-block elements. The simplest basis specification is
 ```ini
 basis = def2-SVP
