@@ -3,7 +3,7 @@ AaronTools provides INI configuration file parsing with <code>AaronTools.config.
 Built-in configuration defaults are provided in <code>$QCHASM/AaronTools/config.ini</code> and user-defined defaults can be put in <code>$AARONLIB/config.ini</code> to stream-line job-specific configuration files.
 
 == INI configuration format overview ==
-<pre>
+```ini
 global_option = value
 
 [Section]
@@ -12,7 +12,7 @@ multi-word option = multi-word value
 
 [Other Section]
 hello = world
-</pre>
+```
 
 [https://docs.python.org/3/library/configparser.html#supported-ini-file-structure See here for more info]
 
@@ -23,7 +23,7 @@ This is the global section, and option/value pairs are available in all sections
 Option descriptions:
 * name - a name for AaronTools to use for the structure/job; will default to the filename of the associated Geometry() object
 
-== [Job] ==
+=== [Job] ===
 This section is used to specify options that will be used during a computation.
 
 Option descriptions:
@@ -31,14 +31,15 @@ Option descriptions:
 * charge - the charge of the Geometry() structure
 * multiplicity - the multiplicity of the Geometry() structure
 * method - the name of the DFT or ab initio method requested
-* basis - the name of the basis set to use
+* basis - basis set info - see [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#basis-options Basis Options]
+* ecp - ECP info - see [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#basis-options Basis Options]
 * denfit - true to use density fitting, false to not (optionally used depending on method)
 * temperature - the temperature in Kelvin
 * solvent - the solvent name (defaults to gas)
 * solvent model - the solvent model to use (unused if solvent=gas)
-Other options can also be provided, depending which computational software to be used. See [[Job options]] for more info
+Other options can also be provided, depending which computational software to be used. See [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#job-options Job Options] for more info
 
-== [HPC] ==
+=== [HPC] ===
 These options are used to define how to connect to the HPC and request resources when running jobs.
 
 Option descriptions:
@@ -56,15 +57,15 @@ Option descriptions:
 * wall - the wall time to request
 The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
 
-=== Using functions ===
+== Using functions ==
 Complex interpolation of the configuration file is provided to simplify configuration. For example, consider one wants to always request 2GB of memory for every processor requested on the HPC. In the user's default configuration file, the memory option is defined as follows:
-<pre>
+```ini
 # snippet from $AARONLIB/config.ini
 [HPC]
 memory = %{ $procs * 2 }GB
-</pre>
+```
 Now, we simply indicate the number of processors we need for our specific jobs
-<pre>
+```ini
 # snippet from really_small_job.ini
 [HPC]
 procs = 1
@@ -72,5 +73,118 @@ procs = 1
 # snippet from much_bigger_job.ini
 [HPC]
 procs = 48
-</pre>
+```
 When using <code>really_small_job.ini</code>, <code>memory = 2GB</code>. When using <code>much_bigger_job.ini</code>, <code>memory = 96GB</code>.
+
+== Job Options ==
+=== Gaussian ===
+Gaussian has the following options:
+* link0
+* route
+* end_of_file
+* comments
+
+Route keywords should be separated by semicolons. Options for route keywords should follow the keyword, separated by commas. For example:
+```ini
+route = pop NBORead, NBO7; DensityFit
+```
+
+will add <code>pop(NBORead,NBO7) DensityFit</code> to the route, with any additional <code>pop</code> from the job type being added. 
+
+
+Link0 keywords use the same format as route options, though the "%" is removed from the Link 0 command:
+```ini
+link0 = Save; LindaWorkers hamlet:4, ophelia:4
+```
+
+end_of_file ass lines to the end of the file (<i>e.g.</i> for NBORead). Multiple lines can be separated by semicolons:
+```ini
+end_of_file = $nbo RESONANCE NBOSUM E2PERT=0.0 NLMO BNDIDX $end
+```
+
+The format for comments is identical to the format of end_of_line.
+
+=== ORCA ===
+ORCA has the following options:
+* simple
+* blocks
+* comments
+
+Simple input keywords and comments should be separated by semicolons. For example:
+```ini
+simple = TightSCF; Split-RI-J
+```
+
+Blocks should be separated by semicolons. Options are separated by commas. The first item in each block is used as the block name, though "%" should be omitted. For example:
+```ini
+blocks = cpcm epsilon 80.0, refrac 1.0, rsolv 1.3; scf SOSCFStart 0.00033
+```
+
+will add
+```
+%cpcm
+    epsilon 80.0
+    refrac 1.0
+    rsolv 1.3
+end
+%scf
+    SOSCFStart 0.00033
+end
+```
+
+to ORCA input files.
+
+=== Psi4 ===
+Psi4 has the following options:
+* settings
+* before_molecule
+* before_job
+* after_job
+* molecule
+* job
+* optking
+* comments
+
+Settings, job, optking, and molecule options are separated by semicolons. The setting or function comes first, followed by an option or value. For job, additional options can be added by separating individual options with commas. For example:
+```ini
+settings = reference uhf; diag_method olsen; ex_level 2
+molecule = no_com; no_reorient; pubchem benzene
+job = frequencies return_wfn=True, dertype=energy
+```
+
+before_molecule, before_job, and after_job can be used to add lines in difference places in the input file. Lines should be separated by semicolons. For example:
+```ini
+before_job = print("AaronTools is cool"); activate(auto_fragments())
+```
+
+comments uses the same format as before_molecule, etc., though the "#" should be omitted.
+
+=== Basis Options ===
+Basis sets and effective core potentials can be specified with the <code>basis</code> and <code>ecp</code> options, respectively. By default, basis sets will by used for all elements, and ECP's will only apply to d-block elements. The simplest basis specification is
+```ini
+basis = def2-SVP
+```
+This will use def2-SVP for all elements, and no ECP will be used. A list of elements (space-separated) can precede a basis name. An exclamation point can be used to exclude an element from a basis. For example:
+```ini
+basis =  H cc-pvqz
+        !H aug-cc-pvqz
+```
+will use cc-pVQZ for hydrogen and aug-cc-pVQZ for all other elements. As a shortcut, "tm" and "all" can also be used as a shortcut for d-block elements and all elements, respectively.
+
+Auxiliary basis sets can be employed by adding <code>aux <auxiliary type></code> before the basis name:
+```ini
+basis = aux C cc-pVTZ
+```
+
+ORCA auxiliary basis types are C, J, JK, CABS, and OptRI CABS. Psi4 auxiliary basis types are JK and RI.
+
+For external basis sets, the path to the basis set file can come after the basis set name. The path cannot include spaces.
+```ini
+basis = def2-SVPD /home/CoolUser/basis_sets/def2svpd.gbs
+```
+
+ECP's use the same format, though auxiliary type will be ignored: 
+```ini
+ecp = Ir LANL2DZ
+```
+ECP's will not be printed to Psi4 input files, as Psi4 expects ECP's to be included in the basis set definition. 
