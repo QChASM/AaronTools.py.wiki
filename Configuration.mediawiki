@@ -169,7 +169,7 @@ This will use def2-SVP for all elements, and no ECP will be used. A list of elem
 basis =  H cc-pvqz
         !H aug-cc-pvqz
 ```
-will use cc-pVQZ for hydrogen and aug-cc-pVQZ for all other elements. As a shortcut, "tm" and "all" can also be used as a shortcut for d-block elements and all elements, respectively.
+will use cc-pVQZ for hydrogen and aug-cc-pVQZ for all other elements. As a shortcut, "tm" and "all" can be used to specify d-block elements and all elements, respectively.
 
 Auxiliary basis sets can be employed by adding <code>aux <auxiliary type></code> before the basis name:
 ```ini
