@@ -99,7 +99,7 @@ link0 = Save;
         LindaWorkers hamlet:4, ophelia:4
 ```
 
-end_of_file ass lines to the end of the file (<i>e.g.</i> for NBORead). Multiple lines can be separated by semicolons:
+end_of_file adds lines to the end of the file (<i>e.g.</i> for NBORead). Multiple lines can be separated by semicolons:
 ```ini
 end_of_file = $nbo RESONANCE NBOSUM E2PERT=0.0 NLMO BNDIDX $end
 ```
