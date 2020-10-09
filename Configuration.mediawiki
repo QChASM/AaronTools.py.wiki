@@ -186,7 +186,7 @@ basis = aux C cc-pVTZ
 
 ORCA auxiliary basis types are C, J, JK, CABS, and OptRI CABS. Psi4 auxiliary basis types are JK and RI.
 
-For external basis sets, the path to the basis set file can come after the basis set name. The path cannot include spaces.
+For external basis sets, the path to the basis set file can come after the basis set name. The path cannot include spaces, and the file must be compatible with the program you are using.
 ```ini
 basis = def2-SVPD /home/CoolUser/basis_sets/def2svpd.gbs
 ```
