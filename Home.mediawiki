@@ -4,7 +4,11 @@ Welcome to the Python AaronTools wiki!
 
 [[Installation]]
 
+[[Command Line Scripts]]
+
 [[Scripting]]
+
+== Tutorials ==
 
 [[Tutorials: Command Line Scripts]]
 
