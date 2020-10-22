@@ -1,8 +1,10 @@
 Welcome to the Python AaronTools wiki!
 
-== Getting Started ==
+== Getting Started and Basic Usage ==
 
 [[Installation]]
+
+[[Tutorials: Command Line Scripts]]
 
 [[Command Line Scripts]]
 
@@ -10,11 +12,8 @@ Welcome to the Python AaronTools wiki!
 
 [[Adding Structures to your AaronTools Library]]
 
+== Scripting with AaronTools ==
 [[Scripting]]
-
-== Tutorials ==
-
-[[Tutorials: Command Line Scripts]]
 
 [[Tutorials: Coding with Geometries]]
 
