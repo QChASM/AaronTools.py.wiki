@@ -6,6 +6,10 @@ Welcome to the Python AaronTools wiki!
 
 [[Command Line Scripts]]
 
+[[AaronTools Libraries]]
+
+[[Adding Structures to your AaronTools Library]]
+
 [[Scripting]]
 
 == Tutorials ==
@@ -13,3 +17,10 @@ Welcome to the Python AaronTools wiki!
 [[Tutorials: Command Line Scripts]]
 
 [[Tutorials: Coding with Geometries]]
+
+[[Tutorials: Coding with FileReaders]]
+
+[[Tutorials: Coding with Theories]]
+
+== Advanced Topics ==
+[[Configuration]]
