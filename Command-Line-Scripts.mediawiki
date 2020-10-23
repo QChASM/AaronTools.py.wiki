@@ -516,6 +516,28 @@ optional arguments:
                         Default: stdout
 </pre>
 
+== fetchMolecule ==
+<code>fetchMolecule.py</code> prints a 3D molecular structure given an IUPAC name or SMILES string. 
+
+'''command line flags'''
+<pre>
+usage: fetchMolecule.py [-h] [-o OUTFILE] (-s SMILES | -i IUPAC)
+
+print structure in xyz format
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+
+Identifier format:
+  -s SMILES, --smiles SMILES
+                        SMILES notation for molecule
+  -i IUPAC, --iupac IUPAC
+                        IUPAC name of molecule
+</pre>
+
 == mapLigand ==
 <code>mapLigand.py</code> swaps the ligand on a structure for a new one. 
 
@@ -550,9 +572,8 @@ optional arguments:
 
 '''command line flags'''
 <pre>
-usage: substitute.py [-h] [-ls] [-if {xyz,log,com,sd,out,dat}]
-                     [-s [n=substituent [n=substituent ...]]] [-m]
-                     [-o output destination]
+usage: substitute.py [-h] [-ls] [-if {xyz,log,com,sd,out,dat,fchk}]
+                     [-s n=substituent] [-m] [-o output destination]
                      [input file [input file ...]]
 
 replace an atom or substituent with another
@@ -563,12 +584,15 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -ls, --list           list available substituents
-  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
                         file format of input - xyz is assumed if input is stdin
-  -s [n=substituent [n=substituent ...]], --substitute [n=substituent [n=substituent ...]]
+  -s n=substituent, --substitute n=substituent
                         substitution instructions
                         n is the 1-indexed position of the starting position of the
                         substituent you are replacing
+                        a substituent name prefixed by iupac: or smiles: (e.g. iupac:acetyl
+                        or smiles:O=[N.]=O) will create the substituent from the
+                        corresponding identifier
   -m, --minimize        rotate substituents to try to minimize LJ energy
   -o output destination, --output output destination
                         output destination
@@ -768,4 +792,126 @@ optional arguments:
                         atom on the molecule that is connected to the substituent
   -c CONFORMERS ANGLE, --conf CONFORMERS ANGLE
                         number of conformers and the rotation angle (degrees) used to generate each conformer
+</pre>
+
+= Job Setup =
+These scripts are related to setting up and running Gaussian, ORCA, or Psi4 jobs.
+
+== makeInput ==
+<code>makeInput.py</code> prints a Gaussian, ORCA, or Psi4 input file, given a structure and several other parameters to define the level of theory. If the source of the structure was a Gaussian, ORCA, or Psi4 output file, it may be possible to re-use some settings from that job (depending on what information is present and parsed from the file). 
+
+'''command line flags'''
+<pre>
+usage: makeInput.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
+                    [-of {gaussian,orca,psi4}] [-q CHARGE]
+                    [-mult MULTIPLICITY] [-p PROCESSORS] [-mem MEMORY] [-up]
+                    [-m METHOD] [-b [BASIS [BASIS ...]]]
+                    [-ecp [ECP [ECP ...]]] [-ed EMPIRICAL_DISPERSION]
+                    [-s SOLVENT] [-sm SOLVENT_MODEL] [-g GRID] [-opt] [-freq]
+                    [-e] [-ts] [-ca ATOMS] [-cb BONDS] [-cang ANGLES]
+                    [-ct TORSIONS] [-n] [-t TEMPERATURE]
+                    [input file [input file ...]]
+
+print Gaussian, ORCA, or Psi4 input file
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -of {gaussian,orca,psi4}, --output-format {gaussian,orca,psi4}
+                        file format of output
+  -q CHARGE, --charge CHARGE
+                        net charge
+                        Default: 0 or what is found in the input file
+  -mult MULTIPLICITY, --multiplicity MULTIPLICITY
+                        electronic multiplicity
+                        Default: 1 or what is found in the input file
+  -p PROCESSORS, --cores PROCESSORS
+                        number of cpu cores to use
+  -mem MEMORY, --memory MEMORY
+                        total memory in GB
+                        Note: ORCA and Gaussian only use this to limit the storage-intensive
+                              portions of the calculation (e.g. integrals, wavefunction info)
+  -up, --use-previous   use settings that can be parsed from the input file
+
+Theory options:
+  -m METHOD, --method METHOD
+                        method (e.g. B3LYP or MP2)
+  -b [BASIS [BASIS ...]], --basis [BASIS [BASIS ...]]
+                        basis set or list of elements and basis set (e.g. C O N aug-cc-pvtz)
+  -ecp [ECP [ECP ...]], --pseudopotential [ECP [ECP ...]]
+                        ECP or list of elements and ECP (e.g. Pt LANL2DZ)
+  -ed EMPIRICAL_DISPERSION, --empirical-dispersion EMPIRICAL_DISPERSION
+                        empirical dispersion keyword
+  -s SOLVENT, --solvent SOLVENT
+                        solvent
+  -sm SOLVENT_MODEL, --solvent-model SOLVENT_MODEL
+                        implicit solvent model
+  -g GRID, --grid GRID  integration grid
+
+Job options:
+  -opt, --optimize      request geometry optimization job
+  -freq, --frequencies  request vibrational frequencies job
+  -e, --energy          request single point energy job
+
+Optimization options:
+  -ts, --transition-state
+                        request transition state optimization
+  -ca ATOMS, --constrained-atoms ATOMS
+                        comma- or hyphen-separated list of atoms (1-indexed) to constrain during optimization
+  -cb BONDS, --constrained-bonds BONDS
+                        list of comma-separated atom pairs
+                        the distance between the atoms in each pair will be constrained during optimization
+  -cang ANGLES, --constrained-angles ANGLES
+                        list of comma-separated atom trios
+                        the angle defined by each trio will be constrained during optimization
+  -ct TORSIONS, --constrain-torsions TORSIONS
+                        list of comma-separated atom quartets
+                        the torsional angle defined by each quartet will be constrained during optimization
+
+Frequency options:
+  -n, --numerical       request numerical frequencies
+  -t TEMPERATURE, --temperature TEMPERATURE
+                        temperature for calculated thermochemical corrections
+                        Default: 298.15
+</pre>
+
+== jobSubmit ==
+<code>jobSubmit.py</code> submits a computation to a cluster queue. 
+
+'''command line flags'''
+<pre>
+usage: jobSubmit.py [-h] [-d SECTION] [-j TEMPLATE] [-p PROCESSORS]
+                    [-m MEMORY] [-t TIME] [-wl] [-we]
+                    input file [input file ...]
+
+submit a QM computation to the queue
+
+positional arguments:
+  input file            a Psi4, ORCA, or Gaussian input file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d SECTION, --config-default SECTION
+                        use memory, processors, walltime, and template from
+                        the specified seciton of the AaronTools config
+  -j TEMPLATE, --job-template TEMPLATE
+                        template job template file (i.e. for `qsub`, `bsub`, or `sbatch`)
+  -p PROCESSORS, --processors PROCESSORS
+                        number of processors
+                        Default: 4
+  -m MEMORY, --memory MEMORY
+                        memory in GB
+                        Default: 8
+  -t TIME, --walltime TIME
+                        walltime in hours
+                        Default: 12
+  -wl, --wait-last      wait for the last job to finish before exiting
+  -we, --wait-each      wait for each job to finish before submitting the next
 </pre>
