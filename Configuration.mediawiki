@@ -33,7 +33,6 @@ Option descriptions:
 * method - the name of the DFT or ab initio method requested
 * basis - basis set info - see [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#basis-options Basis Options]
 * ecp - ECP info - see [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#basis-options Basis Options]
-* denfit - true to use density fitting, false to not (optionally used depending on method)
 * temperature - the temperature in Kelvin
 * solvent - the solvent name (defaults to gas)
 * solvent model - the solvent model to use (unused if solvent=gas)
@@ -90,7 +89,7 @@ route = pop NBORead, NBO7
         DensityFit
 ```
 
-will add <code>pop(NBORead,NBO7) DensityFit</code> to the route, with any additional <code>pop</code> from the job type being added. 
+will add <code>pop=(NBORead,NBO7) DensityFit</code> to the route, with any additional <code>pop</code> from the job type being added. 
 
 Link0 keywords use the same format as route options, though the "%" is removed from the Link 0 command:
 ```ini
