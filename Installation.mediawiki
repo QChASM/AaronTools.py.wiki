@@ -36,7 +36,7 @@ export PATH=$PATH:/home/username/QChASM/AaronTools/bin
 If you only need AaronTools.py to use with [http://github.com/QChASM/SEQCROW SEQCROW], then:
 # Download [https://github.com/QChASM/AaronTools.py/archive/master.zip AaronTools.py-master.zip]
 # Unzip AaronTools.py-master.zip and move to a directory called AaronTools in C:\Users\[user]\AppData\Local\UCSF\ChimeraX\[version]\site-packages
-If you are installing SEQCROW from the ChimeraX toolshed or from the .whl file from SEQCROW's GitHub page, AaronTools will '''automatically be installed along side it'''. The manual installation described above is only relevant if you are using your own, modified, version of AaronTools. 
+If you are installing SEQCROW from the [https://cxtoolshed.rbvi.ucsf.edu/apps/seqcrow ChimeraX toolshed] or from the .whl file from SEQCROW's GitHub page, AaronTools will '''automatically be installed along side it'''. The manual installation described above is only relevant if you are using your own, modified, version of AaronTools. 
 
 ==Windows 10==
 ===Download from GitHub===
