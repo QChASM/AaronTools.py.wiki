@@ -47,7 +47,7 @@ $ substitute.py benzene.xyz -s H=F
 ```
 =Structure Modification=
 ==Changing Substituents==
-In this tutorial, we will be building 2,4,6-trinitrotoluene (TNT) from benzene and the substituents in the AaronTools Library. Here is the benzene structure we are starting with:
+In this example, we will be building 2,4,6-trinitrotoluene (TNT) from benzene and the substituents in the AaronTools Library. Here is the benzene structure we are starting with:
 <pre>
 12
 
