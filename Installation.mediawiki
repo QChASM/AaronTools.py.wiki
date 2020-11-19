@@ -1,7 +1,10 @@
-=Requirement=
+=Requirements=
 python 3.x
 
 scipy >= 0.13.x 
+
+=Recommended=
+RDKit - AaronTools can utilize RDKit (if installed) to generate molecular structures.  Without RDKit, it falls back to the CATCVS database, which is a bit unreliable.
 
 =Linux/Mac=
 == Download from GitHub ==
