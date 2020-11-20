@@ -193,4 +193,4 @@ H         -1.27693        3.42985       -0.44961
 
 This is a six-membered ring. The atoms specified in the comment are used to determine which direction to "walk" around the ring. As shown below, AaronTools will start from atom 1 and go to atom 2:
 
-[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/ring%20path.png|width=400px]]
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/RingFragmentsGuides/ring%20path.png]]
