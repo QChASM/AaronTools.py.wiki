@@ -164,6 +164,73 @@ optional arguments:
                         if a directory is given, default is 'conformer-$i.xyz' in that directory
                         Default: stdout
 </pre>
+
+== percentBuriedVolume ==
+<code>percentBuriedVolume.py</code> calculates the percent of volume around a center that is buried by ligands (%V<sub>bur</sub>). It uses one of two numerical integration methods: Lebedev quadratures (more consistent), or Monte-Carlo.
+
+'''command line flags'''
+<pre>
+usage: percentVolumeBuried.py [-h] [-o OUTFILE]
+                              [-if {xyz,log,com,sd,out,dat,fchk}] [-t TARGETS]
+                              [-e EXCLUDE_ATOMS] [-c CENTER] [-v {umn,bondi}]
+                              [-s SCALE] [-r RADIUS] [-m {MC,Lebedev}]
+                              [-rp {20,32,64,75,99,127}]
+                              [-ap {110,194,302,590,974,1454,2030,2702,5810}]
+                              [-i ITERATIONS]
+                              [input file [input file ...]]
+
+calculated % volume buried in a sphere around a center atom
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -t TARGETS, --targets TARGETS
+                        atoms to consider in calculation
+                        Default: use all atoms except the center
+  -e EXCLUDE_ATOMS, --exclude-atoms EXCLUDE_ATOMS
+                        atoms to exclude from the calculation
+                        Default: exclude no ligand atoms
+  -c CENTER, --center CENTER
+                        atom the sphere is centered on
+                        Default: detect metal center (centroid of all metals if multiple are present)
+  -v {umn,bondi}, --vdw-radii {umn,bondi}
+                        VDW radii to use in calculation
+                        Default: umn
+  -s SCALE, --scale SCALE
+                        scale VDW radii by this amount
+                        Default: 1.17
+  -r RADIUS, --radius RADIUS
+                        radius around center
+                        Default: 3.5 Ångström
+  -m {MC,Lebedev}, --method {MC,Lebedev}
+                        integration method
+                        Default: Lebedev
+
+Lebedev integration options:
+  -rp {20,32,64,75,99,127}, --radial-points {20,32,64,75,99,127}
+                        number of radial shells for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 20
+  -ap {110,194,302,590,974,1454,2030,2702,5810}, --angular-points {110,194,302,590,974,1454,2030,2702,5810}
+                        number of angular points for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 1454
+
+Monte-Carlo integration options:
+  -i ITERATIONS, --minimum-iterations ITERATIONS
+                        minimum iterations - each is a batch of 3000 points
+                        MC will continue after this until convergence criteria are met
+                        Default: 25
+
+</pre>
+
 == printXYZ ==
 <code>printXYZ.py</code> grabs a molecular structure from a file and prints the structure in XYZ format. 
 
@@ -237,8 +304,8 @@ output options:
 
 '''command line flags'''
 <pre>
-usage: substituentSterimol.py [-h] [-if {xyz,log,com,sd,out,dat}] -s TARGETS
-                              -a AVOID [-r {bondi,umn}] [-v]
+usage: substituentSterimol.py [-h] [-if {xyz,log,com,sd,out,dat,fchk}] -s
+                              TARGETS -a AVOID [-r {bondi,umn}] [-v]
                               [-o output destination]
                               [input file [input file ...]]
 
@@ -249,7 +316,7 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -if {xyz,log,com,sd,out,dat}, --input-format {xyz,log,com,sd,out,dat}
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
                         file format of input
                         xyz is assumed if input is stdin
   -s TARGETS, --substituent-atom TARGETS
@@ -264,6 +331,7 @@ optional arguments:
                         sterimol parameters
   -r {bondi,umn}, --radii {bondi,umn}
                         van der Waals radii - Bondi or Truhlar et. al.
+                        Default: bondi
   -v, --vector          print Chimera bild file for vectors instead of
                         parameter values
   -o output destination, --output output destination
@@ -695,6 +763,30 @@ optional arguments:
                         search subdirectories of current directory for files matching PATTERN
 </pre>
 
+== printFreq ==
+<code>printFreq.py</code> can print the frequencies, IR intensities, and displacement vectors for vibrational modes. 
+
+'''command line flags'''
+<pre>
+usage: printFreq.py [-h] [--type [TYPE]]
+                    [--show [{intensity,vector} [{intensity,vector} ...]]]
+                    filename
+
+Prints frequencies from computational output file
+
+positional arguments:
+  filename              Completed QM output file with frequency info
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --type [TYPE], -t [TYPE]
+                        Types of frequencies to print (defaults to `all`.
+                        Allowed values: `all`, `neg[ative]`, `pos[itive]`, or
+                        `x` to print the first int(x) modes)
+  --show [{intensity,vector} [{intensity,vector} ...]], -s [{intensity,vector} [{intensity,vector} ...]]
+                        Specify what additional information to show
+</pre>
+
 == printFreqBild ==
 <code>printFreqBild.py</code> prints a Chimera BILD file that depicts the normal mode displacements for any specified vibrational modes. By default, BILD files for all imaginary modes are printed. The default color for the displacement vectors is green. Vectors shorter than 0.1 Å are not printed. 
 
@@ -725,6 +817,32 @@ optional arguments:
   -r, --remove-mass     remove mass-weighting from normal modes
   -c BILD 1 color [BILD 2 color ...], --color BILD 1 color [BILD 2 color ...]
                         color of vectors
+</pre>
+
+== printInfo ==
+<code>printInfo.py</code> prints most of the information that is parsed from the given files.
+
+'''command line flags'''
+<pre>
+usage: printInfo.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
+                    [-ls] [-i INFO]
+                    [input file [input file ...]]
+
+print information in Gaussian, ORCA, or Psi4 output files
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -ls, --list           list info categories and exit
+  -i INFO, --info INFO  information to print
+                        Default is all info
 </pre>
 
 = Library =
@@ -796,6 +914,39 @@ optional arguments:
 
 = Job Setup =
 These scripts are related to setting up and running Gaussian, ORCA, or Psi4 jobs.
+== jobSubmit ==
+<code>jobSubmit.py</code> submits a computation to a cluster queue. 
+
+'''command line flags'''
+<pre>
+usage: jobSubmit.py [-h] [-d SECTION] [-j TEMPLATE] [-p PROCESSORS]
+                    [-m MEMORY] [-t TIME] [-wl] [-we]
+                    input file [input file ...]
+
+submit a QM computation to the queue
+
+positional arguments:
+  input file            a Psi4, ORCA, or Gaussian input file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -d SECTION, --config-default SECTION
+                        use memory, processors, walltime, and template from
+                        the specified seciton of the AaronTools config
+  -j TEMPLATE, --job-template TEMPLATE
+                        template job template file (i.e. for `qsub`, `bsub`, or `sbatch`)
+  -p PROCESSORS, --processors PROCESSORS
+                        number of processors
+                        Default: 4
+  -m MEMORY, --memory MEMORY
+                        memory in GB
+                        Default: 8
+  -t TIME, --walltime TIME
+                        walltime in hours
+                        Default: 12
+  -wl, --wait-last      wait for the last job to finish before exiting
+  -we, --wait-each      wait for each job to finish before submitting the next
+</pre>
 
 == makeInput ==
 <code>makeInput.py</code> prints a Gaussian, ORCA, or Psi4 input file, given a structure and several other parameters to define the level of theory. If the source of the structure was a Gaussian, ORCA, or Psi4 output file, it may be possible to re-use some settings from that job (depending on what information is present and parsed from the file). 
@@ -805,11 +956,19 @@ These scripts are related to setting up and running Gaussian, ORCA, or Psi4 jobs
 usage: makeInput.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
                     [-of {gaussian,orca,psi4}] [-q CHARGE]
                     [-mult MULTIPLICITY] [-p PROCESSORS] [-mem MEMORY] [-up]
-                    [-m METHOD] [-b [BASIS [BASIS ...]]]
-                    [-ecp [ECP [ECP ...]]] [-ed EMPIRICAL_DISPERSION]
-                    [-s SOLVENT] [-sm SOLVENT_MODEL] [-g GRID] [-opt] [-freq]
-                    [-e] [-ts] [-ca ATOMS] [-cb BONDS] [-cang ANGLES]
-                    [-ct TORSIONS] [-n] [-t TEMPERATURE]
+                    [-m METHOD] [-b BASIS [BASIS ...]] [-ecp ECP [ECP ...]]
+                    [-ed EMPIRICAL_DISPERSION] [-s SOLVENT]
+                    [-sm SOLVENT_MODEL] [-g GRID] [-opt] [-freq] [-e] [-ts]
+                    [-ca ATOMS] [-cb BONDS] [-cang ANGLES] [-ct TORSIONS] [-n]
+                    [-t TEMPERATURE] [-c COMMENTS [COMMENTS ...]]
+                    [--simple SIMPLE] [--block BLOCK OPTION VALUE]
+                    [--before-molecule BEFORE MOL]
+                    [--before-job BEFORE JOB [BEFORE JOB ...]]
+                    [--after-job AFTER JOB [AFTER JOB ...]]
+                    [--job JOB [JOB ...]] [--setting SETTING VALUE]
+                    [--optking SETTING VALUE] [--molecule SETTING [VALUE ...]]
+                    [--route KEYWORD [OPTION ...]]
+                    [--link0 COMMAND [VALUE ...]] [--end-of-file input]
                     [input file [input file ...]]
 
 print Gaussian, ORCA, or Psi4 input file
@@ -843,9 +1002,9 @@ optional arguments:
 Theory options:
   -m METHOD, --method METHOD
                         method (e.g. B3LYP or MP2)
-  -b [BASIS [BASIS ...]], --basis [BASIS [BASIS ...]]
+  -b BASIS [BASIS ...], --basis BASIS [BASIS ...]
                         basis set or list of elements and basis set (e.g. C O N aug-cc-pvtz)
-  -ecp [ECP [ECP ...]], --pseudopotential [ECP [ECP ...]]
+  -ecp ECP [ECP ...], --pseudopotential ECP [ECP ...]
                         ECP or list of elements and ECP (e.g. Pt LANL2DZ)
   -ed EMPIRICAL_DISPERSION, --empirical-dispersion EMPIRICAL_DISPERSION
                         empirical dispersion keyword
@@ -880,38 +1039,64 @@ Frequency options:
   -t TEMPERATURE, --temperature TEMPERATURE
                         temperature for calculated thermochemical corrections
                         Default: 298.15
+
+Other options:
+  -c COMMENTS [COMMENTS ...], --comment COMMENTS [COMMENTS ...]
+                        comment to put in the output file
+                        input file(s) should not be right after comments
+
+ORCA-specific options:
+  --simple SIMPLE       keywords for simple input
+  --block BLOCK OPTION VALUE
+                        blocks and block options
+                        example: --block scf maxiter 500
+
+Psi4-specific options:
+  --before-molecule BEFORE MOL
+                        line to add before the molecule specification
+  --before-job BEFORE JOB [BEFORE JOB ...]
+                        line to add before the job
+                        input file(s) should not be right after --before-job
+  --after-job AFTER JOB [AFTER JOB ...]
+                        line to add after the job
+                        input file(s) should not be right after --after-job
+  --job JOB [JOB ...]   other jobs to add
+                        example: --job hessian
+                        input file(s) should not be right after --job
+  --setting SETTING VALUE
+                        settings
+                        example: --setting reference uhf
+  --optking SETTING VALUE
+                        optking settings
+  --molecule SETTING [VALUE ...]
+                        options to add to the molecule section
+                        example: --molecule units bohr
+                        input file(s) should not be right after --molecule
+
+Gaussian-specific options:
+  --route KEYWORD [OPTION ...]
+                        route options
+                        example: --route freq hpmodes
+                        input file(s) should not be right after --route
+  --link0 COMMAND [VALUE ...]
+                        Link 0 commands (without %)
+                        example: --link0 chk asdf.chk
+                        input file(s) should not be right after --link0
+  --end-of-file input   line to add to the end of the file (e.g. for nboRead)
 </pre>
 
-== jobSubmit ==
-<code>jobSubmit.py</code> submits a computation to a cluster queue. 
+== PDFparse ==
+<code>PDFparse.py</code> goes through a PDF file (<i>e.g.</i> from some article's SI), printing any coordinates it finds. 
 
 '''command line flags'''
 <pre>
-usage: jobSubmit.py [-h] [-d SECTION] [-j TEMPLATE] [-p PROCESSORS]
-                    [-m MEMORY] [-t TIME] [-wl] [-we]
-                    input file [input file ...]
-
-submit a QM computation to the queue
+usage: PDFparse.py [-h] [--sort] infile [directory]
 
 positional arguments:
-  input file            a Psi4, ORCA, or Gaussian input file
+  infile      PDF file to scrape geometries from
+  directory   directory to save XYZ files in
 
 optional arguments:
-  -h, --help            show this help message and exit
-  -d SECTION, --config-default SECTION
-                        use memory, processors, walltime, and template from
-                        the specified seciton of the AaronTools config
-  -j TEMPLATE, --job-template TEMPLATE
-                        template job template file (i.e. for `qsub`, `bsub`, or `sbatch`)
-  -p PROCESSORS, --processors PROCESSORS
-                        number of processors
-                        Default: 4
-  -m MEMORY, --memory MEMORY
-                        memory in GB
-                        Default: 8
-  -t TIME, --walltime TIME
-                        walltime in hours
-                        Default: 12
-  -wl, --wait-last      wait for the last job to finish before exiting
-  -we, --wait-each      wait for each job to finish before submitting the next
+  -h, --help  show this help message and exit
+  --sort      perform canonical sorting before saving
 </pre>
