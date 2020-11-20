@@ -1,10 +1,21 @@
 You can browse the AARON and AaronTools libraries at http://catalysttrends.org/. 
 =Ligands=
+Ligands can be used to replace another ligand on a structure. Swapping ligands can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#mapLigand <code>mapLigand</code>] command line script, or with the <code>map_ligand</code> subroutine of the <code>Geometry</code> class. 
+
+For example, we can take a relatively simple catalyst structure:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/LigandTutorials/cat_simple.png|height=300px]]
+
+and swap the ligand for one of the 30-some other diphosphine ligands in the AaronTools library, (<i>R</i>)-BINAP for example:
+
+[[https://github.com/QChASM/AaronTools.py/blob/wiki-images/LigandTutorials/cat_binap.png|height=300px]]
 
 =Substituents=
+Substituents can be replaced or added to a structure. This can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#substitute <code>substitute</code>] command line script, or with the <code>substitute</code> subroutine of the <code>Geometry</code> class. 
+
 
 =Rings=
-Rings that can be used to close an incomplete ring. Closing rings can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#closeRing <code>closeRing</code>] command line script, or with the <code>ring_substitute</code> subroutine of the Geometry object. 
+Rings that can be used to close an incomplete ring. Closing rings can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#closeRing <code>closeRing</code>] command line script, or with the <code>ring_substitute</code> subroutine of the <code>Geometry</code> class. 
 
 To better understand how rings are attached to molecules, consider this example. Say you want to make tetralin from your benzene structure using the library's cyclohexane ring below (note - a cyclohexene ring might produce a better structure):
 
