@@ -92,13 +92,14 @@ $ substitute.py benzene.xyz -s 7=Me -s 8,9,12=NO2 -o tnt.xyz
 
 =Running Jobs=
 ==Creating Input Files==
-Now that we've modified benzene to get TNT, we ought to minimize our TNT structure before we analyze it. <code>makeInput.py</code> can help us set up the input file. We'll be optimizing the structure at the B3LYP/def2-SVP level of theory with Psi4. To make the input file for the optimization job, run:
+Now that we've modified benzene to get TNT, we ought to minimize our TNT structure before we analyze it. <code>makeInput.py</code> can help us set up the input file. We'll be optimizing the structure and compute frequencies at the B3LYP/def2-SVP level of theory with Psi4. To make the input file for the optimization job, run:
 
 ```sh
-$ makeInput.py tnt.xyz -o tnt.in -opt -m b3lyp -b def2-svp
+$ makeInput.py tnt.xyz -o tnt.in -opt -freq -m b3lyp -b def2-svp
 ```
 
 * <code>-opt</code> or <code>--optimize</code> specifies an optimization job
+* <code>-freq</code> or <code>--frequencies</code> specifies a normal vibrational mode calculation
 * <code>-m</code> or <code>--method</code> specifies the method/DFT functional
 * <code>-b</code> or <code>--basis</code> specifies the basis set
 * <code>-mem</code> or <code>--memory</code> specifies the allocated memory in GB
@@ -138,6 +139,7 @@ O     -1.92093    2.73838   -0.00242
 }
 
 nrg = optimize('b3lyp')
+nrg = frequencies('b3lyp')
 ```
 
 ==Submitting to the Queue==
@@ -217,4 +219,13 @@ dispatch.ecompute:
 Job ID                  Username    Queue    Jobname          SessID  NDS   TSK   Memory      Time    S   Time
 ----------------------- ----------- -------- ---------------- ------ ----- ------ --------- --------- - ---------
 3409256.sapelo2         ajs99778    wheeler_ tnt              196715     1      6      12gb  12:00:00 Q       --
+```
+
+=Analyzing Output=
+Now that we are running jobs with AaronTools, we will look at processing the output.
+==Grabbing Thermochemical Corrections==
+AaronTools can calculate several thermochemical corrections from the output of a frequency job: zero-point energy (or H 0K), rigid-rotor/harmonic oscillator (RRHO) enthalpy, RRHO free energy, quasi-RRHO free energy, and quasi-harmonic free energy. AaronTools will recalculate each of these, even if they are printed in the output file, to maintain consistency with the constants that AaronTools uses. The <code>grabThermo.py</code> command line script can be used to print thermochemistry:
+
+```sh
+grabThermo.py tnt.dat
 ```
