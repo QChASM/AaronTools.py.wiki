@@ -6,7 +6,14 @@ SciPy >= 0.13.x
 =Recommended=
 RDKit - AaronTools can utilize RDKit (if installed) to generate molecular structures (<i>i.e.</i> with the fetchMolecule command line script or the <code>from_string</code> methods of the <code>Geometry</code>, <code>Substituent</code>, or <code>Ring</code> classes.  Without RDKit, it falls back to the CATCVS database, which is fickle and sometimes produces bad structures.
 
+jinja2 - For parsing template files used in job submission routines
+
 pdfminer and pdfminer.six - The PDFparse command line script uses these to grab structures from PDF files. 
+
+=Any OS, using pip=
+```shell
+pip install AaronTools
+```
 
 =Linux/Mac=
 == Download from GitHub ==
@@ -76,3 +83,8 @@ C:\Users\CoolUser\QChASM>git clone https://github.com/QChASM/AaronTools.py.git A
 ** set the AARONLIB environment variable to your AaronTools libraries folder
 *** If the variable is not set, it will default to a folder named 'Aaron_libs' in your user folder
 ** Create folders named 'Ligands', 'Subs', and 'Rings' in your AaronTools libraries folder
+
+=Testing installation=
+```shell
+python -m unittest discover AaronTools
+```
