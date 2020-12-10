@@ -23,7 +23,7 @@ pip install "AaronTools[extras]"
 =Linux/Mac=
 == Download from GitHub ==
 Clone AaronTools.py from GitHub into a directory named "AaronTools". 
-```shell-session
+```shell
 cd ~/QChASM
 git clone https://github.com/QChASM/AaronTools.py.git AaronTools
 ```
@@ -36,7 +36,7 @@ export AARONLIB=/home/username/Aaron_libs
 ```
 The AARONLIB environmental variable can be set to any location.
 If you have not already done so (for example to use the [http://github.com/QChASM/AaronTools/wiki Perl version of AaronTools], the following should be run at the command line:
-```shell-session
+```shell
 source ~/.bashrc
 mkdir $AARONLIB/Ligands
 mkdir $AARONLIB/Subs
@@ -44,7 +44,7 @@ mkdir $AARONLIB/TS_geoms
 ```
 
 To access the AaronTools command line scripts more easily, you can add AaronTools/bin to your PATH environment variable. In your shell's startup file (''e.g.'' .bashrc):
-```shell-session
+```shell
 export PATH=$PATH:/home/username/QChASM/AaronTools/bin
 ```
 
@@ -60,7 +60,7 @@ If you are installing SEQCROW from the [https://cxtoolshed.rbvi.ucsf.edu/apps/se
 ====Command Prompt====
 *Open the Command Prompt. 
 *Clone AaronTools.py from GitHub into a directory named "AaronTools":
-```
+```shell
 C:>cd %HOMEPATH%
 C:\Users\CoolUser>mkdir QChASM
 C:\Users\CoolUser>cd QChASM
