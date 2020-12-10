@@ -11,8 +11,13 @@ jinja2 - For parsing template files used in job submission routines
 pdfminer and pdfminer.six - The PDFparse command line script uses these to grab structures from PDF files. 
 
 =Any OS, using pip=
+==Basic install==
 ```shell
 pip install AaronTools
+```
+==Install with optional dependencies==
+```shell
+pip install "AaronTools[extras]"
 ```
 
 =Linux/Mac=
