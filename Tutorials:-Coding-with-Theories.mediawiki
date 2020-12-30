@@ -25,14 +25,14 @@ The <code>BasisSet</code> object is a collection of <code>Basis</code> and <code
 from AaronTools.theory import Basis, ECP, BasisSet
 from AaronTools.finders import AnyTransitionMetal, AnyNonTransitionMetal
 
-basis = BasisSet([
-                  Basis("cc-pVTZ", AnyNonTransitionMetal()), 
-                  Basis("cc-pVTZ", AnyNonTransitionMetal(), aux_type='C'), 
-                  Basis("cc-pVTZ-PP", AnyTransitionMetal()),
-                  Basis("cc-pVTZ-PP", AnyTransitionMetal(), aux_type='C')
-                 ], [
-                  ECP("SK-MCDHF-RSC")
-                 ]
+basis = BasisSet(
+    [
+        Basis("cc-pVTZ", AnyNonTransitionMetal()), 
+        Basis("cc-pVTZ", AnyNonTransitionMetal(), aux_type='C'), 
+        Basis("cc-pVTZ-PP", AnyTransitionMetal()),
+        Basis("cc-pVTZ-PP", AnyTransitionMetal(), aux_type='C')
+    ], 
+    [ECP("SK-MCDHF-RSC")]
 )
 ```
 
@@ -114,24 +114,28 @@ disp = EmpiricalDispersion("D2")
 
 jobs = [OptimizationJob(), FrequencyJob()]
 
-b3lyp_def2svp = Theory(functional=fun, 
-                       basis=basis_set, 
-                       grid=int_grid, 
-                       empirical_dispersion=disp, 
-                       job_type=jobs, 
+b3lyp_def2svp = Theory(
+    functional=fun, 
+    basis=basis_set, 
+    grid=int_grid, 
+    empirical_dispersion=disp, 
+    job_type=jobs, 
 )
 
-geom.write(outfile="tnt_freq.com", 
-           theory=b3lyp_def2svp, 
-           GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
+geom.write(
+    outfile="tnt_freq.com", 
+    theory=b3lyp_def2svp, 
+    GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
 )
 
-geom.write(outfile="tnt_freq.inp", 
-           theory=b3lyp_def2svp
+geom.write(
+    outfile="tnt_freq.inp", 
+    theory=b3lyp_def2svp
 )
 
-geom.write(outfile="tnt_freq.in", 
-           theory=b3lyp_def2svp
+geom.write(
+    outfile="tnt_freq.in", 
+    theory=b3lyp_def2svp
 )
 ```
 
@@ -144,23 +148,27 @@ geom = Geometry('tnt.xyz')
 
 jobs = [OptimizationJob(), FrequencyJob()]
 
-b3lyp_def2svp = Theory(functional="B3LYP", 
-                       basis="def2-SVP", 
-                       grid="(99, 590)", 
-                       empirical_dispersion="D2", 
-                       job_type=jobs, 
+b3lyp_def2svp = Theory(
+    functional="B3LYP", 
+    basis="def2-SVP", 
+    grid="(99, 590)", 
+    empirical_dispersion="D2", 
+    job_type=jobs, 
 )
 
-geom.write(outfile="tnt_freq.com", 
-           theory=b3lyp_def2svp, 
-           GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
+geom.write(
+    outfile="tnt_freq.com", 
+    theory=b3lyp_def2svp, 
+    GAUSSIAN_ROUTE={'freq':['HPModes', 'NoRaman']}
 )
 
-geom.write(outfile="tnt_freq.inp", 
-           theory=b3lyp_def2svp
+geom.write(
+    outfile="tnt_freq.inp", 
+    theory=b3lyp_def2svp
 )
 
-geom.write(outfile="tnt_freq.in", 
-           theory=b3lyp_def2svp
+geom.write(
+    outfile="tnt_freq.in", 
+    theory=b3lyp_def2svp
 )
 ```
