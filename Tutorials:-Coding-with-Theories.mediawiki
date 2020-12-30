@@ -6,7 +6,7 @@ Several objects or variables must be passed to <code>Theory</code> to make it us
 == Method ==
 The <code>Method</code> object is used to keep method keywords the same across different formats. As an example:
 ```python
-from AaronTools.theory import Functional
+from AaronTools.theory import Method
 
 pbe0 = Method("PBE0")
 ```
