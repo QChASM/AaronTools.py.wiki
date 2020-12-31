@@ -154,7 +154,6 @@ settings = reference uhf
            ex_level 2
 molecule = no_com
            no_reorient
-           pubchem benzene
 job = frequencies return_wfn=True, dertype=energy
 ```
 
