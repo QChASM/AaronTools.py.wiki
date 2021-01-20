@@ -75,6 +75,15 @@ procs = 48
 ```
 When using <code>really_small_job.ini</code>, <code>memory = 2GB</code>. When using <code>much_bigger_job.ini</code>, <code>memory = 96GB</code>.
 
+To refer to values from other sections, use <code>$section:key</code>
+```ini
+[Job]
+temperature = 298
+
+[HPC]
+exec_options = -temp %{ $Job:temperature }
+```
+
 == Job Options ==
 === Gaussian ===
 Gaussian has the following options:
