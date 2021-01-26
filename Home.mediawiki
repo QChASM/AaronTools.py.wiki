@@ -23,3 +23,5 @@ Welcome to the Python AaronTools wiki!
 
 == Advanced Topics ==
 [[Configuration]]
+
+[[Job Template]]
