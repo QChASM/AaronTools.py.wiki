@@ -6,7 +6,7 @@ For example, we can take a relatively simple catalyst structure:
 
 [[https://github.com/QChASM/AaronTools.py/blob/wiki-images/LigandTutorials/cat_simple.png]]
 
-and swap the ligand for one of the 30-some other diphosphine ligands in the AaronTools library, (<i>R</i>)-BINAP for example:
+and swap the ligand for one of the 30-some other diphosphine ligands in the AaronTools library, (<i>R</i>)-BINAP:
 
 [[https://github.com/QChASM/AaronTools.py/blob/wiki-images/LigandTutorials/cat_binap.png]]
 
