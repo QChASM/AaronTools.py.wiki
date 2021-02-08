@@ -1,4 +1,4 @@
-You can browse the AARON and AaronTools libraries at http://catalysttrends.org/. 
+You can browse the AARON and AaronTools libraries at http://qchasm.wheelergroupresearch.com/ or with SEQCROW's [https://github.com/QChASM/SEQCROW/wiki/Browse-AaronTools-Libraries-Tool Browse AaronTools Libraries] tool. 
 =Ligands=
 Ligands can be used to replace another ligand on a structure. Swapping ligands can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#mapLigand <code>mapLigand</code>] command line script, or with the <code>map_ligand</code> subroutine of the <code>Geometry</code> class. 
 
@@ -11,7 +11,7 @@ and swap the ligand for one of the 30-some other diphosphine ligands in the Aaro
 [[https://github.com/QChASM/AaronTools.py/blob/wiki-images/LigandTutorials/cat_binap.png]]
 
 =Substituents=
-Substituents can be replaced or added to a structure. This can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#substitute <code>substitute</code>] command line script, or with the <code>substitute</code> subroutine of the <code>Geometry</code> class. 
+AaronTools includes a library of ~45 substituents. These can be added to a structure, or used to replace an existing substituent. This can be done with the [https://github.com/QChASM/AaronTools.py/wiki/Command-Line-Scripts#substitute <code>substitute</code>] command line script, or with the <code>substitute</code> subroutine of the <code>Geometry</code> class. 
 
 
 =Rings=
