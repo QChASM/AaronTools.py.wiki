@@ -35,7 +35,7 @@ Below is a table containing AaronTools' expectations for file extensions:
 !scope="col"| extension 
 |-
 !scope="row"|Gaussian input
-| com 
+| com or gjf
 |-
 ! scope="row" |Gaussian output
 | log 
@@ -47,10 +47,10 @@ Below is a table containing AaronTools' expectations for file extensions:
 | xyz 
 |-
 ! scope="row" | structure data file 
-| sd 
+| sd or mol
 |-
 !scope="row" | Psi4 output
-| dat
+| dat or out
 |}
 
 = Getting More Information =
@@ -87,12 +87,10 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 |-
 ! scope="col" | key  
 ! scope="col" | description 
-! scope="col" | com 
-! scope="col" | log 
-! scope="col" | out 
-! scopy="col" | dat
-! scope="col" | xyz 
-! scope="col" | sd 
+! scope="col" | Gaussian input
+! scope="col" | Gaussian output
+! scope="col" | ORCA output
+! scopy="col" | Psi4 output
 |-
 ! scope="row" | energy 
 | electronic energy 
@@ -100,8 +98,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | DFT, HF, and semi-empirical 
 | yes 
 | yes
-| no 
-| no 
 |-
 ! scope="row" | charge 
 | total charge of structure 
@@ -109,8 +105,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes
-| no 
-| no 
 |-
 ! scope="row" | multiplicity 
 | multiplicity of electronic state 
@@ -118,8 +112,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | frequency 
 | <code>Frequency</code> object 
@@ -127,8 +119,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | mass 
 | mass of structure in kg 
@@ -136,8 +126,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | rotational_symmetry_number 
 | rotational symmetric number
@@ -145,8 +133,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | rotational_temperature 
 | rotational constants in K 
@@ -154,8 +140,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | ZPVE 
 | zero-point energy correction 
@@ -163,8 +147,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | E_ZPVE 
 | sum of electronic energy and ZPVE 
@@ -172,8 +154,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | no 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | enthalpy 
 | sum of elec. energy and enthalpy 
@@ -181,8 +161,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | free_energy 
 | sum of elec. energy and free energy correction 
@@ -190,8 +168,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes (RRHO)
 | yes (Quasi-RRHO)
 | yes (RRHO)
-| no 
-| no 
 |-
 ! scope="row" | hpmodes 
 | high-precision normal modes requested 
@@ -199,8 +175,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | no 
 | no
-| no 
-| no 
 |-
 ! scope="row" | finished 
 | computation finished without error 
@@ -208,8 +182,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | archive 
 | Gaussian archive section 
@@ -217,8 +189,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | no 
 | no
-| no 
-| no 
 |-
 ! scope="row" | gradient 
 | current status of convergence criteria 
@@ -226,15 +196,11 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | error 
 | type of error that caused job to terminate 
 | no 
 | yes 
-| no 
-| no
 | no 
 | no 
 |-
@@ -244,8 +210,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | no 
 | no 
-| no 
-| no 
 |-
 ! scope="row" | temperature 
 | temperature 
@@ -253,8 +217,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| no 
-| no 
 |-
 ! scope="row" | solvent 
 | solvent used 
@@ -262,8 +224,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 | no
-| no 
-| no 
 |-
 ! scope="row" | solvent_model 
 | implicit solvent model 
@@ -271,14 +231,10 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 | no
-| no 
-| no 
 |-
 ! scope="row" | constraint 
 | frozen bonds 
 | yes 
-| no 
-| no 
 | no 
 | no 
 | no 
@@ -289,14 +245,10 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 | no
-| no 
-| no 
 |-
 ! scope="row" | grid 
 | integration grid 
 | yes 
-| no 
-| no 
 | no 
 | no 
 | no 
@@ -307,8 +259,6 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 | no
-| no 
-| no 
 |-
 ! scope="row" | method
 | functional and basis set 
@@ -316,6 +266,4 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | no 
 | no 
 | no
-| no 
-| no 
 |}
