@@ -6,7 +6,11 @@ Job templates can be used when submitting a job to a queue with an AaronTools ut
 * `{{ name }}` - name of the job.
 * `{{ walltime }}` - wall time allocated to the job in hours.
 
-The default templates used for Gaussian, ORCA, and Psi4 jobs are $AARONLIB/Gaussian_template.txt, $AARONLIB/ORCA_template.txt, and $AARONLIB/Psi4_template.txt, respectively. Below is an example template for running Gaussian on a PBS queuing system.
+The default templates used for Gaussian, ORCA, and Psi4 jobs are $AARONLIB/Gaussian_template.txt, $AARONLIB/ORCA_template.txt, and $AARONLIB/Psi4_template.txt, respectively.
+
+# Examples
+## PBS
+Below is an example template for running Gaussian on a PBS queuing system.
 
 ```sh
 #PBS -S /bin/bash
@@ -27,6 +31,37 @@ cd $SCRATCH
 cp $PBS_O_WORKDIR/{{ name }}.com .
 g16 {{ name }}.com $PBS_O_WORKDIR/{{ name }}.log
 cd $PBS_O_WORKDIR
+rm -rf $SCRATCH
+exit
+```
+
+## Slurm
+Example of template for running ORCA on Slurm:
+
+```sh
+#!/bin/bash
+#SBATCH --job-name={{ name }}
+#SBATCH --partition wheeler_p
+#SBATCH --ntasks={{ processors }}
+#SBATCH --cpus-per-task=1
+#SBATCH --time={{ walltime }}:00:00
+#SBATCH --mem={{ memory }}gb
+
+module purge
+
+module load ORCA
+export orcaroot=`which orca`
+SCRATCH=/scratch/$USER/$SLURM_JOB_ID
+mkdir -p $SCRATCH
+cd $SCRATCH
+cp $SLURM_SUBMIT_DIR/{{ name }}.inp .
+$orcaroot {{ name }}.inp > $SLURM_SUBMIT_DIR/{{ name }}.out
+if [ -e *.hess ]; then
+        for hessfile in *.hess; do
+                cp $hessfile $SLURM_SUBMIT_DIR
+        done
+fi
+cd $SLURM_SUBMIT_DIR
 rm -rf $SCRATCH
 exit
 ```
