@@ -239,8 +239,8 @@ optional arguments:
                         Default: stdout
 </pre>
 
-== percentBuriedVolume ==
-<code>percentBuriedVolume.py</code> calculates the percent of volume around a center that is buried by ligands (%V<sub>bur</sub>). It uses one of two numerical integration methods: Lebedev quadratures (more consistent), or Monte-Carlo.
+== percentVolumeBuried ==
+<code>percentVolumeBuried.py</code> calculates the percent of volume around a center that is buried by ligands (%V<sub>bur</sub>). It uses one of two numerical integration methods: Lebedev quadratures (more consistent), or Monte-Carlo.
 
 '''command line flags'''
 <pre>
