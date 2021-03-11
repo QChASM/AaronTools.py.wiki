@@ -56,7 +56,7 @@ Option descriptions:
 * wall - the wall time to request
 The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
 
-==[Substitution]==
+===[Substitution]===
 This section is used to define the changes that will be made to a Geometry object when using AaronJr
 * reopt = True to re-optimize the template structure or False to only add changed structures to the workflow
 
