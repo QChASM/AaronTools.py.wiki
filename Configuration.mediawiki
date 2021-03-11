@@ -56,6 +56,31 @@ Option descriptions:
 * wall - the wall time to request
 The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
 
+==[Substitution]==
+This section is used to define the changes that will be made to a Geometry object when using AaronJr
+* reopt = True to re-optimize the template structure or False to only add changed structures to the workflow
+
+Substitution requests are illustrated in the following examples:
+```ini
+1 = Me
+1, 2 = Et
+```
+This creates two structures. One formed by replacing only the functional group at atom #1 with a methyl group, and one by replacing both functional groups at atom 1 and atom 2 with an ethyl group.
+
+```ini
+mySub:
+  1, 2 = Me
+  3 = OH
+```
+This creates one structure, assigned the name "<original_name>_mySub", where a methyl group is added at atoms 1 and 2 and an alcohol group is added at atom 3
+
+```ini
+&combinations:
+  1, 2 = H, Me, Et, iPr
+  3 = F, Cl, Br, I
+```
+This produces 16 structures where all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
+
 == Using functions ==
 Complex interpolation of the configuration file is provided to simplify configuration. For example, consider one wants to always request 2GB of memory for every processor requested on the HPC. In the user's default configuration file, the memory option is defined as follows:
 ```ini
