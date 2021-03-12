@@ -79,7 +79,30 @@ This creates one structure, assigned the name "<original_name>_mySub", where a m
   1, 2 = H, Me, Et, iPr
   3 = F, Cl, Br, I
 ```
-This produces 16 structures where all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
+This produces 16 structures: all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
+
+===[Mapping]===
+"Key atoms" are used to properly map the new ligand to the old ligand. For transition metal centered systems, the key atoms would be the atoms of the ligand that coordinate with the metal center. For some purely organic catalysts, it may be helpful to look at some of the ligands provided in the AaronTools ligand library (You can browse the AARON and AaronTools libraries at http://qchasm.wheelergroupresearch.com/ or with SEQCROW's [https://github.com/QChASM/SEQCROW/wiki/Browse-AaronTools-Libraries-Tool Browse AaronTools Libraries] tool) to see which atoms are defined as the key atoms for that ligand.
+
+```ini
+1, 2 = S-BINAP
+```
+Replaces the ligand(s) with key atoms 1 and 2 with the bidentate S-BINAP ligand. AaronTools will name the new structure "<original_name>_S-BINAP". You could also do the following, which would result in the new structure being named "<original_name>_lig1":
+```ini
+lig1:
+  1, 2 = S-BINAP
+```
+
+When making multiple mappings on a single structure, use of the second form is necessary:
+```ini
+lig1:
+  1 = PPh3
+  2 = PPh3
+lig2:
+  1 = XPhos
+  2 = XPhos
+```
+Replaces the ligand(s) with key atoms 1 and 2 with two monodentate PPh3 ligands (one at atom 1 and one at atom 2) to form the "<original_name>_lig1" structure. Does similarly with XPhos to form the "<original_name>_lig2" structure.
 
 == Using functions ==
 Complex interpolation of the configuration file is provided to simplify configuration. For example, consider one wants to always request 2GB of memory for every processor requested on the HPC. In the user's default configuration file, the memory option is defined as follows:
