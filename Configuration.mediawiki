@@ -104,6 +104,11 @@ This creates one structure, assigned the name "<original_name>_mySub", where a m
 ```
 This produces 16 structures: all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
 
+Allowed substituent forms:
+* AARONLIB name (run `substitute.py -ls` at the command line to get a list of all available substituents or browse using ChimeraX with the SEQCROW plugin by navigating to "Tools > Browse AaronTools Libraries" and clicking the "substituents" tab)
+* {SMILES} with X in place of sub.end eg: {XOH} adds alcohol group, {X=NH} adds imine
+* "None" will simply remove the fragment without adding a new substituent
+
 ===[Mapping]===
 "Key atoms" are used to properly map the new ligand to the old ligand. For transition metal centered systems, the key atoms would be the atoms of the ligand that coordinate with the metal center. For some purely organic catalysts, it may be helpful to look at some of the ligands provided in the AaronTools ligand library (You can browse the AARON and AaronTools libraries at http://qchasm.wheelergroupresearch.com/ or with SEQCROW's [https://github.com/QChASM/SEQCROW/wiki/Browse-AaronTools-Libraries-Tool Browse AaronTools Libraries] tool) to see which atoms are defined as the key atoms for that ligand.
 
