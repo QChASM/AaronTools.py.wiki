@@ -22,6 +22,29 @@ This is the global section, and option/value pairs are available in all sections
 
 Option descriptions:
 * name - a name for AaronTools to use for the structure/job; will default to the filename of the associated Geometry() object
+* project - this can be set to help tag multiple config files as part of a single project; it doesn't really do anything concrete (like affecting file name conventions), but can be helpful when searching for groups of jobs.
+
+===[Geometry]===
+This is the section used to import molecular structures.
+
+Option descriptions:
+* structure - loads the value as a Geometry() object; the value can be a file name, a smiles string, or a subdirectory (using a subdirectory will import all structures in that location)
+* constraints - comma-separated list of atom-index tuples; applied only for constrained optimizations
+
+This will constrain the 1-2 bond length, the 3-4-5 bond angle, and the 6-7-8-9 dihedral
+```ini
+constraints = (1, 2), (3, 4, 5), (6, 7, 8, 9)
+```
+
+Special options:
+* &call - used to apply Geometry() methods to the imported structure(s); take care to use python syntax when providing the arguments for the function call (eg: using quotes around atom names since they should be passed as strings not integers, capitalizing boolean values)
+This will set the 1-2-3-4 dihedral to 60-degrees and change atom 2 to Si.
+```ini
+structure = ethane.xyz
+&call:
+  structure.change_dihedral("1", "2", "3", "4", 60, radians=False)
+  structure.change_element("2", "Si")
+```
 
 === [Job] ===
 This section is used to specify options that will be used during a computation.
