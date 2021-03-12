@@ -12,7 +12,7 @@ For requesting frequencies (see also AaronTools.theory.job_types.FrequencyJob)
 For requesting single points (see also AaronTools.theory.job_types.SinglPointJob)
 * SP or single-point - single point job
 
-For requesting conformer generation (see also AaronTools.theory.job_types.ConformerJob)
+For requesting conformer generation (see also AaronTools.theory.job_types.CrestJob)
 * conformers - generate conformers for the structure
 * conformers.constrained - generate conformers for the structure, but impose constraints while doing so (uses constraints from [Geometry] section)
 
