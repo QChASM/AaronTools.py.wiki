@@ -95,7 +95,7 @@ mySub:
   1, 2 = Me
   3 = OH
 ```
-This creates one structure, assigned the name "<original_name>_mySub", where a methyl group is added at atoms 1 and 2 and an alcohol group is added at atom 3
+This creates one structure, assigned the name <code><original_name>_mySub</code>, where a methyl group is added at atoms 1 and 2 and an alcohol group is added at atom 3
 
 ```ini
 &combinations:
@@ -115,7 +115,7 @@ Allowed substituent forms:
 ```ini
 1, 2 = S-BINAP
 ```
-Replaces the ligand(s) with key atoms 1 and 2 with the bidentate S-BINAP ligand. AaronTools will name the new structure "<original_name>_S-BINAP". You could also do the following, which would result in the new structure being named "<original_name>_lig1":
+Replaces the ligand(s) with key atoms 1 and 2 with the bidentate S-BINAP ligand. AaronTools will name the new structure <code><original_name>_S-BINAP</code>. You could also do the following, which would result in the new structure being named <code><original_name>_lig1</code>:
 ```ini
 lig1:
   1, 2 = S-BINAP
@@ -130,7 +130,7 @@ lig2:
   1 = XPhos
   2 = XPhos
 ```
-Replaces the ligand(s) with key atoms 1 and 2 with two monodentate PPh3 ligands (one at atom 1 and one at atom 2) to form the "<original_name>_lig1" structure. Does similarly with XPhos to form the "<original_name>_lig2" structure.
+Replaces the ligand(s) with key atoms 1 and 2 with two monodentate PPh3 ligands (one at atom 1 and one at atom 2) to form the <code><original_name>_lig1</code> structure. Does similarly with XPhos to form the <code><original_name>_lig2</code> structure.
 
 == Using functions ==
 Complex interpolation of the configuration file is provided to simplify configuration. For example, consider one wants to always request 2GB of memory for every processor requested on the HPC. In the user's default configuration file, the memory option is defined as follows:
