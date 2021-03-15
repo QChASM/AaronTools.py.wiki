@@ -45,6 +45,23 @@ structure = ethane.xyz
   structure.change_dihedral("1", "2", "3", "4", 60, radians=False)
   structure.change_element("2", "Si")
 ```
+* &for {name} in {iterator} - used to generate starting structures using a for loop; use a suffix on the `structure` key to distinguish the generated structures from one another.
+The following will create structures corresponding to a H-C-C-H dihedral scan in 10-degree increments. Note that we are changing the dihedral for structure.0 to 0-degrees (just in case the dihedral for the structure in `ethane.xyz` is not equal to 0), so we iterate starting at 0 degrees. Additionally, note that `range(a, b, step)` follows Python's builtin implementation of the `range` function, specifically it will iterate from `a` up to <b>but not including</b> `b` in steps of `step`. Finally, most Geometry() methods are implemented as in-place changes for a the structure, so it will often be necessary to call `copy()` to get a separate structure to alter.
+```ini
+[Geometry]
+structure.0 = ethane.xyz
+&for i in range(0, 370, 10):
+  structure.i = structure.0.copy()
+  structure.i.change_dihedral("3", "1", "2", "6", i)
+```
+The following will create several structures, in which atom 4 (a carbon) will be changed to various other elements:
+```ini
+[Geometry]
+structure.C = hydrocarbon.xyz
+&for element in ['O', 'N', 'Si', 'P', 'S']:
+  structure.element = structure.C.copy()
+  structure.element.change_element("4", element, adjust_bonds=True, adjust_hydrogens=True)
+```
 
 === [Job] ===
 This section is used to specify options that will be used during a computation.
