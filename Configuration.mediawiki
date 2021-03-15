@@ -38,12 +38,12 @@ constraints = (1, 2), (3, 4, 5), (6, 7, 8, 9)
 ```
 
 Special options:
-* &call - used to apply Geometry() methods to the imported structure(s); take care to use python syntax when providing the arguments for the function call (eg: using quotes around atom names since they should be passed as strings not integers, capitalizing boolean values)
+* &call - used to apply Geometry() methods to the imported structure(s); take care to use the same syntax you would if calling the method within a Python script when providing the arguments for the function call (eg: using quotes around atom names since they should be passed as strings not integers, capitalizing boolean values)
 This will set the 1-2-3-4 dihedral to 60-degrees and change atom 2 to Si.
 ```ini
 structure = ethane.xyz
 &call:
-  structure.change_dihedral("1", "2", "3", "4", 60, radians=False)
+  structure.change_dihedral("1", "2", "3", "4", 60)
   structure.change_element("2", "Si")
 ```
 * &for {name} in {iterator} - used to generate starting structures using a for loop; use a suffix on the `structure` key to distinguish the generated structures from one another.
@@ -110,7 +110,7 @@ mySub1: 1 = Me
 mySub2: 1, 2 = Et
 ```
 
-Example 2: This creates one structure, assigned the name <code>mySub</code>, where a methyl group replaces groups at atoms 1 and 2 and an alcohol group at atom 3
+Example 2: This creates one structure, where a methyl group replaces groups at atoms 1 and 2 and an alcohol group at atom 3
 ```ini
 mySub:
   1, 2 = Me
@@ -127,7 +127,7 @@ You can also request combinations of substitutions:
   1, 2 = H, Me, Et, iPr
   3 = F, Cl, Br, I
 ```
-This produces 16 structures: all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
+The snippet above produces 16 structures: all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
 
 Allowed substituent forms:
 * AARONLIB name (run `substitute.py -ls` at the command line to get a list of all available substituents or browse using ChimeraX with the SEQCROW plugin by navigating to "Tools > Browse AaronTools Libraries" and clicking the "substituents" tab)
