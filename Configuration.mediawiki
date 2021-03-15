@@ -102,19 +102,25 @@ This section is used to define the changes that will be made to a Geometry objec
 * reopt = True to re-optimize the template structure or False to only add changed structures to the workflow
 
 Substitution requests are illustrated in the following examples:
-```ini
-1 = Me
-1, 2 = Et
-```
-This creates two structures. One formed by replacing only the functional group at atom #1 with a methyl group, and one by replacing both functional groups at atom 1 and atom 2 with an ethyl group.
 
+Example 1: This creates two structures. One formed by replacing only the functional group at atom #1 with a methyl group, and one by replacing both functional groups at atom 1 and atom 2 with an ethyl group.
+```ini
+mySub1: 1 = Me
+mySub2: 1, 2 = Et
+```
+
+Example 2: This creates one structure, assigned the name <code>mySub</code>, where a methyl group replaces groups at atoms 1 and 2 and an alcohol group at atom 3
 ```ini
 mySub:
   1, 2 = Me
   3 = OH
 ```
-This creates one structure, assigned the name <code>mySub</code>, where a methyl group is added at atoms 1 and 2 and an alcohol group is added at atom 3
+Or equivalently (note the semicolon!):
+```ini
+mySub: 1,2=Me; 3=OH
+```
 
+You can also request combinations of substitutions:
 ```ini
 &combinations:
   1, 2 = H, Me, Et, iPr
@@ -131,15 +137,11 @@ Allowed substituent forms:
 "Key atoms" are used to properly map the new ligand to the old ligand. For transition metal centered systems, the key atoms would be the atoms of the ligand that coordinate with the metal center. For some purely organic catalysts, it may be helpful to look at some of the ligands provided in the AaronTools ligand library (You can browse the AARON and AaronTools libraries at http://qchasm.wheelergroupresearch.com/ or with SEQCROW's [https://github.com/QChASM/SEQCROW/wiki/Browse-AaronTools-Libraries-Tool Browse AaronTools Libraries] tool) to see which atoms are defined as the key atoms for that ligand.
 
 ```ini
-1, 2 = S-BINAP
+lig1: 1, 2 = S-BINAP
 ```
-Replaces the ligand(s) with key atoms 1 and 2 with the bidentate S-BINAP ligand. AaronTools will name the new structure <code>S-BINAP</code>. You could also do the following, which would result in the new structure being named <code>lig1</code>:
-```ini
-lig1:
-  1, 2 = S-BINAP
-```
+Replaces the ligand(s) with key atoms 1 and 2 with the bidentate S-BINAP ligand.
 
-When making multiple mappings on a single structure, use of the second form is necessary:
+For multiple mappings:
 ```ini
 lig1:
   1 = PPh3
@@ -147,6 +149,11 @@ lig1:
 lig2:
   1 = XPhos
   2 = XPhos
+```
+Or equivalently (note the semicolon!):
+```ini
+lig1: 1=PPh3; 2=PPh3
+lig2: 1=XPhos; 2=XPhos
 ```
 Replaces the ligand(s) with key atoms 1 and 2 with two monodentate PPh3 ligands (one at atom 1 and one at atom 2) to form the <code>lig1</code> structure. Does similarly with XPhos to form the <code>lig2</code> structure.
 
