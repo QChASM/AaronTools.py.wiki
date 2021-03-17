@@ -47,7 +47,7 @@ structure = ethane.xyz
   structure.change_element("2", "Si")
 ```
 * &for {name} in {iterator} - used to generate starting structures using a for loop; use a suffix on the `structure` key to distinguish the generated structures from one another.
-The following will create structures corresponding to a H-C-C-H dihedral scan in 10-degree increments. Note that we are changing the dihedral for structure.0 to 0-degrees (just in case the dihedral for the structure in `ethane.xyz` is not equal to 0), so we iterate starting at 0 degrees. Additionally, note that `range(a, b, step)` follows Python's builtin implementation of the `range` function, specifically it will iterate from `a` up to <b>but not including</b> `b` in steps of `step`. Finally, most Geometry() methods are implemented as in-place changes for a the structure, so it will often be necessary to call `copy()` to get a separate structure to alter.
+The following will create structures corresponding to a H-C-C-H dihedral scan in 10-degree increments. Note that we are changing the dihedral for structure.0 to 0-degrees (just in case the dihedral for the structure in `ethane.xyz` is not equal to 0), so we iterate starting at 0 degrees. Additionally, note that `range(a, b, step)` follows Python's builtin implementation of the `range` function, specifically it will iterate from `a` up to <b>but not including</b> `b` in steps of `step`. Finally, most Geometry() methods are implemented as in-place changes to the structure, so it will often be necessary to call `copy()` to get a separate structure to alter.
 ```ini
 [Geometry]
 structure.0 = ethane.xyz
@@ -99,7 +99,7 @@ Option descriptions:
 The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
 
 ===[Substitution]===
-This section is used to define the changes that will be made to a Geometry object when using AaronJr
+This section is used to define the changes that will be made to a Geometry object when using AaronJr. To quickly list what changes will be made to the starting structure to generate the new structures, use the <code>listChanges.py</code> command-line script included with AaronTools.
 * reopt = True to re-optimize the template structure or False to only add changed structures to the workflow
 
 Substitution requests are illustrated in the following examples:
