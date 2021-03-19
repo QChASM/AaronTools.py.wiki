@@ -91,7 +91,7 @@ Option descriptions:
 * nodes - the number of nodes to request
 * wall - the wall time to request
 
-The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
+The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Job Template]] for more information.
 
 === [HPC] ===
 These options are used to define how to connect to the HPC and queuing system when submitting jobs.
