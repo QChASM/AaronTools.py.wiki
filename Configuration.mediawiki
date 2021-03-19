@@ -22,15 +22,15 @@ hello = world
 This is the global section, and option/value pairs are available in all sections. The [DEFAULT] section header is optional as long as the global option/value pairs come at the top of the file.
 
 Option descriptions:
-* name - a name for AaronTools to use for the structure/job; will default to the filename of the associated Geometry() object
-* project - this can be set to help tag multiple config files as part of a single project; it doesn't really do anything concrete (like affecting file name conventions), but can be helpful when searching for groups of jobs.
+* name - a name for AaronTools to use for the structure/job; will default to the filename of the configuration file used without the ".ini" extension
+* project - this can be set to help tag multiple config files as part of a single project; it doesn't really do anything concrete (like affecting file name conventions), but can be helpful for organization or when searching for groups of jobs.
 
 ===[Geometry]===
 This is the section used to import molecular structures.
 
 Option descriptions:
 * structure - loads the value as a Geometry() object; the value can be a file name, a smiles string, or a subdirectory (using a subdirectory will import all structures in that location)
-* constraints - comma-separated list of atom-index tuples; applied only for constrained optimizations
+* constraints - comma-separated list of atom-index tuples; applied only for constrained optimizations (see [[Job Types]])
 
 This will constrain the 1-2 bond length, the 3-4-5 bond angle, and the 6-7-8-9 dihedral
 ```ini
@@ -38,7 +38,7 @@ constraints = (1, 2), (3, 4, 5), (6, 7, 8, 9)
 ```
 
 Special options:
-* &call - used to apply Geometry() methods to the imported structure(s); take care to use the same syntax you would if calling the method within a Python script when providing the arguments for the function call (eg: using quotes around atom names since they should be passed as strings not integers, capitalizing boolean values)
+* &call - used to apply Geometry() methods to the imported structure(s). Take care to use the same syntax you would if calling the method within a Python script when providing the arguments for the function call, eg: using quotes around atom indices since they should be passed as strings, capitalizing boolean values, etc.
 This will set the 1-2-3-4 dihedral to 60-degrees and change atom 2 to Si.
 ```ini
 structure = ethane.xyz
@@ -77,16 +77,16 @@ Option descriptions:
 * temperature - the temperature in Kelvin
 * solvent - the solvent name (defaults to gas)
 * solvent model - the solvent model to use (unused if solvent=gas)
-Other options can also be provided, depending which computational software to be used. See [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#software-specific-theory-options Software Specific Theory Options] for more info
+Other options can also be provided, depending on which computational software is to be used. See [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#software-specific-theory-options Software Specific Theory Options] for more info.
 
 === [Job] ===
-This section is used to specify options that define the workflow, eg: what to compute, what software to use, resources to request.
+This section is used to specify options that define the workflow, eg: what to compute, what software to use, resources to request, etc. 
 
 Option descriptions:
 * type - what kind of computation to run (optimization, frequencies, single-point, etc.) See [[Job types]] for more info.
 * exec_type - the computational software to use (currently only "gaussian", "orca", or "psi4")
 * memory - the amount of memory to request (eg: memory=4GB)
-* exec_memory - the amount of memory to tell the executable to use (only use if different than memory)
+* exec_memory - the amount of memory to tell the executable to use (only use if different from memory)
 * procs - the number of processors to request
 * nodes - the number of nodes to request
 * wall - the wall time to request
@@ -97,16 +97,18 @@ The user can add any other options they wish to be used when filling in job subm
 These options are used to define how to connect to the HPC and queuing system when submitting jobs.
 
 Option descriptions:
-* user - the username used to login to the HPC
-* host - the host name used to login to the HPC
-* transfer_host - if a different host name is used for transferring files, the option is available
-* scratch_dir - the top of the user's scratch directory
+* user - the user name used to login to the HPC
+* host - the host name of the HPC
+* transfer_host - if a different host name is used when transferring files, this option is available (defaults to the value of `host`)
+* scratch_dir - the top of the user's scratch directory on the HPC
 * queue_type - the type of queuing system used on the HPC (eg: PBS, SLURM, etc.)
 * queue - the name of the queue to submit to
 
 ===[Substitution]===
-This section is used to define the changes that will be made to a Geometry object when using AaronJr. To quickly list what changes will be made to the starting structure to generate the new structures, use the <code>listChanges.py</code> command-line script included with AaronTools.
-* reopt = True to re-optimize the template structure or False to only add changed structures to the workflow
+This section is used to define the changes that will be made to a Geometry object when using AaronJr. To quickly list what changes will be made to to generate the new structures, use the <code>listChanges.py</code> command-line script included with AaronTools.
+
+Options:
+* reopt = True to re-optimize the template structure or False to only add changed structures to the workflow (default is False)
 
 Substitution requests are illustrated in the following examples:
 
@@ -134,6 +136,18 @@ You can also request combinations of substitutions:
   3 = F, Cl, Br, I
 ```
 The snippet above produces 16 structures: all combinations of replacing atoms 1 and 2 with H, Me, Et, or iPr groups and replacing atom 3 with F, Cl, Br, or I.
+Combinations can also be used similar to a list:
+```ini
+&combinations:
+  1, 2 = H, Me, Et, iPr
+```
+is equivalent to 
+```ini
+H_H: 1, 2 = H
+Me_Me : 1, 2 = Me
+Et_Et: 1, 2 = Et
+iPr_iPr: 1, 2 = iPr
+```
 
 Allowed substituent forms:
 * AARONLIB name (run `substitute.py -ls` at the command line to get a list of all available substituents or browse using ChimeraX with the SEQCROW plugin by navigating to "Tools > Browse AaronTools Libraries" and clicking the "substituents" tab)
