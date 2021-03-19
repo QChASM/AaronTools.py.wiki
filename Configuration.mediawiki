@@ -65,11 +65,10 @@ structure.C = hydrocarbon.xyz
   structure.element.change_element("4", element, adjust_bonds=True, adjust_hydrogens=True)
 ```
 
-=== [Job] ===
-This section is used to specify options that will be used during a computation.
+=== [Theory] ===
+This section is used to specify options that will be used to define the level of theory requested in the input files built for computational software.
 
 Option descriptions:
-* type - what kind of computation to run (optimization, frequencies, single-point, etc.) See [[Job types]] for more info.
 * charge - the charge of the Geometry() structure
 * multiplicity - the multiplicity of the Geometry() structure
 * method - the name of the DFT or ab initio method requested
@@ -78,25 +77,32 @@ Option descriptions:
 * temperature - the temperature in Kelvin
 * solvent - the solvent name (defaults to gas)
 * solvent model - the solvent model to use (unused if solvent=gas)
-Other options can also be provided, depending which computational software to be used. See [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#job-options Job Options] for more info
+Other options can also be provided, depending which computational software to be used. See [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#software-specific-theory-options Software Specific Theory Options] for more info
+
+=== [Job] ===
+This section is used to specify options that define the workflow, eg: what to compute, what software to use, resources to request.
+
+Option descriptions:
+* type - what kind of computation to run (optimization, frequencies, single-point, etc.) See [[Job types]] for more info.
+* exec_type - the computational software to use (currently only "gaussian", "orca", or "psi4")
+* memory - the amount of memory to request (eg: memory=4GB)
+* exec_memory - the amount of memory to tell the executable to use (only use if different than memory)
+* procs - the number of processors to request
+* nodes - the number of nodes to request
+* wall - the wall time to request
+
+The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
 
 === [HPC] ===
-These options are used to define how to connect to the HPC and request resources when running jobs.
+These options are used to define how to connect to the HPC and queuing system when submitting jobs.
 
 Option descriptions:
 * user - the username used to login to the HPC
 * host - the host name used to login to the HPC
 * transfer_host - if a different host name is used for transferring files, the option is available
 * scratch_dir - the top of the user's scratch directory
-* exec_type - the computational software to use (currently only "gaussian", "orca", or "psi4")
 * queue_type - the type of queuing system used on the HPC (eg: PBS, SLURM, etc.)
 * queue - the name of the queue to submit to
-* memory - the amount of memory to request (eg: memory=4GB)
-* exec_memory - the amount of memory to tell the executable to use (only use if different than memory)
-* procs - the number of processors to request
-* nodes - the number of nodes to request
-* wall - the wall time to request
-The user can add any other options they wish to be used when filling in job submission templates or execuatable templates. See [[Template usage]] for more information.
 
 ===[Substitution]===
 This section is used to define the changes that will be made to a Geometry object when using AaronJr. To quickly list what changes will be made to the starting structure to generate the new structures, use the <code>listChanges.py</code> command-line script included with AaronTools.
@@ -210,7 +216,7 @@ temperature = 298
 exec_options = -temp %{ $Job:temperature }
 ```
 
-== Job Options ==
+== Software Specific Theory Options ==
 === Gaussian ===
 Gaussian has the following options:
 * link0
