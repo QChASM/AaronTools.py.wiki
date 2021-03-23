@@ -19,6 +19,11 @@ pip install AaronTools
 ```shell
 pip install "AaronTools[extras]"
 ```
+==Security/External Connections==
+By default, AaronTools will connect to external servers for the generation of structures from IUPAC names.
+To '''disable all remote connections''' set
+ local_only = True
+in $QCHASM/AaronTools/config.ini
 
 =Linux/Mac=
 == Download from GitHub ==
