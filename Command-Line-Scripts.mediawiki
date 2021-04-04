@@ -377,6 +377,8 @@ output options:
 == substituentSterimol ==
 <code>substituentSterimol.py</code> prints the B<sub>1</sub>, B<sub>5</sub>, and L Sterimol parameters for specified substituents. 
 
+'''Note:''' AaronTools' definition of the L parameter is different than the original STERIMOL program. In STERIMOL, the van der Waals radii of the substituent is projected onto a plane parallel to the bond between the molecule and the substituent. The L parameter is 0.40 Å plus the distance from the first substituent atom to the outer van der Waals surface of the projection along the bond vector. This 0.40 Å is a correction for STERIMOL using a hydrogen to represent the molecule, when a carbon would be more likely. In AaronTools the substituent is projected the same, but L is calculated starting from the van der Waals radius of the first substituent atom instead. This means AaronTools will give the same L value even if the substituent is capped with something besides a hydrogen. When comparing AaronTools' L values with STERIMOL (using the same set of radii for the atoms), the values usually differ by < 0.1 Å.
+
 '''command line flags'''
 <pre>
 usage: substituentSterimol.py [-h] [-if {xyz,log,com,sd,out,dat,fchk}] -s
