@@ -14,6 +14,7 @@ multiword option = multiword value
 [Other Section]
 hello = world
 ```
+[https://docs.python.org/3/library/configparser.html#supported-ini-file-structure See here for more info]
 
 AaronJr also supports prefixing any option with a number corresponding to a step in the workflow. By doing so, that option will only be applied to a particular step. Eg:
 ```python
@@ -22,8 +23,6 @@ option = value_default
 1 option = value_1
 ```
 will use `option = value_1` for the first step of the workflow and use `option=value_default` for all other steps. This is especially helpful when the workflow includes higher-level single points or when relaxing substituted components using faster/lower-level theory prior to full optimization.
-
-[https://docs.python.org/3/library/configparser.html#supported-ini-file-structure See here for more info]
 
 == Configuration sections and their options ==
 === [DEFAULT] ===
