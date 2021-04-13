@@ -23,7 +23,7 @@ AaronJr also supports prefixing any option with a number corresponding to a step
 option = value_default
 1 option = value_1
 ```
-will use `option = value_1` for the first step of the workflow and use `option=value_default` for all other steps. This is especially helpful when the workflow includes higher-level single points or when relaxing substituted components using faster/lower-level theory prior to full optimization.
+will use `option = value_1` for the first step of the workflow and use `option=value_default` for all other steps. This is especially helpful when the workflow includes higher-level single points or when relaxing substituted components using a lower-level of theory prior to optimization.
 
 == Configuration sections and their options ==
 === [DEFAULT] ===
