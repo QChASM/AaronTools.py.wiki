@@ -20,7 +20,7 @@ pip install AaronTools
 pip install "AaronTools[extras]"
 ```
 ==Security/External Connections==
-By default, AaronTools will connect to external servers for the generation of structures from IUPAC names.
+Unless RDKit is installed and accessible, AaronTools will try to connect to external servers for the generation of structures from IUPAC names and SMILES.
 To '''disable all remote connections''' set
  local_only = True
 in $QCHASM/AaronTools/config.ini
