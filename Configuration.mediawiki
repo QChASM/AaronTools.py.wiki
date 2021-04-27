@@ -93,6 +93,7 @@ This section is used to specify options that define the computational job, eg: w
 Option descriptions:
 * type - what kind of computation to run (optimization, frequencies, single-point, etc.) See [[Job types]] for more info.
 * exec_type - the computational software to use (currently only "gaussian", "orca", or "psi4")
+* queue - the name of the queue to submit to
 * memory - the amount of memory to request (eg: memory=4GB)
 * exec_memory - the amount of memory to tell the executable to use (only use if different from memory)
 * procs - the number of processors to request
@@ -111,7 +112,6 @@ Option descriptions:
 * transfer_host - if a different host name is used when transferring files, this option is available (defaults to the value of `host`)
 * scratch_dir - the top of the user's scratch directory on the HPC
 * queue_type - the type of queuing system used on the HPC (eg: PBS, SLURM, etc.)
-* queue - the name of the queue to submit to
 
 ===[Substitution]===
 This section is used to define the changes that will be made to a Geometry object when using AaronJr. To quickly list what changes will be made to to generate the new structures, use the <code>listChanges.py</code> command-line script included with AaronTools.
