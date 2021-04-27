@@ -15,6 +15,11 @@ For requesting single points (see also AaronTools.theory.job_types.SinglPointJob
 For requesting conformer generation (see also AaronTools.theory.job_types.CrestJob)
 * conformers - generate conformers for the structure
 * conformers.constrained - generate conformers for the structure, but impose constraints while doing so (uses constraints from [Geometry] section)
+Note: When using a conformer generation job type, additional screening parameters are available.
+These go in the [Job] section:
+* energy_cutoff - in kcal/mol (default = 6)
+* rmsd_cutoff - in Angstroms (default for Crest run = 0.125, default for AaronJr screening = 0.15)
+* max_conformers - only used by AaronJr to set a hard maximum to the number of conformer children for a workflow
 
 For requesting a force job (Gaussian) or gradient job (Psi4/Orca) (see also AaronTools.theory.job_types.ForceJob)
 * force or gradient - a force/gradient job
