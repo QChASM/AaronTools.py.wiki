@@ -1,5 +1,5 @@
 AaronTools provides INI configuration file parsing with <code>AaronTools.config.Config("/path/to/config.ini")</code> allowing one to cleanly pass information AaronTools needs.
-This functionality is used by [https://github.com/QChASM/AaronJr AaronJr].
+This functionality is also used by [https://github.com/QChASM/AaronJr AaronJr].
 
 Built-in configuration defaults are provided in <code>$QCHASM/AaronTools/config.ini</code> and user-defined defaults can be put in <code>$AARONLIB/config.ini</code> to stream-line job-specific configuration files.
 
@@ -88,7 +88,7 @@ Option descriptions:
 Other options can also be provided, depending on which computational software is to be used. See [https://github.com/QChASM/AaronTools.py/wiki/Configuration/#software-specific-theory-options Software Specific Theory Options] for more info.
 
 === [Job] ===
-This section is used to specify options that define the computational job, eg: what to compute, what software to use, resources to request, etc. Note that if you are using AaronJr, the `type` option will be defined for you if you decide to use one of our pre-built workflows.
+This section is used to specify options that define the computational job, eg: what to compute, what software to use, resources to request, etc. Not all of these options will need to be specified. Check the template file used to build computational files. Note that if you are using AaronJr, the `type` option will be defined for you if you decide to use one of our pre-built workflows.
 
 Option descriptions:
 * type - what kind of computation to run (optimization, frequencies, single-point, etc.) See [[Job types]] for more info.
@@ -96,6 +96,7 @@ Option descriptions:
 * memory - the amount of memory to request (eg: memory=4GB)
 * exec_memory - the amount of memory to tell the executable to use (only use if different from memory)
 * procs - the number of processors to request
+* ppn - the number of processes per node
 * nodes - the number of nodes to request
 * wall - the wall time to request
 
