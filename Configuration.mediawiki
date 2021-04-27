@@ -329,6 +329,10 @@ before_job = print("AaronTools is cool")
 
 comments uses the same format as before_molecule, etc., though the "#" should be omitted.
 
+===Crest and xtb===
+* gfn - The GFN version to use (default = 2)
+* cmdline - A string containing any other desired command line options (e.g.: <code>cmdline = --esp --opt extreme</code>. These will be appended to the command line options built from the [Theory] section options (temperature, solvent, charge, multiplicity, etc.), so it is possible to override automatically-generated options.
+
 == Basis Options ==
 Basis sets and effective core potentials can be specified with the <code>basis</code> and <code>ecp</code> options, respectively. By default, basis sets will by used for all elements, and ECP's will only apply to d-block elements. The simplest basis specification is
 ```python
