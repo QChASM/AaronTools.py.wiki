@@ -95,6 +95,7 @@ Option descriptions:
 * exec_type - the computational software to use (currently only "gaussian", "orca", or "psi4")
 * queue - the name of the queue to submit to
 * memory - the amount of memory to request (eg: memory=4GB)
+* ppmem - the per-processor memory to request
 * exec_memory - the amount of memory to tell the executable to use (only use if different from memory)
 * procs - the number of processors to request
 * ppn - the number of processes per node
