@@ -35,10 +35,7 @@ $
 
 For reference, these 'help' messages are duplicated here, along with more details on how each script can be used and subtle details that might be relevant.
 
-= Geometry Analysis and Adjustments =
-
-Below are command line scripts related to analyzing one or more structures.
-
+= Structure Editing =
 == angle ==
 <code>angle.py</code> can measure, modify, or set the angle defined by three atoms. Measuring will result in the angle being printed to output. When an angle is modified or set, the new structure will be printed to output. Multiple angles can be measured, modified, or set, or any combination of these, at once. The order of operations is set, then modify, then measure. 
 
@@ -131,286 +128,6 @@ optional arguments:
   -s atom1 atom2 atom3 atom4 angle, --set atom1 atom2 atom3 atom4 angle
                         set dihedral to the amount specified
   -r, --radians         work with radians instead of degrees
-  -o output destination, --output output destination
-                        output destination
-                        $INFILE will be replaced with the name of the input file
-                        Default: stdout
-</pre>
-
-
-== findAtoms ==
-<code>findAtoms.py</code> prints the indices of atoms in the input structure that match user-specified criteria. 
-
-'''command line flags'''
-<pre>
-usage: findAtoms.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
-                    [-e ELEMENTS] [-n NDX] [-bf BONDS NUM] [-wb BONDS NDX]
-                    [-bt NDX] [-pd X Y Z R] [-ad NDX R] [-tm] [-mg] [-v SHAPE]
-                    [-nb NUM_NEIGHBORS] [-c] [-f FRAGMENTS] [-or] [-i]
-                    [input file [input file ...]]
-
-find atoms matching a description and return the list of indices
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -o OUTFILE, --output OUTFILE
-                        output destination
-                        Default: stdout
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input - xyz is assumed if input is stdin
-  -e ELEMENTS, --element ELEMENTS
-                        element symbol
-  -n NDX, --index NDX   1-index position of atoms in the input file
-                        may hyphen separated to denote a range
-                        ranges and individual indices may be comma-separated
-  -bf BONDS NUM, --bonds-from BONDS NUM
-                        find atoms BONDS (integer) bonds away from atom NDX
-  -wb BONDS NDX, --within-bonds BONDS NDX
-                        find atoms within BONDS (integer) bonds from atom NDX
-  -bt NDX, --bonded-to NDX
-                        find atoms bonded to atom NDX
-  -pd X Y Z R, --point-distance X Y Z R
-                        find atoms within R Angstroms of (X, Y, Z)
-  -ad NDX R, --atom-distance NDX R
-                        find atoms within R Angstroms of atom NDX
-  -tm, --transition-metal
-                        find any elements in the d-block, up to the Actinides
-  -mg, --main-group     find any main group element (including H)
-  -v SHAPE, --vsepr SHAPE
-                        find atoms with the specified VSEPR shape
-                        shape can be:
-                        linear_1, linear_2, bent_2_planar, bent_2_tetrahedral,
-                        trigonal_planar, bent_3_tetrahedral,
-                        t_shaped, tetrahedral, sawhorse, square_planar,
-                        trigonal_bipyriamidal, square_pyramidal,
-                        octahedral
-  -nb NUM_NEIGHBORS, --number-of-bonds NUM_NEIGHBORS
-                        find atoms with the specified number of bonds
-  -c, --chiral-center   find chiral centers
-  -f FRAGMENTS, --fragment FRAGMENTS
-                        fragments containing the specified atoms
-
-match method (Default is atoms matching all):
-  -or, --match-any      find atoms matching any of the given descriptions
-  -i, --invert          invert match results
-</pre>
-
-== makeConf ==
-<code>makeConf.py</code> rotates substituents on a molecule to generate a number of conformers. 
-
-'''command line flags'''
-<pre>
-usage: makeConf.py [-h] [-ls] [-i] [-if {xyz,log,com,sd,out,dat,fchk}]
-                   [-s (n=substituent|substituent name)] [-rc] [-sc]
-                   [-o output destination]
-                   [input file [input file ...]]
-
-generate rotamers for substituents using a hierarchical method
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -ls, --list           list available substituents
-  -i, --info            list information on substituents to be generated
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input - xyz is assumed if input is stdin
-  -s (n=substituent|substituent name), --substituent (n=substituent|substituent name)
-                        substituents to rotate
-                        n is the 1-indexed position of the starting position of the
-                        substituent you are rotating
-                        if only a substituent name is specified, all substituents with
-                        that name will be rotated
-                        Default: rotate any detected substituents
-  -rc, --remove-clash   if atoms are too close together, wiggle the
-                        substituents to remove the clash
-  -sc, --skip-clash     do not print structures with atoms that are
-                        too close together or for which substituent
-                        clashing could not be resolved with '--remove-clash'
-  -o output destination, --output-destination output destination
-                        output destination
-                        $i in the filename will be replaced with conformer number
-                        if a directory is given, default is "conformer-$i.xyz" in that directory
-                        $INFILE will be replaced with the name of the input file
-                        Default: stdout
-</pre>
-
-== percentVolumeBuried ==
-<code>percentVolumeBuried.py</code> calculates the percent of volume around a center that is buried by ligands (%V<sub>bur</sub>). It uses one of two numerical integration methods: Lebedev quadratures (more consistent), or Monte-Carlo.
-
-'''command line flags'''
-<pre>
-usage: percentVolumeBuried.py [-h] [-o OUTFILE]
-                              [-if {xyz,log,com,sd,out,dat,fchk}] [-t TARGETS]
-                              [-e EXCLUDE_ATOMS] [-c CENTER] [-v {umn,bondi}]
-                              [-s SCALE] [-r RADIUS] [-m {MC,Lebedev}]
-                              [-rp {20,32,64,75,99,127}]
-                              [-ap {110,194,302,590,974,1454,2030,2702,5810}]
-                              [-i ITERATIONS]
-                              [input file [input file ...]]
-
-calculated % volume buried in a sphere around a center atom
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -o OUTFILE, --output OUTFILE
-                        output destination
-                        Default: stdout
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input - xyz is assumed if input is stdin
-  -t TARGETS, --targets TARGETS
-                        atoms to consider in calculation
-                        Default: use all atoms except the center
-  -e EXCLUDE_ATOMS, --exclude-atoms EXCLUDE_ATOMS
-                        atoms to exclude from the calculation
-                        Default: exclude no ligand atoms
-  -c CENTER, --center CENTER
-                        atom the sphere is centered on
-                        Default: detect metal center (centroid of all metals if multiple are present)
-  -v {umn,bondi}, --vdw-radii {umn,bondi}
-                        VDW radii to use in calculation
-                        Default: umn
-  -s SCALE, --scale SCALE
-                        scale VDW radii by this amount
-                        Default: 1.17
-  -r RADIUS, --radius RADIUS
-                        radius around center
-                        Default: 3.5 Ångström
-  -m {MC,Lebedev}, --method {MC,Lebedev}
-                        integration method
-                        Default: Lebedev
-
-Lebedev integration options:
-  -rp {20,32,64,75,99,127}, --radial-points {20,32,64,75,99,127}
-                        number of radial shells for Lebedev integration
-                        lower values are faster, but at the cost of accuracy
-                        Default: 20
-  -ap {110,194,302,590,974,1454,2030,2702,5810}, --angular-points {110,194,302,590,974,1454,2030,2702,5810}
-                        number of angular points for Lebedev integration
-                        lower values are faster, but at the cost of accuracy
-                        Default: 1454
-
-Monte-Carlo integration options:
-  -i ITERATIONS, --minimum-iterations ITERATIONS
-                        minimum iterations - each is a batch of 3000 points
-                        MC will continue after this until convergence criteria are met
-                        Default: 25
-</pre>
-
-== printXYZ ==
-<code>printXYZ.py</code> grabs a molecular structure from a file and prints the structure in XYZ format. 
-
-'''command line flags'''
-<pre>
-usage: printXYZ.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
-                   [-c COMMENT]
-                   [input file [input file ...]]
-
-print structure in xyz format
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -o OUTFILE, --output OUTFILE
-                        output destination
-                        $INFILE will be replaced with the name of the input file
-                        Default: stdout
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input - xyz is assumed if input is stdin
-  -c COMMENT, --comment COMMENT
-                        comment line
-</pre>
-
-== rmsdAlign ==
-<code>rmsdAlign.py</code> aligns structures to a reference. The file is written in XYZ format with the RMSD in the comment line. 
-
-'''command line flags'''
-<pre>
-usage: rmsdAlign.py [-h] [-if {xyz,log,com,sd,out,dat,fchk}] [-r REF]
-                    [-it targets] [-rt targets] [-v | -csv]
-                    [-d {comma,semicolon,tab,space}] [-s] [-n] [-o OUTFILE]
-                    [input file [input file ...]]
-
-align structure to reference
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input - xyz is assumed if input is stdin
-  -r REF, --reference REF
-                        reference structure
-  -it targets, --input-targets targets
-                        target atoms on input (1-indexed)
-                        comma (,) and/or hyphen (-) separated list
-                        hyphens denote a range of atoms
-                        commas separate individual atoms or ranges
-                        Default: whole structure
-  -rt targets, --ref-targets targets
-                        target atoms on reference (1-indexed)
-  -s, --sort            sort atoms
-  -n, --non-hydrogen    ignore hydrogen atoms
-
-output options:
-  -v, --value           print RMSD only
-  -csv, --comma-seperated
-                        print output in CSV format
-  -d {comma,semicolon,tab,space}, --delimiter {comma,semicolon,tab,space}
-                        CSV delimiter
-  -o OUTFILE, --output OUTFILE
-                        output destination
-                        $INFILE will be replaced with the name of the input file
-                        Default: stdout
-</pre>
-
-== substituentSterimol ==
-<code>substituentSterimol.py</code> prints the B<sub>1</sub>, B<sub>5</sub>, and L Sterimol parameters for specified substituents. 
-
-'''Note:''' AaronTools' definition of the L parameter is different than the original STERIMOL program. In STERIMOL, the van der Waals radii of the substituent is projected onto a plane parallel to the bond between the molecule and the substituent. The L parameter is 0.40 Å plus the distance from the first substituent atom to the outer van der Waals surface of the projection along the bond vector. This 0.40 Å is a correction for STERIMOL using a hydrogen to represent the molecule, when a carbon would be more likely. In AaronTools the substituent is projected the same, but L is calculated starting from the van der Waals radius of the first substituent atom instead. This means AaronTools will give the same L value even if the substituent is capped with something besides a hydrogen. When comparing AaronTools' L values with STERIMOL (using the same set of radii for the atoms), the values usually differ by < 0.1 Å.
-
-'''command line flags'''
-<pre>
-usage: substituentSterimol.py [-h] [-if {xyz,log,com,sd,out,dat,fchk}] -s
-                              TARGETS -a AVOID [-r {bondi,umn}] [-v]
-                              [-o output destination]
-                              [input file [input file ...]]
-
-calculate B1, B5, and L sterimol parameters for substituents
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input
-                        xyz is assumed if input is stdin
-  -s TARGETS, --substituent-atom TARGETS
-                        substituent atom
-                        1-indexed position of the starting position of the
-                        substituent of which you are calculating sterimol
-                        parameters
-  -a AVOID, --attached-to AVOID
-                        non-substituent atom
-                        1-indexed position of the starting position of the atom
-                        connected to the substituent of which you are calculating
-                        sterimol parameters
-  -r {bondi,umn}, --radii {bondi,umn}
-                        van der Waals radii - Bondi or Truhlar et. al.
-                        Default: bondi
-  -v, --vector          print Chimera bild file for vectors instead of
-                        parameter values
   -o output destination, --output output destination
                         output destination
                         $INFILE will be replaced with the name of the input file
@@ -526,49 +243,45 @@ center (default: centroid):
   -cent, --centroid     translate the centroid of the targets to the destination
 </pre>
 
-== interpolate ==
-<code>interpolate.py</code> can be used to interpolate a structure or energy between two or more input geometries. In order to interpolate energies, the input structures must be completed Gaussian output files. If an input file is marked as incomplete (as is the case for .xyz files), the input structure will be ignored. This can be overridden with the <code>-u</code> flag, but then the interpolated energies will be nonsense. 
-
-A number of interpolated structures can be printed:
-<pre>
-$> interpolate.py min0.log ts1.log min1.log -n 51
-</pre>
-The output structures could then be loaded into a trajectory visualizer (''e.g.'' UCSF Chimera) to make an animation. The user can also request for the script to numerically search for local maxima and minima.
-
-The overall interpolation is valid on the domain 0 <= t <= 1. The interpolation algorithm does cubic splines interpolation between input structures, assuming that the 1<sup>st</sup> derivative of each coordinate is zero at t=0 and at t=1 (''i.e.'' the first and last input structures are assumed to be stationary points). 
+== mapLigand ==
+<code>mapLigand.py</code> swaps the ligand on a structure for a new one. 
 
 '''command line flags'''
-One of the following flags must be used in order for <code>interpolate.py</code> to be productive: <code>-n</code>, <code>-e</code>, <code>-min</code>, <code>-max</code>, <code>-t</code>
-
 <pre>
-usage: interpolate.py [-h] [-n number of structures] [-max] [-min] [-e]
-                      [-o output destination] [-u] [-t t1 [t2 ...]]
-                      [infile [infile ...]]
+usage: mapLigand.py [-h] [-ls [elements:X[,Y...] | name:RegEx]]
+                    [-if {xyz,log,com,sd,out,dat,fchk}]
+                    [-l [n[,m...]]=ligand | ligand] [-o output destination]
+                    [input file [input file ...]]
 
-interpolate between input structures
+replace a ligand on an organometallic system
 
 positional arguments:
-  infile                one or more input coordinate files
+  input file            a coordinate file
 
 optional arguments:
   -h, --help            show this help message and exit
-  -n number of structures, --print-nstruc number of structures
-                        number of interpolated structures to print
-  -max, --print-maxima  print coordinates for potential energy maxima
-  -min, --print-minima  print coordinates for potential energy minima
-  -e, --print-energy    print energy and energy derivative instead of structures
-  -o output destination, --output-destination output destination
+  -ls [elements:X[,Y...] | name:RegEx], --list [elements:X[,Y...] | name:RegEx]
+                        list available ligands
+                        elements:X[,Y] can be used to only list ligands that coordinate
+                        with the specified elements - must match exactly
+                        name:RegEx can be used to only list ligands with names matching
+                        the supplied regular expression - matches are case-insensitive
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -l [n[,m...]]=ligand | ligand, --ligand [n[,m...]]=ligand | ligand
+                        ligand used to replace the current one
+                        n[,m...] are the 1-indexed positions of the coordinating atoms of the
+                        ligand that is being replaced
+                        if these indices are not provided, they will the guessed
+                        elements:X[,Y] or name:RegEx can be used in place of ligand
+                        to swap ligands matching these criteria (see --list option)
+  -o output destination, --output output destination
                         output destination
-                        $i will be replaced with zero-padded numbers
-                        Default: traj-$i.xyz for structures, stdout for energies
-  -u, --use-unfinished  use unfinished geometries (e.g. optimization still running)
-  -t t1 [t2 ...], --print-ts t1 [t2 ...]
-                        space-separated list of t values at which to print structures
-                        {t| 0 <= t <= 1}
+                        $LIGAND will be replaced with ligand name
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
 </pre>
 
-= Alchemy =
-Below are scripts that can be used to change one molecule into another.
 
 == changeChirality ==
 <code>changeChirality.py</code> swaps the R/S configuration of atoms to generate enantiomers or diastereomers.
@@ -648,7 +361,6 @@ optional arguments:
                         octahedral
 </pre>
 
-
 == closeRing ==
 <code>closeRing.py</code> can close an incomplete ring. The selected atoms should be the ends of the ring you'd like to complete. 
 
@@ -676,68 +388,6 @@ optional arguments:
                         $INFILE will be replaced with the name of the input file
                         Default: stdout
 </pre>
-
-== fetchMolecule ==
-<code>fetchMolecule.py</code> prints a 3D molecular structure given an IUPAC name or SMILES string. 
-
-'''command line flags'''
-<pre>
-usage: fetchMolecule.py [-h] [-o OUTFILE] (-s SMILES | -i IUPAC)
-
-print structure in xyz format
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -o OUTFILE, --output OUTFILE
-                        output destination
-                        Default: stdout
-
-Identifier format:
-  -s SMILES, --smiles SMILES
-                        SMILES notation for molecule
-  -i IUPAC, --iupac IUPAC
-                        IUPAC name of molecule
-</pre>
-
-== mapLigand ==
-<code>mapLigand.py</code> swaps the ligand on a structure for a new one. 
-
-'''command line flags'''
-<pre>
-usage: mapLigand.py [-h] [-ls [elements:X[,Y...] | name:RegEx]]
-                    [-if {xyz,log,com,sd,out,dat,fchk}]
-                    [-l [n[,m...]]=ligand | ligand] [-o output destination]
-                    [input file [input file ...]]
-
-replace a ligand on an organometallic system
-
-positional arguments:
-  input file            a coordinate file
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -ls [elements:X[,Y...] | name:RegEx], --list [elements:X[,Y...] | name:RegEx]
-                        list available ligands
-                        elements:X[,Y] can be used to only list ligands that coordinate
-                        with the specified elements - must match exactly
-                        name:RegEx can be used to only list ligands with names matching
-                        the supplied regular expression - matches are case-insensitive
-  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
-                        file format of input - xyz is assumed if input is stdin
-  -l [n[,m...]]=ligand | ligand, --ligand [n[,m...]]=ligand | ligand
-                        ligand used to replace the current one
-                        n[,m...] are the 1-indexed positions of the coordinating atoms of the
-                        ligand that is being replaced
-                        if these indices are not provided, they will the guessed
-                        elements:X[,Y] or name:RegEx can be used in place of ligand
-                        to swap ligands matching these criteria (see --list option)
-  -o output destination, --output output destination
-                        output destination
-                        $LIGAND will be replaced with ligand name
-                        $INFILE will be replaced with the name of the input file
-                        Default: stdout
-</pre>
-
 
 == substitute ==
 <code>substitute.py</code> swaps substituents on a structure for new ones. 
@@ -772,10 +422,818 @@ optional arguments:
                         Default: stdout
 </pre>
 
+== mirror ==
+<code>mirror.py</code> flips a structure across a plane.
+
+'''command line flags'''
+<pre>
+usage: mirror.py [-h] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}]
+                 [-o output destination] [-yz] [-xz] [-xy]
+                 [input file ...]
+
+mirror a molecular structure
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input - xyz is assumed if input is stdin
+  -o output destination, --output output destination
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+
+plane:
+  -yz, --yz-plane       mirror across the yz plane (default)
+  -xz, --xz-plane       mirror across the xz plane
+  -xy, --xy-plane       mirror across the xy plane
+</pre>
+
+
+== removeFragment ==
+<code>removeFragment.py</code> can delete atoms.
+
+'''command line flags'''
+<pre>
+usage: removeFragment.py [-h] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}]
+                         [-o output destination] -t TARGET [-k AVOID] [-a]
+                         [input file ...]
+
+remove a fragment from a molecule
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input - xyz is assumed if input is stdin
+  -o output destination, --output output destination
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+  -t TARGET, --targets TARGET
+                        fragment atom connected to the rest of the molecule (1-indexed)
+  -k AVOID, --keep-group AVOID
+                        atom on the molecule that is connected to the fragment being removed
+                        Default: longest fragment
+  -a, --add-hydrogen    add hydrogen to cap where the fragment was removed
+</pre>
+
+
+
+
+= Structure Generation =
+== makeConf ==
+<code>makeConf.py</code> rotates substituents on a molecule to generate a number of conformers. 
+
+'''command line flags'''
+<pre>
+usage: makeConf.py [-h] [-ls] [-i] [-if {xyz,log,com,sd,out,dat,fchk}]
+                   [-s (n=substituent|substituent name)] [-rc] [-sc]
+                   [-o output destination]
+                   [input file [input file ...]]
+
+generate rotamers for substituents using a hierarchical method
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -ls, --list           list available substituents
+  -i, --info            list information on substituents to be generated
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -s (n=substituent|substituent name), --substituent (n=substituent|substituent name)
+                        substituents to rotate
+                        n is the 1-indexed position of the starting position of the
+                        substituent you are rotating
+                        if only a substituent name is specified, all substituents with
+                        that name will be rotated
+                        Default: rotate any detected substituents
+  -rc, --remove-clash   if atoms are too close together, wiggle the
+                        substituents to remove the clash
+  -sc, --skip-clash     do not print structures with atoms that are
+                        too close together or for which substituent
+                        clashing could not be resolved with '--remove-clash'
+  -o output destination, --output-destination output destination
+                        output destination
+                        $i in the filename will be replaced with conformer number
+                        if a directory is given, default is "conformer-$i.xyz" in that directory
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+</pre>
+
+== interpolate ==
+<code>interpolate.py</code> can be used to interpolate a structure or energy between two or more input geometries. In order to interpolate energies, the input structures must be completed Gaussian output files. If an input file is marked as incomplete (as is the case for .xyz files), the input structure will be ignored. This can be overridden with the <code>-u</code> flag, but then the interpolated energies will be nonsense. 
+
+A number of interpolated structures can be printed:
+```sh
+$> interpolate.py min0.log ts1.log min1.log -n 51
+```
+The output structures could then be loaded into a trajectory visualizer (''e.g.'' UCSF Chimera) to make an animation. The user can also request for the script to numerically search for local maxima and minima.
+
+The overall interpolation is valid on the domain 0 &lt;= t &lt;= 1. The interpolation algorithm does cubic splines interpolation between input structures, assuming that the 1<sup>st</sup> derivative of each coordinate is zero at t=0 and at t=1 (''i.e.'' the first and last input structures are assumed to be stationary points). 
+
+'''command line flags'''
+<pre>
+usage: interpolate.py [-h] [-n number of structures] [-max] [-min] [-e]
+                      [-o output destination] [-u] [-t t1 [t2 ...]]
+                      [infile [infile ...]]
+
+interpolate between input structures
+
+positional arguments:
+  infile                one or more input coordinate files
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n number of structures, --print-nstruc number of structures
+                        number of interpolated structures to print
+  -max, --print-maxima  print coordinates for potential energy maxima
+  -min, --print-minima  print coordinates for potential energy minima
+  -e, --print-energy    print energy and energy derivative instead of structures
+  -o output destination, --output-destination output destination
+                        output destination
+                        $i will be replaced with zero-padded numbers
+                        Default: traj-$i.xyz for structures, stdout for energies
+  -u, --use-unfinished  use unfinished geometries (e.g. optimization still running)
+  -t t1 [t2 ...], --print-ts t1 [t2 ...]
+                        space-separated list of t values at which to print structures
+                        {t| 0 &lt;= t &lt;= 1}
+</pre>
+
+== fetchMolecule ==
+<code>fetchMolecule.py</code> prints a 3D molecular structure given an IUPAC name or SMILES string. 
+
+'''command line flags'''
+<pre>
+usage: fetchMolecule.py [-h] [-o OUTFILE] (-s SMILES | -i IUPAC)
+
+print structure in xyz format
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+
+Identifier format:
+  -s SMILES, --smiles SMILES
+                        SMILES notation for molecule
+  -i IUPAC, --iupac IUPAC
+                        IUPAC name of molecule
+</pre>
+
+== getCoordinationComplexes ==
+<code>getCoordinationComplexes</code> creates all unique coordination complexes with bidentate or monodentate ligands.
+This uses a library of coordination geometries that were determined by <a href="https://doi.org/10.1021/acs.inorgchem.8b01133">Simas et. al.</a>
+
+'''command line flags'''
+<pre>
+usage: getCoordinationComplexes.py [-h] -l [LIGANDS ...] [-c2 [C2_SYMMETRIC ...]] -g
+                                   {tetrahedral,seesaw,square_planar,trigonal_pyramidal,trigonal_bipyramidal,square_pyramidal,pentagonal,hexagonal,trigonal_prismatic,pentagonal_pyramidal,octahedral,capped_octahedral,hexagonal_pyramidal,pentagonal_bipyramidal,capped_trigonal_prismatic,heptagonal}
+                                   -c element [-m] -o output destination
+
+build coordination complexes using templates from Inorg. Chem. 2018, 57, 17, 10557–10567
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -l [LIGANDS ...], --ligands [LIGANDS ...]
+                        list of ligands to attach to the coordination complex
+                        see `mapLigand.py --list` for a list of available ligands
+  -c2 [C2_SYMMETRIC ...], --c2-symmetric [C2_SYMMETRIC ...]
+                        list of true/false corresping to --ligands to denote which bidentate
+                        ligands are C2-symmetric
+                        Default: try to determine if bidentate ligands are C2-symmetric
+  -g {tetrahedral,seesaw,square_planar,trigonal_pyramidal,trigonal_bipyramidal,square_pyramidal,pentagonal,hexagonal,trigonal_prismatic,pentagonal_pyramidal,octahedral,capped_octahedral,hexagonal_pyramidal,pentagonal_bipyramidal,capped_trigonal_prismatic,heptagonal}, --coordination-geometry {tetrahedral,seesaw,square_planar,trigonal_pyramidal,trigonal_bipyramidal,square_pyramidal,pentagonal,hexagonal,trigonal_prismatic,pentagonal_pyramidal,octahedral,capped_octahedral,hexagonal_pyramidal,pentagonal_bipyramidal,capped_trigonal_prismatic,heptagonal}
+                        coordination geometry of central atom
+  -c element, --center-atom element
+                        central atom for coordination complexes
+  -m, --minimize        try to relax ligands to minimize steric clashing
+                        Default: False
+  -o output destination, --output output destination
+                        output directory
+                        Filenames will match the detected generic formula and
+                        include the point group and subset from the reference
+                        noted above
+                        Subsets with primes (e.g. A' and A'') are not distinguished
+</pre>
+
+
+
+
+
+
+= Structure Analysis =
+== findAtoms ==
+<code>findAtoms.py</code> prints the indices of atoms in the input structure that match user-specified criteria. 
+
+'''command line flags'''
+<pre>
+usage: findAtoms.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
+                    [-e ELEMENTS] [-n NDX] [-bf BONDS NUM] [-wb BONDS NDX]
+                    [-bt NDX] [-pd X Y Z R] [-ad NDX R] [-tm] [-mg] [-v SHAPE]
+                    [-nb NUM_NEIGHBORS] [-c] [-f FRAGMENTS] [-or] [-i]
+                    [input file [input file ...]]
+
+find atoms matching a description and return the list of indices
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -e ELEMENTS, --element ELEMENTS
+                        element symbol
+  -n NDX, --index NDX   1-index position of atoms in the input file
+                        may hyphen separated to denote a range
+                        ranges and individual indices may be comma-separated
+  -bf BONDS NUM, --bonds-from BONDS NUM
+                        find atoms BONDS (integer) bonds away from atom NDX
+  -wb BONDS NDX, --within-bonds BONDS NDX
+                        find atoms within BONDS (integer) bonds from atom NDX
+  -bt NDX, --bonded-to NDX
+                        find atoms bonded to atom NDX
+  -pd X Y Z R, --point-distance X Y Z R
+                        find atoms within R Angstroms of (X, Y, Z)
+  -ad NDX R, --atom-distance NDX R
+                        find atoms within R Angstroms of atom NDX
+  -tm, --transition-metal
+                        find any elements in the d-block, up to the Actinides
+  -mg, --main-group     find any main group element (including H)
+  -v SHAPE, --vsepr SHAPE
+                        find atoms with the specified VSEPR shape
+                        shape can be:
+                        linear_1, linear_2, bent_2_planar, bent_2_tetrahedral,
+                        trigonal_planar, bent_3_tetrahedral,
+                        t_shaped, tetrahedral, sawhorse, square_planar,
+                        trigonal_bipyriamidal, square_pyramidal,
+                        octahedral
+  -nb NUM_NEIGHBORS, --number-of-bonds NUM_NEIGHBORS
+                        find atoms with the specified number of bonds
+  -c, --chiral-center   find chiral centers
+  -f FRAGMENTS, --fragment FRAGMENTS
+                        fragments containing the specified atoms
+
+match method (Default is atoms matching all):
+  -or, --match-any      find atoms matching any of the given descriptions
+  -i, --invert          invert match results
+</pre>
+
+== percentVolumeBuried ==
+<code>percentVolumeBuried.py</code> calculates the percent of volume around a center that is buried by ligands (%V<sub>bur</sub>). It uses one of two numerical integration methods: Lebedev quadratures (more consistent), or Monte-Carlo.
+
+'''command line flags'''
+<pre>
+usage: percentVolumeBuried.py [-h] [-o OUTFILE]
+                              [-if {xyz,log,com,sd,out,dat,fchk}] [-t TARGETS]
+                              [-e EXCLUDE_ATOMS] [-c CENTER] [-v {umn,bondi}]
+                              [-s SCALE] [-r RADIUS] [-m {MC,Lebedev}]
+                              [-rp {20,32,64,75,99,127}]
+                              [-ap {110,194,302,590,974,1454,2030,2702,5810}]
+                              [-i ITERATIONS]
+                              [input file [input file ...]]
+
+calculated % volume buried in a sphere around a center atom
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -t TARGETS, --targets TARGETS
+                        atoms to consider in calculation
+                        Default: use all atoms except the center
+  -e EXCLUDE_ATOMS, --exclude-atoms EXCLUDE_ATOMS
+                        atoms to exclude from the calculation
+                        Default: exclude no ligand atoms
+  -c CENTER, --center CENTER
+                        atom the sphere is centered on
+                        Default: detect metal center (centroid of all metals if multiple are present)
+  -v {umn,bondi}, --vdw-radii {umn,bondi}
+                        VDW radii to use in calculation
+                        Default: umn
+  -s SCALE, --scale SCALE
+                        scale VDW radii by this amount
+                        Default: 1.17
+  -r RADIUS, --radius RADIUS
+                        radius around center
+                        Default: 3.5 Ångström
+  -m {MC,Lebedev}, --method {MC,Lebedev}
+                        integration method
+                        Default: Lebedev
+
+Lebedev integration options:
+  -rp {20,32,64,75,99,127}, --radial-points {20,32,64,75,99,127}
+                        number of radial shells for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 20
+  -ap {110,194,302,590,974,1454,2030,2702,5810}, --angular-points {110,194,302,590,974,1454,2030,2702,5810}
+                        number of angular points for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 1454
+
+Monte-Carlo integration options:
+  -i ITERATIONS, --minimum-iterations ITERATIONS
+                        minimum iterations - each is a batch of 3000 points
+                        MC will continue after this until convergence criteria are met
+                        Default: 25
+</pre>
+
+== rmsdAlign ==
+<code>rmsdAlign.py</code> aligns structures to a reference. The file is written in XYZ format with the RMSD in the comment line. 
+
+'''command line flags'''
+<pre>
+usage: rmsdAlign.py [-h] [-if {xyz,log,com,sd,out,dat,fchk}] [-r REF]
+                    [-it targets] [-rt targets] [-v | -csv]
+                    [-d {comma,semicolon,tab,space}] [-s] [-n] [-o OUTFILE]
+                    [input file [input file ...]]
+
+align structure to reference
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -r REF, --reference REF
+                        reference structure
+  -it targets, --input-targets targets
+                        target atoms on input (1-indexed)
+                        comma (,) and/or hyphen (-) separated list
+                        hyphens denote a range of atoms
+                        commas separate individual atoms or ranges
+                        Default: whole structure
+  -rt targets, --ref-targets targets
+                        target atoms on reference (1-indexed)
+  -s, --sort            sort atoms
+  -n, --non-hydrogen    ignore hydrogen atoms
+
+output options:
+  -v, --value           print RMSD only
+  -csv, --comma-seperated
+                        print output in CSV format
+  -d {comma,semicolon,tab,space}, --delimiter {comma,semicolon,tab,space}
+                        CSV delimiter
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+</pre>
+
+== substituentSterimol ==
+<code>substituentSterimol.py</code> prints the B<sub>1</sub>-B<sub>5</sub>, and L Sterimol parameters for specified substituents. 
+
+'''Note:''' AaronTools' definition of the L parameter is different than the original STERIMOL program. In STERIMOL, the van der Waals radii of the substituent is projected onto a plane parallel to the bond between the molecule and the substituent. The L parameter is 0.40 Å plus the distance from the first substituent atom to the outer van der Waals surface of the projection along the bond vector. This 0.40 Å is a correction for STERIMOL using a hydrogen to represent the molecule, when a carbon would be more likely. In AaronTools the substituent is projected the same, but L is calculated starting from the van der Waals radius of the first substituent atom instead. This means AaronTools will give the same L value even if the substituent is capped with something besides a hydrogen. When comparing AaronTools' L values with STERIMOL (using the same set of radii for the atoms), the values usually differ by < 0.1 Å.
+
+'''command line flags'''
+<pre>
+usage: substituentSterimol.py [-h] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}] -s
+                              TARGETS -a AVOID [-r {bondi,umn}] [-l] [-al L_VALUE] [-v] [-o output destination]
+                              [input file ...]
+
+calculate B1-B5, and L sterimol parameters for substituents - see Verloop, A. and Tipker, J. (1976), Use of linear free energy related and other parameters in the study of fungicidal selectivity. Pestic. Sci., 7: 379-390.
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input
+                        xyz is assumed if input is stdin
+  -s TARGETS, --substituent-atom TARGETS
+                        substituent atom
+                        1-indexed position of the starting position of the
+                        substituent of which you are calculating sterimol
+                        parameters
+  -a AVOID, --attached-to AVOID
+                        non-substituent atom
+                        1-indexed position of the starting position of the atom
+                        connected to the substituent of which you are calculating
+                        sterimol parameters
+  -r {bondi,umn}, --radii {bondi,umn}
+                        VDW radii to use in calculation
+                        umn: main group vdw radii from J. Phys. Chem. A 2009, 113, 19, 5806–5812
+                            (DOI: 10.1021/jp8111556)
+                            transition metals are crystal radii from Batsanov, S.S. Van der Waals
+                            Radii of Elements. Inorganic Materials 37, 871–885 (2001).
+                            (DOI: 10.1023/A:1011625728803)
+                        bondi: radii from J. Phys. Chem. 1964, 68, 3, 441–451 (DOI: 10.1021/j100785a001)
+                        Default: bondi
+  -l, --old-l           approximate FORTRAN Sterimol method for determining L
+                        This is 0.4 + the ideal bond length for a target-H bond
+                        Default: L value is from VDW radii of target atom to outer
+                        VDW radii of atoms projected onto L-axis
+  -al L_VALUE, --at-L L_VALUE
+                        get widths at specific L values (comma-separated)
+                        Default: use the entire ligand
+  -v, --vector          print Chimera/ChimeraX bild file for vectors instead of parameter values
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+</pre>
+
+== averageBuriedVolume ==
+<code>averageBuriedVolume.py</code> calculates Boltzmann-weighted percent buried volume.
+
+'''command line flags'''
+<pre>
+usage: averageBuriedVolume.py [-h] [-if {log,out,dat}] [-o output destination] [-l TARGETS] [-e EXCLUDE_ATOMS]
+                              [-c CENTER] [-r RADIUS] [-vdw {bondi,umn}] [-s SCALE] [-t TEMPERATURE] [-f] [-w0 W0]
+                              [-v] [-m {MC,Lebedev}] [-rp {20,32,64,75,99,127}]
+                              [-ap {110,194,302,590,974,1454,2030,2702,5810}] [-i ITERATIONS]
+                              input files [input files ...]
+
+calculate Boltzmann-weighted percent buried volume parameters
+
+positional arguments:
+  input files           file containing coordinates and energy
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {log,out,dat}, --input-format {log,out,dat}
+                        file format of input
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+  -l TARGETS, --ligand-atoms TARGETS
+                        atoms to consider in calculation
+                        Default: use all atoms except the center
+  -e EXCLUDE_ATOMS, --exclude-atoms EXCLUDE_ATOMS
+                        atoms to exclude from the calculation
+                        Default: exclude no ligand atoms
+  -c CENTER, --center CENTER
+                        atom the sphere is centered on
+                        Default: detect metal center (centroid of all metals if multiple are present)
+  -r RADIUS, --radius RADIUS
+                        radius around center
+                        Default: 3.5 Ångström
+  -vdw {bondi,umn}, --vdw-radii {bondi,umn}
+                        VDW radii to use in calculation
+                        umn: main group vdw radii from J. Phys. Chem. A 2009, 113, 19, 5806–5812
+                            (DOI: 10.1021/jp8111556)
+                            transition metals are crystal radii from Batsanov, S.S. Van der Waals
+                            Radii of Elements. Inorganic Materials 37, 871–885 (2001).
+                            (DOI: 10.1023/A:1011625728803)
+                        bondi: radii from J. Phys. Chem. 1964, 68, 3, 441–451 (DOI: 10.1021/j100785a001)
+                        Default: bondi
+  -s SCALE, --scale SCALE
+                        scale VDW radii by this amount
+                        Default: 1.17
+  -t TEMPERATURE, --temperature TEMPERATURE
+                        temperature in K
+                        Default: 298.15
+  -f, --frequency       input files are frequency job output files
+                        additional average values will be calculated for ZPE, H, G, etc.
+  -w0 W0, --frequency-cutoff W0
+                        cutoff frequency for quasi free energy corrections (1/cm)
+                        Default: 100 cm^-1
+  -v, --verbose         also print population
+  -m {MC,Lebedev}, --method {MC,Lebedev}
+                        integration method - Monte-Carlo (MC) or Lebedev quadrature (Lebedev)
+                        Default: Lebedev
+
+Lebedev integration options:
+  -rp {20,32,64,75,99,127}, --radial-points {20,32,64,75,99,127}
+                        number of radial shells for Gauss-Legendre integration
+                        of the radial component
+                        lower values are faster, but at the cost of accuracy
+                        Default: 20
+  -ap {110,194,302,590,974,1454,2030,2702,5810}, --angular-points {110,194,302,590,974,1454,2030,2702,5810}
+                        number of angular points for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 1454
+
+Monte-Carlo integration options:
+  -i ITERATIONS, --minimum-iterations ITERATIONS
+                        minimum iterations - each is a batch of 3000 points
+                        MC will continue after this until convergence criteria are met
+                        Default: 25
+</pre>
+
+== averageSterimol ==
+<code>averageSterimol.py</code> calculates Boltzmann-weighted Sterimol parameters for a substituent.
+
+'''command line flags'''
+<pre>
+usage: averageSterimol.py [-h] [-if {log,out,dat}] -s TARGETS -a AVOID [-r {bondi,umn}] [-l] [-t TEMPERATURE] [-f]
+                          [-w0 W0] [-v] [-o output destination]
+                          input files [input files ...]
+
+calculate Boltzmann-weighted Sterimol parameters - see doi 10.1021/acscatal.8b04043
+
+positional arguments:
+  input files           file containing coordinates and energy
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {log,out,dat}, --input-format {log,out,dat}
+                        file format of input
+  -s TARGETS, --substituent-atom TARGETS
+                        substituent atom
+                        1-indexed position of the starting position of the
+                        substituent of which you are calculating sterimol
+                        parameters
+  -a AVOID, --attached-to AVOID
+                        non-substituent atom
+                        1-indexed position of the starting position of the atom
+                        connected to the substituent of which you are calculating
+                        sterimol parameters
+  -r {bondi,umn}, --radii {bondi,umn}
+                        VDW radii to use in calculation
+                        umn: main group vdw radii from J. Phys. Chem. A 2009, 113, 19, 5806–5812
+                            (DOI: 10.1021/jp8111556)
+                            transition metals are crystal radii from Batsanov, S.S. Van der Waals
+                            Radii of Elements. Inorganic Materials 37, 871–885 (2001).
+                            (DOI: 10.1023/A:1011625728803)
+                        bondi: radii from J. Phys. Chem. 1964, 68, 3, 441–451 (DOI: 10.1021/j100785a001)
+                        Default: bondi
+  -l, --old-l           approximate FORTRAN Sterimol method for determining L
+                        This is 0.4 + the ideal bond length for a target-H bond
+                        to outer VDW radii of atoms projected onto L-axis
+                        Default: L value is from VDW radii of target atom to outer
+                        VDW radii of atoms projected onto L-axis
+  -t TEMPERATURE, --temperature TEMPERATURE
+                        temperature in K
+                        Default: 298.15
+  -f, --frequency       input files are frequency job output files
+                        additional average values will be calculated for ZPE, H, G, etc.
+  -w0 W0, --frequency-cutoff W0
+                        cutoff frequency for quasi free energy corrections (1/cm)
+                        Default: 100 cm^-1
+  -v, --verbose         also print population
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+</pre>
+
+== coneAngle ==
+<code>coneAngle.py</code> calculates the 'exact' cone angle or the Tolman cone angle for unsymmetrical ligands.
+
+'''command line flags'''
+<pre>
+usage: coneAngle.py [-h] [-o OUTFILE] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}]
+                    [-k KEY_ATOMS] [-c CENTER] [-m {Tolman,Exact}] [-r {umn,bondi}] [-b]
+                    [input file ...]
+
+print ligand cone angle
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input - xyz is assumed if input is stdin
+  -k KEY_ATOMS, --key-atoms KEY_ATOMS
+                        indices of ligand coordinating atoms you are calculating
+                        the cone angle of (1-indexed)
+  -c CENTER, --center CENTER
+                        index of complex's center atom (1-indexed)
+                        Default: transition metals
+  -m {Tolman,Exact}, --method {Tolman,Exact}
+                        cone angle type
+                        Tolman: Tolman's method for asymmetric mono- and bidentate ligands
+                                see J. Am. Chem. Soc. 1974, 96, 1, 53–60 (DOI:
+                                10.1021/ja00808a009)
+                        Exact: (Default) Allen's method for an all-encompassing cone
+                               see Bilbrey, J.A., Kazez, A.H., Locklin, J. and Allen, W.D.
+                               (2013), Exact ligand cone angles. J. Comput. Chem., 34:
+                               1189-1197. (DOI: 10.1002/jcc.23217)
+  -r {umn,bondi}, --vdw-radii {umn,bondi}
+                        VDW radii to use in calculation
+                        umn: main group vdw radii from J. Phys. Chem. A 2009, 113, 19, 5806–5812
+                            (DOI: 10.1021/jp8111556)
+                            transition metals are crystal radii from Batsanov, S.S. Van der Waals
+                            Radii of Elements. Inorganic Materials 37, 871–885 (2001).
+                            (DOI: 10.1023/A:1011625728803)
+                        bondi: radii from J. Phys. Chem. 1964, 68, 3, 441–451 (DOI: 10.1021/j100785a001)
+                        Default: umn
+  -b, --cone-bild       print Chimera/ChimeraX bild file containing cones
+</pre>
+
+== ligandSterimol ==
+<code>ligandSterimol.py</code> determines the Sterimol parameters for a ligand.
+
+'''command line flags'''
+<pre>
+usage: ligandSterimol.py [-h] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}] -k KEY -c
+                         CENTER [-r {bondi,umn}] [-bl] [-al L_VALUE] [-v] [-o output destination]
+                         [input file ...]
+
+calculate B1-B5, and L sterimol parameters for ligands - see Verloop, A. and Tipker, J. (1976), Use of linear free energy related and other parameters in the study of fungicidal selectivity. Pestic. Sci., 7: 379-390.
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input
+                        xyz is assumed if input is stdin
+  -k KEY, --key-atoms KEY
+                        1-indexed position of the ligand's coordinating atoms
+  -c CENTER, --center-atom CENTER
+                        atom the ligand is coordinated to
+  -r {bondi,umn}, --radii {bondi,umn}
+                        VDW radii to use in calculation
+                        umn: main group vdw radii from J. Phys. Chem. A 2009, 113, 19, 5806–5812
+                            (DOI: 10.1021/jp8111556)
+                            transition metals are crystal radii from Batsanov, S.S. Van der Waals
+                            Radii of Elements. Inorganic Materials 37, 871–885 (2001).
+                            (DOI: 10.1023/A:1011625728803)
+                        bondi: radii from J. Phys. Chem. 1964, 68, 3, 441–451
+                        (DOI: 10.1021/j100785a001)
+                        Default: bondi
+  -bl, --bisect-L       L axis will bisect (or analogous for higher denticity
+                        ligands) the L-M-L angle
+                        Default: center to centroid of key atoms
+  -al L_VALUE, --at-L L_VALUE
+                        get widths at specific L values (comma-separated)
+                        can be used for Sterimol2Vec parameters
+                        Default: use the entire ligand
+  -v, --vector          print Chimera/ChimeraX bild file for vectors instead of parameter values
+  -o output destination, --output output destination
+                        output destination
+                        Default: stdout
+</pre>
+
+== pointGroup ==
+<code>pointGroup.py</code> prints the Schönflies point group of molecules.
+
+'''command line flags'''
+<pre>
+usage: pointGroup.py [-h] [-o OUTFILE] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}]
+                     [-t TOLERANCE] [-a ROTATION_TOLERANCE] [-n MAX_N] [-v] [-b]
+                     [input file ...]
+
+print point group
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: stdout
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input - xyz is assumed if input is stdin
+  -t TOLERANCE, --tolerance TOLERANCE
+                        tolerance for determining if a symmetry element is valid
+                        for the input structure(s)
+                        Default: 0.1
+  -a ROTATION_TOLERANCE, --axis-tolerance ROTATION_TOLERANCE
+                        tolerance for determining if two axes are coincident or orthogonal
+                        Default: 0.01
+  -n MAX_N, --max-n MAX_N
+                        max. order for proper rotation axes (improper rotations can be 2x this)
+                        Default: 6
+  -v, --verbose         print all symmetry elements
+  -b, --bild            print Chimera(X) bild file to display various symmetry elements
+</pre>
+
+== stericMap ==
+<code>stericMap.py</code> creates a topographic steric map of a ligand around a catalyst center.
+This requires the matplotlib module.
+
+'''command line flags'''
+<pre>
+usage: stericMap.py [-h] [-o OUTFILE] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}]
+                    [-k KEY] [-c CENTER] [-v {umn,bondi}] [-r RADIUS] [-oop x_oop y_oop z_oop] [-ip x_ip y_ip z_ip]
+                    [-n NUM_PTS] [-amin MIN] [-amax MAX] [-p {circle,square}] [-vbur [{Lebedev,MC}]]
+                    [-rp {20,32,64,75,99,127}] [-ap {110,194,302,590,974,1454,2030,2702,5810}] [-i ITERATIONS]
+                    [-s SCALE]
+                    [input file ...]
+
+create a steric map for a ligand
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: show plot
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input - xyz is assumed if input is stdin
+  -k KEY, --key-atoms KEY
+                        atoms coordinated to the center
+                        these atoms" ligands will be shown on the map
+  -c CENTER, --center CENTER
+                        atom the sphere is centered on
+                        Default: detect metal center (centroid of all metals if multiple are present)
+  -v {umn,bondi}, --vdw-radii {umn,bondi}
+                        VDW radii to use in calculation
+                        umn: main group vdw radii from J. Phys. Chem. A 2009, 113, 19, 5806–5812
+                            (DOI: 10.1021/jp8111556)
+                            transition metals are crystal radii from Batsanov, S.S. Van der Waals
+                            Radii of Elements. Inorganic Materials 37, 871–885 (2001).
+                            (DOI: 10.1023/A:1011625728803)
+                        bondi: radii from J. Phys. Chem. 1964, 68, 3, 441–451 (DOI: 10.1021/j100785a001)
+                        Default: umn
+  -r RADIUS, --radius RADIUS
+                        radius around center
+                        Default: 3.5 Ångström
+  -oop x_oop y_oop z_oop, --out-of-plane x_oop y_oop z_oop
+                        list of three numbers defining a vector perpendicular to
+                        the desired steric map
+  -ip x_ip y_ip z_ip, --in-plane x_ip y_ip z_ip
+                        list of three numbers defining the "y axis" of the steric map
+  -n NUM_PTS, --number-of-points NUM_PTS
+                        number of points along x and y axes
+                        Default: 100
+  -amin MIN, --altitude-minimum MIN
+                        manually set the lower cutoff of the altitude map
+  -amax MAX, --altitude-maximum MAX
+                        manually set the upper cutoff of the altitude map
+  -p {circle,square}, --projection-shape {circle,square}
+                        shape of steric map
+                        note that buried volume values with the square shape are still based
+                        on a sphere around the center
+                        Default: circle
+
+Buried volume options:
+  -vbur [{Lebedev,MC}], --buried-volume [{Lebedev,MC}]
+                        show buried volume in each quadrant using the specified method
+                        Default: do not include %Vbur
+  -rp {20,32,64,75,99,127}, --radial-points {20,32,64,75,99,127}
+                        number of radial shells for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 20
+  -ap {110,194,302,590,974,1454,2030,2702,5810}, --angular-points {110,194,302,590,974,1454,2030,2702,5810}
+                        number of angular points for Lebedev integration
+                        lower values are faster, but at the cost of accuracy
+                        Default: 1454
+  -i ITERATIONS, --minimum-iterations ITERATIONS
+                        minimum iterations - each is a batch of 3000 points
+                        MC will continue after this until convergence criteria are met
+                        Default: 25
+  -s SCALE, --scale SCALE
+                        scale VDW radii by this amount
+                        Default: 1.17
+</pre>
+
+== unique ==
+<code>unique.py</code> can be given several structures and will print the ones that are distinct based on RMSD.
+
+'''command line flags'''
+<pre>
+usage: unique.py [-h] [-if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}] [-t TOL]
+                 [-e [KCAL/MOL]] [-m] [-d DIRECTORY]
+                 [input file ...]
+
+determine which structures are unique
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -if {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}, --input-format {xyz,log,com,gjf,sd,sdf,mol,mol2,out,dat,fchk,crest,xtb,sqmout,47,31}
+                        file format of input - xyz is assumed if input is stdin
+  -t TOL, --rmsd-tolerance TOL
+                        RMSD tolerance for structures with the same chemical formula
+                        to be considered unique
+                        Default:0.15
+  -e [KCAL/MOL], --energy-filter [KCAL/MOL]
+                        only compare structures with similar energy
+                        structures without an energy are always compared
+                        Default: compare regardless of energy
+  -m, --mirror          also mirror structures when comparing
+  -d DIRECTORY, --directory DIRECTORY
+                        put structures in specified directory
+                        Default: don't output structures
+</pre>
+
+
+
+
 = Output Analysis and Frequencies =
-
-Below are command line scripts relating to thermal corrections, normal vibrational modes, and other output processing. If files are passed to standard input, the format must be specified. 
-
 == grabStatus ==
 <code>grabStatus.py</code> prints the progress of an optimization job. 
 
@@ -953,9 +1411,77 @@ optional arguments:
                         Default: do not print in CSV format
 </pre>
 
-= Library =
-These scripts are used to add things to your personal AaronTools library.
+== plotIr ==
+<code>plotIr.py</code> can be used to create a graph of an IR spectrum. This requires the matplotlib Python module.
 
+'''command line flags'''
+<pre>
+usage: plotIR.py [-h] [-o OUTFILE] [-t {transmittance,absorbance}] [-na]
+                 [-p {pseudo-voigt,gaussian,lorentzian,delta}] [-m VOIGT_MIXING] [-fwhm FWHM] [-s POINT_SPACING]
+                 [-l LINEAR_SCALE] [-q QUADRATIC_SCALE] [-nr] [-sc CENTERS] [-sw WIDTHS] [-fw FIG_WIDTH]
+                 [-fh FIG_HEIGHT] [-csv EXP_DATA [EXP_DATA ...]]
+                 files [files ...]
+
+plot IR spectrum
+
+positional arguments:
+  files                 frequency job output file(s)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: show plot
+  -t {transmittance,absorbance}, --plot-type {transmittance,absorbance}
+                        type of plot
+                        Default: transmittance
+  -na, --harmonic       force to use harmonic frequencies when anharmonic data is in the file
+  -s POINT_SPACING, --point-spacing POINT_SPACING
+                        spacing between each x value
+                        Default: a non-uniform spacing that is more dense near peaks
+  -nr, --no-reverse     do not reverse x-axis
+  -fw FIG_WIDTH, --figure-width FIG_WIDTH
+                        width of figure in inches
+  -fh FIG_HEIGHT, --figure-height FIG_HEIGHT
+                        height of figure in inches
+  -csv EXP_DATA [EXP_DATA ...], --experimental-csv EXP_DATA [EXP_DATA ...]
+                        CSV file containing observed spectrum data, which will be plotted on top
+                        frequency job files should not come directly after this flag
+
+peak options:
+  -p {pseudo-voigt,gaussian,lorentzian,delta}, --peak-type {pseudo-voigt,gaussian,lorentzian,delta}
+                        function for peaks
+                        Default: pseudo-voigt
+  -m VOIGT_MIXING, --voigt-mixing VOIGT_MIXING
+                        fraction of pseudo-Voigt that is Gaussian
+                        Default: 0.5
+  -fwhm FWHM, --full-width-half-max FWHM
+                        full width at half max. of peaks
+                        Default: 15 cm^1
+
+scale frequencies:
+  -l LINEAR_SCALE, --linear-scale LINEAR_SCALE
+                        subtract linear_scale * frequency from each mode (i.e. this is 1 - λ)
+                        Default: 0 (no scaling)
+  -q QUADRATIC_SCALE, --quadratic-scale QUADRATIC_SCALE
+                        subtract quadratic_scale * frequency^2 from each mode
+                        Default: 0 (no scaling)
+
+x-axis interruptions:
+  -sc CENTERS, --section-centers CENTERS
+                        split plot into sections with a section centered on each of the specified values
+                        values should be separated by commas
+  -sw WIDTHS, --section-widths WIDTHS
+                        width of each section specified by -c/--centers
+                        should be separated by commas, with one for each section
+</pre>
+
+
+
+
+
+
+= AaronTools Utilities =
 == libaddLigand ==
 Add a ligand to your library.
 
@@ -1020,7 +1546,27 @@ optional arguments:
                         number of conformers and the rotation angle (degrees) used to generate each conformer
 </pre>
 
-= Job Setup =
+== listChanges ==
+<code>listChanges.py</code> prints the substitutions and ligand mappings that are in a <a href="https://github.com/QChASM/AaronTools.py/wiki/Configuration">configuration file</a>.
+
+'''command line flags'
+<pre>
+usage: listChanges.py [-h] config
+
+Lists the substitutions and mappings parsed from an AaronJr configuration file
+
+positional arguments:
+  config      The AaronJr configuration file
+
+optional arguments:
+  -h, --help  show this help message and exit
+</pre>
+
+
+
+
+
+= Job Setup and Utilities =
 These scripts are related to setting up and running Gaussian, ORCA, or Psi4 jobs.
 == jobSubmit ==
 <code>jobSubmit.py</code> submits a computation to a cluster queue. 
@@ -1220,3 +1766,77 @@ optional arguments:
   -h, --help  show this help message and exit
   --sort      perform canonical sorting before saving
 </pre>
+
+== printXYZ ==
+<code>printXYZ.py</code> grabs a molecular structure from a file and prints the structure in XYZ format. 
+
+'''command line flags'''
+<pre>
+usage: printXYZ.py [-h] [-o OUTFILE] [-if {xyz,log,com,sd,out,dat,fchk}]
+                   [-c COMMENT]
+                   [input file [input file ...]]
+
+print structure in xyz format
+
+positional arguments:
+  input file            a coordinate file
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+  -if {xyz,log,com,sd,out,dat,fchk}, --input-format {xyz,log,com,sd,out,dat,fchk}
+                        file format of input - xyz is assumed if input is stdin
+  -c COMMENT, --comment COMMENT
+                        comment line
+</pre>
+
+== printCube ==
+<code>printCube.py</code> prints a cube file for a molecular orbital.
+Orbital information can be parsed from FCHK files, NBO output, and ORCA output.
+
+'''command line flags'''
+<pre>
+usage: printCube.py [-h] [-o OUTFILE] [-mo MO_NDX | -ao AO_NDX] [-s SPACING] [-p PADDING] [-xyz] [-nt N_JOBS]
+                    [-nbo NBO_NAME]
+                    [input file ...]
+
+print a cube file for a molecular orbital
+
+positional arguments:
+  input file            an FCHK file, ORCA output with MO's, or NBO files
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        $INFILE will be replaced with the name of the input file
+                        Default: stdout
+  -mo MO_NDX, --molecular-orbital MO_NDX
+                        index of molecular orbital to print (0-indexed)
+                        can also give 'homo' or 'lumo' for highest occupied or
+                        lowest unoccupied molecular orbital
+                        Default: highest occupied MO in the ground state
+  -ao AO_NDX, --atomic-orbital AO_NDX
+                        index of atomic orbital to print (0-indexed)
+  -s SPACING, --spacing SPACING
+                        spacing between points in the cube file
+                        Default: 0.2
+  -p PADDING, --padding PADDING
+                        extra space around the molecule
+                        Default: 4
+  -xyz, --standard-axes
+                        use x, y, and z axes to define the directions
+                        Default: determine directions using SVD
+  -nt N_JOBS, --number-of-threads N_JOBS
+                        number of threads to use when evaluating basis functionsthis is on top of NumPy's multithreading,
+                        so if NumPy uses 8 threads and n_jobs=2, you can
+                        expect to see 16 threads in use
+                        Default: 1
+  -nbo NBO_NAME, --nbo-file NBO_NAME
+                        file containing coefficients for NBO's (e.g. *.37 file)ignored unless input file is a *.47 file
+</pre>
+
+
