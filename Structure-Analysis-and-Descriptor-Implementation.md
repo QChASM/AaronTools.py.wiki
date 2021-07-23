@@ -2,12 +2,17 @@ This page has information about the AaronTools implementation of several algorit
 # Sterimol
 Sterimol B<sub>5</sub> and L are determined analytically (unless the user writes a script to define L in a numerical way). The procedure for the L parameter is to take each vector from the substituent atom that is bonded to the rest of the molecule to one other substituent atom. These vectors are projected onto the L-axis, and the atom's van der Waals (VDW) radius is added. Depending on what the user requests, a correction may also be added (e.g. a correction of 0.4 + the ideal Z-H bond length, where Z is the element of the substituent's starting atom).
 
-The B<sub>5</sub> parameter is found by the distance from the L-axis vector to each substituent atom, plus each atom's VDW radius. The longest of these is the B<sub>5</sub>
+The B<sub>5</sub> parameter is found by taking the distance from the L-axis vector to each substituent atom and adding each atom's VDW radius. The longest of these is the B<sub>5</sub>.
 
 The B<sub>1</sub> parameter is determined numerically. To determine B<sub>1</sub>, atom coordinates are projected onto a plane orthogonal to the L-axis. A circle of points centered on each atom's coordinates are placed on the plane. The circle's radius is the atom's van der Waals radius. Next, the <a href="https://en.wikipedia.org/wiki/Convex_hull" target="_blank">convex hull</a> of these points is found. B<sub>1</sub> is the distance from the L-axis to the closest face of the convex hull. Finally, the widths opposite and perpendicular to B<sub>1</sub> are determined and sorted into B<sub>2</sub>-B<sub>4</sub>.
 
-This diagram shows how the Sterimol B<sub>1</sub> is determined for a phenyl substituent. The L axis is the 'x' in the middle, and the green line from the x to a face is the B<sub>1</sub> width. Red points are vertices of the convex hull; gray and white points are points on the circle for carbon or hydrogen atoms, respectively. 
+This diagram shows how the Sterimol B<sub>1</sub> is determined for a phenyl substituent. Red points are vertices of the convex hull - red lines show the faces. Gray and white points are points on the circle for carbon or hydrogen atoms, respectively. The L axis is indicated with the 'x' in the middle, and the green line from the x to a face is the B<sub>1</sub> width. 
 <img src="https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/implementation_diagrams/sterimol_b1_benzene.png">
+
+## Differences from original
+Unlike the original implementation, AaronTools uses a structure provided by the user. If the B<sub>1</sub> width only depends on a substituent atom that is on the L-axis (e.g. a methoxy substituent), AaronTools can produce different results from the original for B<sub>2</sub>-B<sub>4</sub>. This is because of the infinite ways to orient the substituent's bounding box and still get the same B<sub>1</sub> value.
+
+AaronTools does not currently allow users to use the same radii as the original program via the command line script.
 
 ## Sterimol2Vec
 The Sterimol2Vec parameters are determined by taking atoms within their van der Waals diameter of the desired L coordinate. The radii of these atoms are adjusted to the radius of the circle formed by the intersection of the VDW radius with the plane orthogonal to the L-axis passing through the L coordinate. Then, the coordinates of those atoms are simply set to the L coordinate. Atoms that are more than one VDW diameter from the desired L coordinate are ignored. The B<sub>1</sub>-B<sub>5</sub> parameters are then determined by the usual method.
@@ -15,3 +20,6 @@ The Sterimol2Vec parameters are determined by taking atoms within their van der 
 # Cone Angles
 ## Tolman's cone angle for unsymmetrical ligands
 For this method, the cone angles of each group coming off of the coordinating elements are averaged. If the group is a bridge between two coordinating atoms (bidentate ligands only), the cone angle for that group is simply half the L-M-L angle. If the group contains a ring that loops back to the ligating atom (e.g. the five-membered rings on <a href="https://en.wikipedia.org/wiki/DuPhos" target="_blank">DuPhos</a>), the ring is cut in half and treated as two separate groups.
+
+### Differences from original
+AaronTools does not enforce Tolman's 2.28 Å M-L bond length. Of course, the user could provide structures with a 2.28 Å M-L bond length. AaronTools also uses structures provided by the user as-is, so substituents on the coordinating atoms are not rotated to minimize the cone angle. Tolman's formula also says to divide the sum of the cones for each substituent on the coordinating atom by 3. We assume this is because Tolman was working with phosphine ligands, so our method of averaging the cone angle for substituents on the coordinating atom(s) will give different results than the formula implies for ligands with more or less saturated coordinating atoms (e.g. N-heterocyclic carbenes). 
