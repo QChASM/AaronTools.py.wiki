@@ -23,5 +23,8 @@ The Sterimol2Vec parameters are determined by taking atoms within their van der 
 ## Tolman's cone angle for unsymmetrical ligands
 For this method, the cone angles of each group coming off of the coordinating elements are averaged. If the group is a bridge between two coordinating atoms (bidentate ligands only), the cone angle for that group is simply half the L-M-L angle. If the group contains a ring that loops back to the ligating atom (e.g. the five-membered rings on <a href="https://en.wikipedia.org/wiki/DuPhos" target="_blank">DuPhos</a>), the ring is cut in half and treated as two separate groups.
 
+The below image shows how rings a split for a DuPhos ligand. Sections of the ring are colored based on how they are grouped into a substituent. 
+<img src="https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/implementation_diagrams/duphos-split.png">
+
 ### Differences from original
 AaronTools does not enforce Tolman's 2.28 Å M-L bond length. Of course, the user could provide structures with a 2.28 Å M-L bond length. AaronTools also uses structures provided by the user as-is, so substituents on the coordinating atoms are not rotated to minimize the cone angle. Tolman's formula also says to divide the sum of the cones for each substituent on the coordinating atom by 3. We assume this is because Tolman was working with phosphine ligands, so our method of averaging the cone angle for substituents on the coordinating atom(s) will give different results than the formula implies for ligands with more or less saturated coordinating atoms (e.g. N-heterocyclic carbenes). 
