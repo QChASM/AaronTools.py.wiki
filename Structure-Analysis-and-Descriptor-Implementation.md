@@ -6,8 +6,10 @@ The B<sub>5</sub> parameter is found by taking the distance from the L-axis vect
 
 The B<sub>1</sub> parameter is determined numerically. To determine B<sub>1</sub>, atom coordinates are projected onto a plane orthogonal to the L-axis. A circle of points centered on each atom's coordinates are placed on the plane. The circle's radius is the atom's van der Waals radius. Next, the <a href="https://en.wikipedia.org/wiki/Convex_hull" target="_blank">convex hull</a> of these points is found. B<sub>1</sub> is the distance from the L-axis to the closest face of the convex hull. Finally, the widths opposite and perpendicular to B<sub>1</sub> are determined and sorted into B<sub>2</sub>-B<sub>4</sub>.
 
-This diagram shows how the Sterimol B<sub>1</sub> is determined for a phenyl substituent. Red points are vertices of the convex hull - red lines show the faces. Gray and white points are points on the circle for carbon or hydrogen atoms, respectively. The L axis is indicated with the 'x' in the middle, and the green line from the x to a face is the B<sub>1</sub> width. 
-<img src="https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/implementation_diagrams/sterimol_b1_benzene.png">
+This diagram shows how the Sterimol B<sub>1</sub> is determined for a perfluoroethyl substituent. Red points are vertices of the convex hull - red lines show the faces. Gray and green points are points on the circle for carbon or fluorine atoms, respectively. The L axis is indicated with the 'x' in the middle, and the green line from the x to a face is the B<sub>1</sub> width. The 3D version shows the B<sub>1</sub> as a black arrow.
+
+<img src="https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/implementation_diagrams/sterimol_b1_EtF5.png" width="250px">
+<img src="https://raw.githubusercontent.com/QChASM/AaronTools.py/wiki-images/implementation_diagrams/sterimol_EtF5_3d.png" width="360px">
 
 ## Differences from original
 Unlike the original implementation, AaronTools uses a structure provided by the user. If the B<sub>1</sub> width only depends on a substituent atom that is on the L-axis (e.g. a methoxy substituent), AaronTools can produce different results from the original for B<sub>2</sub>-B<sub>4</sub>. This is because of the infinite ways to orient the substituent's bounding box and still get the same B<sub>1</sub> value.
