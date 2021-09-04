@@ -1233,7 +1233,7 @@ optional arguments:
 
 
 
-= Output Analysis and Frequencies =
+= Output Analysis and Spectra =
 == grabStatus ==
 <code>grabStatus.py</code> prints the progress of an optimization job. 
 
@@ -1411,15 +1411,13 @@ optional arguments:
                         Default: do not print in CSV format
 </pre>
 
-== plotIr ==
-<code>plotIr.py</code> can be used to create a graph of an IR spectrum. This requires the matplotlib Python module.
+== plotIR ==
+<code>plotIR.py</code> can be used to create a graph of an IR spectrum. This requires the matplotlib Python module.
 
 '''command line flags'''
 <pre>
-usage: plotIR.py [-h] [-o OUTFILE] [-t {transmittance,absorbance}] [-na]
-                 [-p {pseudo-voigt,gaussian,lorentzian,delta}] [-m VOIGT_MIXING] [-fwhm FWHM] [-s POINT_SPACING]
-                 [-l LINEAR_SCALE] [-q QUADRATIC_SCALE] [-nr] [-sc CENTERS] [-sw WIDTHS] [-fw FIG_WIDTH]
-                 [-fh FIG_HEIGHT] [-csv EXP_DATA [EXP_DATA ...]]
+usage: plotIR.py [-h] [-o OUTFILE] [-t {transmittance,absorbance,vcd,raman}] [-na] [-p {pseudo-voigt,gaussian,lorentzian,delta}] [-m VOIGT_MIXING] [-fwhm FWHM] [-s POINT_SPACING] [-l LINEAR_SCALE] [-q QUADRATIC_SCALE] [-nr]
+                 [-sc CENTERS] [-sw WIDTHS] [-r RANGES] [-fw FIG_WIDTH] [-fh FIG_HEIGHT] [-csv EXP_DATA [EXP_DATA ...]] [-rx]
                  files [files ...]
 
 plot IR spectrum
@@ -1432,7 +1430,7 @@ optional arguments:
   -o OUTFILE, --output OUTFILE
                         output destination
                         Default: show plot
-  -t {transmittance,absorbance}, --plot-type {transmittance,absorbance}
+  -t {transmittance,absorbance,vcd,raman}, --plot-type {transmittance,absorbance,vcd,raman}
                         type of plot
                         Default: transmittance
   -na, --harmonic       force to use harmonic frequencies when anharmonic data is in the file
@@ -1447,6 +1445,8 @@ optional arguments:
   -csv EXP_DATA [EXP_DATA ...], --experimental-csv EXP_DATA [EXP_DATA ...]
                         CSV file containing observed spectrum data, which will be plotted on top
                         frequency job files should not come directly after this flag
+  -rx, --rotate-x-ticks
+                        rotate x-axis tick labels by 45 degrees
 
 peak options:
   -p {pseudo-voigt,gaussian,lorentzian,delta}, --peak-type {pseudo-voigt,gaussian,lorentzian,delta}
@@ -1457,7 +1457,7 @@ peak options:
                         Default: 0.5
   -fwhm FWHM, --full-width-half-max FWHM
                         full width at half max. of peaks
-                        Default: 15 cm^1
+                        Default: 15 cm^-1
 
 scale frequencies:
   -l LINEAR_SCALE, --linear-scale LINEAR_SCALE
@@ -1467,17 +1467,261 @@ scale frequencies:
                         subtract quadratic_scale * frequency^2 from each mode
                         Default: 0 (no scaling)
 
-x-axis interruptions:
+x-centered interruptions:
   -sc CENTERS, --section-centers CENTERS
                         split plot into sections with a section centered on each of the specified values
                         values should be separated by commas
   -sw WIDTHS, --section-widths WIDTHS
                         width of each section specified by -c/--centers
                         should be separated by commas, with one for each section
+
+x-range interruptions:
+  -r RANGES, --ranges RANGES
+                        split plot into sections (e.g. 0-1900,2900-3300)
 </pre>
 
 
+== plotAverageIR==
+<code>plotAverageIR.py</code> can be used to create a graph of a Boltzmann-weighted IR spectrum. The plot requires the matplotlib Python module, but can also be output to a CSV file.
 
+<pre>
+usage: plotAverageIR.py [-h] [-o OUTFILE] [-t {transmittance,absorbance,vcd,raman}] [-na] [-p {pseudo-voigt,gaussian,lorentzian,delta}] [-m VOIGT_MIXING] [-fwhm FWHM] [-s POINT_SPACING] [-l LINEAR_SCALE] [-q QUADRATIC_SCALE] [-nr]
+                        [-sc CENTERS] [-sw WIDTHS] [-r RANGES] [-fw FIG_WIDTH] [-fh FIG_HEIGHT] [-csv EXP_DATA [EXP_DATA ...]] [-w {electronic,zero-point,enthalpy,free,quasi-rrho,quasi-harmonic}] [-sp SP_FILES [SP_FILES ...]]
+                        [-temp TEMPERATURE] [-w0 W0] [-rx]
+                        files [files ...]
+
+plot a Boltzmann-averaged IR spectrum
+
+positional arguments:
+  files                 frequency job output file(s)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        if the file extension is .csv, a CSV file will be written
+                        Default: show plot
+  -t {transmittance,absorbance,vcd,raman}, --plot-type {transmittance,absorbance,vcd,raman}
+                        type of plot
+                        Default: transmittance
+  -na, --harmonic       force to use harmonic frequencies when anharmonic data is in the file
+  -s POINT_SPACING, --point-spacing POINT_SPACING
+                        spacing between each x value
+                        Default: a non-uniform spacing that is more dense near peaks
+  -nr, --no-reverse     do not reverse x-axis
+  -fw FIG_WIDTH, --figure-width FIG_WIDTH
+                        width of figure in inches
+  -fh FIG_HEIGHT, --figure-height FIG_HEIGHT
+                        height of figure in inches
+  -csv EXP_DATA [EXP_DATA ...], --experimental-csv EXP_DATA [EXP_DATA ...]
+                        CSV file containing observed spectrum data, which will be plotted on top
+                        frequency job files should not come directly after this flag
+  -rx, --rotate-x-ticks
+                        rotate x-axis tick labels by 45 degrees
+
+peak options:
+  -p {pseudo-voigt,gaussian,lorentzian,delta}, --peak-type {pseudo-voigt,gaussian,lorentzian,delta}
+                        function for peaks
+                        Default: pseudo-voigt
+  -m VOIGT_MIXING, --voigt-mixing VOIGT_MIXING
+                        fraction of pseudo-Voigt that is Gaussian
+                        Default: 0.5
+  -fwhm FWHM, --full-width-half-max FWHM
+                        full width at half max. of peaks
+                        Default: 15 cm^-1
+
+scale frequencies:
+  -l LINEAR_SCALE, --linear-scale LINEAR_SCALE
+                        subtract linear_scale * frequency from each mode (i.e. this is 1 - λ)
+                        Default: 0 (no scaling)
+  -q QUADRATIC_SCALE, --quadratic-scale QUADRATIC_SCALE
+                        subtract quadratic_scale * frequency^2 from each mode
+                        Default: 0 (no scaling)
+
+x-centered interruptions:
+  -sc CENTERS, --section-centers CENTERS
+                        split plot into sections with a section centered on each of the specified values
+                        values should be separated by commas
+  -sw WIDTHS, --section-widths WIDTHS
+                        width of each section specified by -sc/--section-centers
+                        should be separated by commas, with one for each section
+
+x-range interruptions:
+  -r RANGES, --ranges RANGES
+                        split plot into sections (e.g. 0-1900,2900-3300)
+
+energy weighting:
+  -w {electronic,zero-point,enthalpy,free,quasi-rrho,quasi-harmonic}, --weighting-energy {electronic,zero-point,enthalpy,free,quasi-rrho,quasi-harmonic}
+                        type of energy to use for Boltzmann weighting
+                        Default: quasi-rrho
+  -sp SP_FILES [SP_FILES ...], --single-point-files SP_FILES [SP_FILES ...]
+                        single point energies to use for thermochem
+                        Default: energies from INFILES
+  -temp TEMPERATURE, --temperature TEMPERATURE
+                        temperature (K) to use for weighting
+                        Default: 298.15
+  -w0 W0, --frequency-cutoff W0
+                        cutoff frequency for quasi free energy corrections (1/cm)
+                        Default: 100 cm^-1
+</pre>
+
+== plotUVVis.py ==
+<code>plotUVVis.py</code> can be used to create a graph of a UV/vis spectrum. This requires the matplotlib Python module.
+
+<pre>
+usage: plotUVVis.py [-h] [-o OUTFILE] [-t {transmittance,transmittance-velocity,uv-vis,uv-vis-velocity,ecd,ecd-velocity}] [-ev] [-p {pseudo-voigt,gaussian,lorentzian,delta}] [-m VOIGT_MIXING] [-fwhm FWHM] [-s POINT_SPACING]
+                    [-ss SCALAR_SCALE] [-l LINEAR_SCALE] [-q QUADRATIC_SCALE] [-sc CENTERS] [-sw WIDTHS] [-r RANGES] [-fw FIG_WIDTH] [-fh FIG_HEIGHT] [-csv EXP_DATA [EXP_DATA ...]] [-rx]
+                    files [files ...]
+
+plot UV/vis spectrum
+
+positional arguments:
+  files                 TD-DFT or EOM job output file(s)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        Default: show plot
+  -t {transmittance,transmittance-velocity,uv-vis,uv-vis-velocity,ecd,ecd-velocity}, --plot-type {transmittance,transmittance-velocity,uv-vis,uv-vis-velocity,ecd,ecd-velocity}
+                        type of plot
+                        Default: uv-vis-velocity (absorbance)
+  -ev, --electron-volt  use eV on x axis instead of nm
+  -s POINT_SPACING, --point-spacing POINT_SPACING
+                        spacing between each x value
+                        Default: a non-uniform spacing that is more dense near peaks
+  -fw FIG_WIDTH, --figure-width FIG_WIDTH
+                        width of figure in inches
+  -fh FIG_HEIGHT, --figure-height FIG_HEIGHT
+                        height of figure in inches
+  -csv EXP_DATA [EXP_DATA ...], --experimental-csv EXP_DATA [EXP_DATA ...]
+                        CSV file containing observed spectrum data, which will be plotted on top
+                        frequency job files should not come directly after this flag
+  -rx, --rotate-x-ticks
+                        rotate x-axis tick labels by 45 degrees
+
+peak options:
+  -p {pseudo-voigt,gaussian,lorentzian,delta}, --peak-type {pseudo-voigt,gaussian,lorentzian,delta}
+                        function for peaks
+                        Default: gaussian
+  -m VOIGT_MIXING, --voigt-mixing VOIGT_MIXING
+                        fraction of pseudo-Voigt that is Gaussian
+                        Default: 0.5
+  -fwhm FWHM, --full-width-half-max FWHM
+                        full width at half max. of peaks
+                        Default: 0.5 eV
+
+scale energies (in eV):
+  -ss SCALAR_SCALE, --scalar-shift SCALAR_SCALE
+                        subtract scalar shift from each excitation
+                        Default: 0 (no shift)
+  -l LINEAR_SCALE, --linear-scale LINEAR_SCALE
+                        subtract linear_scale * energy from each excitation
+                        Default: 0 (no scaling)
+  -q QUADRATIC_SCALE, --quadratic-scale QUADRATIC_SCALE
+                        subtract quadratic_scale * energy^2 from each excitation
+                        Default: 0 (no scaling)
+
+x-centered interruptions:
+  -sc CENTERS, --section-centers CENTERS
+                        split plot into sections with a section centered on each of the specified values
+                        values should be separated by commas
+  -sw WIDTHS, --section-widths WIDTHS
+                        width of each section specified by -c/--centers
+                        should be separated by commas, with one for each section
+
+x-range interruptions:
+  -r RANGES, --ranges RANGES
+                        split plot into sections (e.g. 200-350,400-650)
+</pre>
+
+== plotAverageUVVis ==
+<code>plotAverageUVVis .py</code> can be used to create a graph of a Boltzmann-weighted UV/vis spectrum. The plot requires the matplotlib Python module, but can also be output to a CSV file.
+
+<pre>
+usage: plotAverageUVVis.py [-h] [-o OUTFILE] [-t {transmittance,transmittance-velocity,uv-vis,uv-vis-velocity,ecd,ecd-velocity}] [-ev] [-p {pseudo-voigt,gaussian,lorentzian,delta}] [-m VOIGT_MIXING] [-fwhm FWHM] [-s POINT_SPACING]
+                           [-ss SCALAR_SCALE] [-l LINEAR_SCALE] [-q QUADRATIC_SCALE] [-sc CENTERS] [-sw WIDTHS] [-r RANGES] [-fw FIG_WIDTH] [-fh FIG_HEIGHT] [-csv EXP_DATA [EXP_DATA ...]]
+                           [-w {electronic,zero-point,enthalpy,free,quasi-rrho,quasi-harmonic}] [-freq FREQ_FILES [FREQ_FILES ...]] [-sp SP_FILES [SP_FILES ...]] [-temp TEMPERATURE] [-w0 W0] [-rx]
+                           files [files ...]
+
+plot Boltzmann-averaged UV/vis spectrum
+
+positional arguments:
+  files                 TD-DFT or EOM job output files
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTFILE, --output OUTFILE
+                        output destination
+                        if the file extension is .csv, a CSV file will be written
+                        Default: show plot
+  -t {transmittance,transmittance-velocity,uv-vis,uv-vis-velocity,ecd,ecd-velocity}, --plot-type {transmittance,transmittance-velocity,uv-vis,uv-vis-velocity,ecd,ecd-velocity}
+                        type of plot
+                        Default: uv-vis-velocity
+  -ev, --electron-volt  use eV on x axis instead of nm
+  -s POINT_SPACING, --point-spacing POINT_SPACING
+                        spacing between each x value
+                        Default: a non-uniform spacing that is more dense near peaks
+  -fw FIG_WIDTH, --figure-width FIG_WIDTH
+                        width of figure in inches
+  -fh FIG_HEIGHT, --figure-height FIG_HEIGHT
+                        height of figure in inches
+  -csv EXP_DATA [EXP_DATA ...], --experimental-csv EXP_DATA [EXP_DATA ...]
+                        CSV file containing observed spectrum data, which will be plotted on top
+                        frequency job files should not come directly after this flag
+  -rx, --rotate-x-ticks
+                        rotate x-axis tick labels by 45 degrees
+
+peak options:
+  -p {pseudo-voigt,gaussian,lorentzian,delta}, --peak-type {pseudo-voigt,gaussian,lorentzian,delta}
+                        function for peaks
+                        Default: gaussian
+  -m VOIGT_MIXING, --voigt-mixing VOIGT_MIXING
+                        fraction of pseudo-Voigt that is Gaussian
+                        Default: 0.5
+  -fwhm FWHM, --full-width-half-max FWHM
+                        full width at half max. of peaks
+                        Default: 0.5 eV
+
+scale energies (in eV):
+  -ss SCALAR_SCALE, --scalar-shift SCALAR_SCALE
+                        subtract scalar shift from each excitation
+                        Default: 0 (no shift)
+  -l LINEAR_SCALE, --linear-scale LINEAR_SCALE
+                        subtract linear_scale * energy from each excitation
+                        Default: 0 (no scaling)
+  -q QUADRATIC_SCALE, --quadratic-scale QUADRATIC_SCALE
+                        subtract quadratic_scale * energy^2 from each excitation
+                        Default: 0 (no scaling)
+
+x-centered interruptions:
+  -sc CENTERS, --section-centers CENTERS
+                        split plot into sections with a section centered on each of the specified values
+                        values should be separated by commas
+  -sw WIDTHS, --section-widths WIDTHS
+                        width of each section specified by -sc/--section-centers
+                        should be separated by commas, with one for each section
+
+x-range interruptions:
+  -r RANGES, --ranges RANGES
+                        split plot into sections (e.g. 200-350,400-650)
+
+energy weighting:
+  -w {electronic,zero-point,enthalpy,free,quasi-rrho,quasi-harmonic}, --weighting-energy {electronic,zero-point,enthalpy,free,quasi-rrho,quasi-harmonic}
+                        type of energy to use for Boltzmann weighting
+                        Default: quasi-rrho
+  -freq FREQ_FILES [FREQ_FILES ...], --frequency-files FREQ_FILES [FREQ_FILES ...]
+                        frequency jobs to use for thermochem
+  -sp SP_FILES [SP_FILES ...], --single-point-files SP_FILES [SP_FILES ...]
+                        single point energies to use for thermochem
+                        Default: TD-DFT energies from INFILES
+  -temp TEMPERATURE, --temperature TEMPERATURE
+                        temperature (K) to use for weighting
+                        Default: 298.15
+  -w0 W0, --frequency-cutoff W0
+                        cutoff frequency for quasi free energy corrections (1/cm)
+                        Default: 100 cm^-1
+</pre>
 
 
 
@@ -1794,14 +2038,12 @@ optional arguments:
 </pre>
 
 == printCube ==
-<code>printCube.py</code> prints a cube file for a molecular orbital.
+<code>printCube.py</code> prints a cube file for a molecular orbital, atomic orbital or Fukui function.
 Orbital information can be parsed from FCHK files, NBO output, and ORCA output.
 
 '''command line flags'''
 <pre>
-usage: printCube.py [-h] [-o OUTFILE] [-mo MO_NDX | -ao AO_NDX] [-s SPACING] [-p PADDING] [-xyz] [-nt N_JOBS]
-                    [-nbo NBO_NAME]
-                    [input file ...]
+usage: printCube.py [-h] [-o OUTFILE] [-mo MO_NDX | -ao AO_NDX | -ed | -fd | -fa | -f2] [-d DELTA] [-s SPACING] [-p PADDING] [-xyz] [-nt N_JOBS] [-nbo NBO_NAME] [input file ...]
 
 print a cube file for a molecular orbital
 
@@ -1821,6 +2063,18 @@ optional arguments:
                         Default: highest occupied MO in the ground state
   -ao AO_NDX, --atomic-orbital AO_NDX
                         index of atomic orbital to print (0-indexed)
+  -ed, --electron-density
+                        print electron density
+  -fd, --fukui-donor    print Fukui donor values
+                        see DOI 10.1002/jcc.24699 for weighting method
+  -fa, --fukui-acceptor
+                        print Fukui acceptor values
+                        see DOI 10.1021/acs.jpca.9b07516 for weighting method
+  -f2, --fukui-dual     print Fukui dual values
+                        see DOI 10.1021/acs.jpca.9b07516 for weighting method
+  -d DELTA, --delta DELTA
+                        delta parameter for weighting orbitals in Fukui functions
+                        Default: 0.1 Hartree
   -s SPACING, --spacing SPACING
                         spacing between points in the cube file
                         Default: 0.2
