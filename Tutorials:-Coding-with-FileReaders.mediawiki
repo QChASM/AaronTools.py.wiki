@@ -87,21 +87,24 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 |-
 ! scope="col" | key  
 ! scope="col" | description 
-! scope="col" | Gaussian input
 ! scope="col" | Gaussian output
 ! scope="col" | ORCA output
 ! scopy="col" | Psi4 output
 |-
 ! scope="row" | energy 
 | electronic energy 
-| no
-| DFT, HF, and semi-empirical 
+| yes 
+| yes 
+| yes
+|-
+! scope="row" | E(*)
+| other energies (MPn, CC, etc.) 
+| yes 
 | yes 
 | yes
 |-
 ! scope="row" | charge 
 | total charge of structure 
-| yes 
 | yes 
 | yes 
 | yes
@@ -111,159 +114,154 @@ The <code>just_geom</code> keyword controls whether the <code>FileReader</code> 
 | yes 
 | yes 
 | yes 
-| yes 
 |-
 ! scope="row" | frequency 
 | <code>Frequency</code> object 
-| no 
 | yes 
 | yes 
 | yes 
 |-
+! scope="row" | uv_vis
+| <code>ValenceExcitation</code> object 
+| yes 
+| yes 
+| yes 
+|-
+! scope="row" | orbitals
+| <code>Orbitals</code> object 
+| no 
+| yes 
+| no 
+|-
 ! scope="row" | mass 
 | mass of structure in kg 
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | rotational_symmetry_number 
 | rotational symmetric number
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | rotational_temperature 
 | rotational constants in K 
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | ZPVE 
 | zero-point energy correction 
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | E_ZPVE 
 | sum of electronic energy and ZPVE 
-| no 
 | yes 
 | no 
 | yes 
 |-
 ! scope="row" | enthalpy 
 | sum of elec. energy and enthalpy 
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | free_energy 
 | sum of elec. energy and free energy correction 
-| no 
 | yes (RRHO)
 | yes (Quasi-RRHO)
 | yes (RRHO)
 |-
 ! scope="row" | hpmodes 
 | high-precision normal modes requested 
-| no 
 | yes 
 | no 
 | no
 |-
 ! scope="row" | finished 
 | computation finished without error 
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | archive 
 | Gaussian archive section 
-| no 
 | yes 
 | no 
 | no
 |-
 ! scope="row" | gradient 
 | current status of convergence criteria 
-| no 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | error 
 | type of error that caused job to terminate 
-| no 
 | yes 
-| no 
-| no 
+| yes 
+| yes 
 |-
 ! scope="row" | error_msg 
 | full error message 
-| no 
 | yes 
-| no 
-| no 
+| yes 
+| yes 
 |-
-! scope="row" | temperature 
+! scope="row" | temperature
 | temperature 
-| yes 
 | yes 
 | yes 
 | yes 
 |-
 ! scope="row" | solvent 
 | solvent used 
-| yes 
 | no 
 | no 
 | no
 |-
 ! scope="row" | solvent_model 
 | implicit solvent model 
-| yes 
 | no 
 | no 
 | no
 |-
 ! scope="row" | constraint 
 | frozen bonds 
-| yes 
 | no 
 | no 
 | no 
 |-
 ! scope="row" | footer 
 | input file footer 
-| yes 
 | no 
 | no 
 | no
 |-
 ! scope="row" | grid 
 | integration grid 
-| yes 
 | no 
 | no 
 | no 
 |-
 ! scope="row" | emp_dispersion
 | empirical dispersion 
-| yes 
 | no 
 | no 
 | no
 |-
 ! scope="row" | method
 | functional and basis set 
-| yes 
 | no 
+| no 
+| no
+|-
+! scope="row" | theory
+| <code>Theory</code> object 
+| yes  
 | no 
 | no
 |}
