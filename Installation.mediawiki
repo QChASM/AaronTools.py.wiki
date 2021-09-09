@@ -11,6 +11,11 @@ jinja2 - For parsing template files used in job submission routines
 pdfminer and pdfminer.six - The PDFparse command line script uses these to grab structures from PDF files. 
 
 =Any OS, using pip=
+You may need to add your Python scripts directory to your <code>PATH</code> environment variable to use AaronTools command line scripts. Examples of setting environment variables can be found in the OS-dependent installation instructions. The scripts directory is typically in the same location as your python installation. One way to find this is by running:
+```sh
+python -c "import sys; import os; print(os.path.dirname(sys.executable))"
+```
+
 ==Basic install==
 ```shell
 pip install AaronTools
@@ -93,6 +98,8 @@ C:\Users\CoolUser\QChASM>git clone https://github.com/QChASM/AaronTools.py.git A
 ** set the AARONLIB environment variable to your AaronTools libraries folder
 *** If the variable is not set, it will default to a folder named 'Aaron_libs' in your user folder
 ** Create folders named 'Ligands', 'Subs', and 'Rings' in your AaronTools libraries folder
+
+You may need to associate the .py extension with Python in order to use the AaronTools command line scripts. This can be done by right-clicking on a file with a .py extension, selecting "open with", choose another app, checking "always use this app to open .py files", and locating your Python.
 
 =Testing installation=
 ```shell
