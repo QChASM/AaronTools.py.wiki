@@ -4,7 +4,7 @@ Python 3.x
 SciPy >= 0.13.x 
 
 =Recommended=
-RDKit - AaronTools can utilize RDKit (if installed) to generate molecular structures (<i>i.e.</i> with the fetchMolecule command line script or the <code>from_string</code> methods of the <code>Geometry</code>, <code>Substituent</code>, or <code>Ring</code> classes.  Without RDKit, it falls back to the CATCVS database, which is fickle and sometimes produces bad structures.
+RDKit - AaronTools can utilize RDKit (if installed) to generate molecular structures (<i>i.e.</i> with the fetchMolecule command line script or the <code>from_string</code> methods of the <code>Geometry</code>, <code>Substituent</code>, or <code>Ring</code> classes.  Without RDKit, it falls back to the CATCVS database.
 
 jinja2 - For parsing template files used in job submission routines
 
