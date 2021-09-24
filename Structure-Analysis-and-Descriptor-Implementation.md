@@ -36,4 +36,4 @@ The condensed Fukui values are calculated by integrating the Fukui acceptor or d
 
 Note that the Laguerre-Voronoi cells are larger for circles with relatively small neighbors.
 
-Integration is done numerically using Gauss-Legendre quadrature for the radial component and Lebedev quadrature for the angular component.The integral gose out to 5 times the VDW radii of the atom by default. The condensed acceptor and donor values are normalized such that they add up to one. The condensed dual value is simply the difference between condensed acceptor and donor values.
+Integration is done numerically using Gauss-Legendre quadrature for the radial component and Lebedev quadrature for the angular component. The integral goes out to 5 times the VDW radii of the atom by default. The condensed acceptor and donor values are normalized such that they add up to one. The condensed dual value is simply the difference between condensed acceptor and donor values.
