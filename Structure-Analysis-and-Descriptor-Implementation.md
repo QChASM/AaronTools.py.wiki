@@ -28,3 +28,12 @@ The below image shows how rings a split for a DuPhos ligand. Sections of the rin
 
 ### Differences from original
 AaronTools does not enforce Tolman's 2.28 Å M-L bond length. Of course, the user could provide structures with a 2.28 Å M-L bond length. AaronTools also uses structures provided by the user as-is, so substituents on the coordinating atoms are not rotated to minimize the cone angle. Tolman's formula also says to divide the sum of the cones for each substituent on the coordinating atom by 3. We assume this is because Tolman was working with phosphine ligands, so our method of averaging the cone angle for substituents on the coordinating atom(s) will give different results than the formula implies for ligands with more or less saturated coordinating atoms (e.g. N-heterocyclic carbenes). 
+
+# Condensed Fukui
+The condensed Fukui values are calculated by integrating the Fukui acceptor or donor functions over the Laguerre–Voronoi cells of each atom. The Laguerre–Voronoi cells differ from normal Voronoi cells in that they are larger for atoms with larger VDW radii relative to that of their neighbors. Where a Voronoi cell encompasses all points that have the smallest distance to one atom/node than any other, the Laguerre–Voronoi cells are partitioned based on the smallest d<sup>2</sup>-r<sup>2</sup>, where d is the distance from the point to an atom and r is the VDW radius of the atom. Below is a 2-D depiction of a Voronoi (left) and Laguerre-Voronoi (right) tessellation of a set of nodes from https://doi.org/10.1063/1.5086467:
+
+<img src="https://aip.scitation.org/na101/home/literatum/publisher/aip/journals/content/jcp/2019/jcp.2019.150.issue-15/1.5086467/20190418/images/large/1.5086467.figures.online.f1.jpeg"/>
+
+Note that the Laguerre-Voronoi cells are larger for circles with relatively small neighbors.
+
+Integration is done numerically using Gauss-Legendre quadrature for the radial component and Lebedev quadrature for the angular component.The integral gose out to 5 times the VDW radii of the atom by default. The condensed acceptor and donor values are normalized such that they add up to one. The condensed dual value is simply the difference between condensed acceptor and donor values.
