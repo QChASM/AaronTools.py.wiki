@@ -77,6 +77,8 @@ C:\Users\CoolUser\QChASM>git clone https://github.com/QChASM/AaronTools.py.git A
 * remove the '.py' from the end of the local path, or otherwise select a folder named AaronTools
 * click 'Clone'
 
+<img src="https://github.com/QChASM/AaronTools.py/blob/wiki-images/tutorials/github_desktop_install.png?raw=true"/>
+
 ==Environment setup==
 * On the taskbar, search "Edit environment variables for your account". This should bring up the environment variable settings. 
 * If the PYTHONPATH environment variable is not set:
