@@ -10,6 +10,8 @@ jinja2 - For parsing template files used in job submission routines
 
 pdfminer and pdfminer.six - The PDFparse command line script uses these to grab structures from PDF files. 
 
+matplotlib - Plotting simulated spectra (IR, Raman, UV/Vis, etc.)
+
 =Any OS, using pip=
 You may need to add your Python scripts directory to your <code>PATH</code> environment variable to use AaronTools command line scripts. Examples of setting environment variables can be found in the OS-dependent installation instructions. The scripts directory is typically in the same location as your python installation. One way to find this is by running:
 ```sh
