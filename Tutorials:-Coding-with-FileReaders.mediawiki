@@ -79,189 +79,603 @@ for struc in fr.all_geom:
 ```
 
 == Calculation Information ==
-The <code>just_geom</code> keyword controls whether the <code>FileReader</code> grabs more than the file's structure. Additional information will be stored as a dictionary in the <code>FileReader</code>'s <code>other</code> attribute. Below is a list of dictionary keys, what they are, and which of our file parsers can grab them. For QM output files, some information only usually gets printed for certain job types (<i>e.g.</i> most thermochemistry-related items can only come from frequency jobs).
+The <code>just_geom</code> keyword controls whether the <code>FileReader</code> grabs more than the file's structure.
+Additional information will be stored as a dictionary in the <code>FileReader</code>'s <code>other</code> attribute.
+This data can also be accessed by using the <code>FileReader</code> as if it was a dictionary (i.e. <code>fr["energy"]</code> instead of <code>fr.other["energy"]</code>).
+Below is a list of dictionary keys, what they are, and which of our file parsers can grab them.
+For QM output files, some information only usually gets printed for certain job types (<i>e.g.</i> most thermochemistry-related items can only come from frequency jobs).
 
 
-{| class="wikitable" 
-!colspan="8" | <code>FileReader.other</code> Dictionary Keys
+===CREST output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from CREST output
 |-
 ! scope="col" | key  
 ! scope="col" | description 
-! scope="col" | Gaussian output
-! scope="col" | ORCA output
-! scopy="col" | Psi4 output
-|-
-! scope="row" | energy 
-| electronic energy 
-| yes 
-| yes 
-| yes
-|-
-! scope="row" | E(*)
-| other energies (MPn, CC, etc.) 
-| yes 
-| yes 
-| yes
-|-
-! scope="row" | charge 
-| total charge of structure 
-| yes 
-| yes 
-| yes
-|-
-! scope="row" | multiplicity 
-| multiplicity of electronic state 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | frequency 
-| <code>Frequency</code> object 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | uv_vis
-| <code>ValenceExcitation</code> object 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | orbitals
-| <code>Orbitals</code> object 
-| no 
-| yes 
-| no 
-|-
-! scope="row" | mass 
-| mass of structure in kg 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | rotational_symmetry_number 
-| rotational symmetric number
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | rotational_temperature 
-| rotational constants in K 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | ZPVE 
-| zero-point energy correction 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | E_ZPVE 
-| sum of electronic energy and ZPVE 
-| yes 
-| no 
-| yes 
-|-
-! scope="row" | enthalpy 
-| sum of elec. energy and enthalpy 
-| yes 
-| yes 
-| yes 
-|-
-! scope="row" | free_energy 
-| sum of elec. energy and free energy correction 
-| yes (RRHO)
-| yes (Quasi-RRHO)
-| yes (RRHO)
-|-
-! scope="row" | hpmodes 
-| high-precision normal modes requested 
-| yes 
-| no 
-| no
 |-
 ! scope="row" | finished 
-| computation finished without error 
-| yes 
-| yes 
-| yes 
+| boolean for whether the job finished without error
 |-
-! scope="row" | archive 
-| Gaussian archive section 
-| yes 
-| no 
-| no
+! scope="row" | best_pop
+| population of the lowest energy structure
 |-
-! scope="row" | gradient 
-| current status of convergence criteria 
-| yes 
-| yes 
-| yes 
+! scope="row" | free_energy
+| free energy of the ensemble in E<sub>h</sub>
 |-
-! scope="row" | error 
-| type of error that caused job to terminate 
-| yes 
-| yes 
-| yes 
+! scope="row" | entropy
+| entropy of the ensemble
 |-
-! scope="row" | error_msg 
-| full error message 
-| yes 
-| yes 
-| yes 
+! scope="row" | avg_energy
+| average energy of the ensemble in E<sub>h</sub>
+|-
+! scope="row" | energy
+| energy of the lowest structure (E<sub>h</sub>)
 |-
 ! scope="row" | temperature
-| temperature 
-| yes 
-| yes 
-| yes 
+| temperature in K
 |-
-! scope="row" | solvent 
-| solvent used 
-| no 
-| no 
-| no
+! scope="row" | error
+| AaronTools error code if the job errored out
 |-
-! scope="row" | solvent_model 
-| implicit solvent model 
-| no 
-| no 
-| no
+! scope="row" | error_msg
+| error message if the job errored out
 |-
-! scope="row" | constraint 
-| frozen bonds 
-| no 
-| no 
-| no 
+! scope="row" | charge
+| charge of the system
 |-
-! scope="row" | footer 
-| input file footer 
-| no 
-| no 
-| no
+! scope="row" | multiplicity
+| spin multiplicity of the system
 |-
-! scope="row" | grid 
-| integration grid 
-| no 
-| no 
-| no 
+! scope="row" | finished
+| boolean for whether the job finished without error
 |-
-! scope="row" | emp_dispersion
-| empirical dispersion 
-| no 
-| no 
-| no
+! scope="row" | conformers
+| structures for all of the conformers CREST found
+|}
+
+
+===Gaussian output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from Gaussian output
 |-
-! scope="row" | method
-| functional and basis set 
-| no 
-| no 
-| no
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | energy 
+| energy of the system (E<sub>h</sub>); might be TD-DFT energy for TD-DFT jobs
+|-
+! scope="row" | charge
+| total charge of the system
+|-
+! scope="row" | multiplicity
+| spin multiplicity of the system
+|-
+! scope="row" | archive
+| archive entry of the computation
+|-
+! scope="row" | opt_steps
+| number of steps for geometry optimizations
+|-
+! scope="row" | ECP
+| elements that are using an effective core potential
+|-
+! scope="row" | gradient
+| optimization convergence status
+|-
+! scope="row" | params
+| coordinates that are used for geometry optimization
+|-
+! scope="row" | scf_energy
+| energy from SCF
+|-
+! scope="row" | E(TD-DF/TD-DFT)
+| energy from TD
+|-
+! scope="row" | E(method)
+| energy from the specified method after SCF
+|-
+! scope="row" | mass
+| mass of the system in kg
+|-
+! scope="row" | n_basis
+| number of basis functions
+|-
+! scope="row" | n_frozen
+| number of basis functions that are frozen
+|-
+! scope="row" | n_occupied_alpha
+| number of basis functions that occupied by alpha electrons
+|-
+! scope="row" | n_virtual_beta
+| number of basis functions that unoccupied by alpha electrons
+|-
+! scope="row" | n_virtual_beta
+| number of basis functions that unoccupied by beta electrons
+|-
+! scope="row" | hpmodes
+| boolean for whether `freq=HPModes` or equivalent was requested
+|-
+! scope="row" | frequency
+| <code>Frequency</code> object for the vibrational data
+|-
+! scope="row" | X_matrix
+| anharmonic vibrations X matrix
+|-
+! scope="row" | X0
+| anharmonic vibrations X<sub>0</sub>
+|-
+! scope="row" | uv_vis
+| <code>ValenceExciations</code> object for the excitation data
+|-
+! scope="row" | S^2 before
+| spin before annihilation
+|-
+! scope="row" | S^2 annihilated
+| spin after annihilation
+|-
+! scope="row" | temperature
+| temperature for thermochemistry in K
+|-
+! scope="row" | rotational_temperature
+| rotational constants in K
+|-
+! scope="row" | equilibrium_rotational_temperature
+| rotational constants in K from anharmonic frequency jobs
+|-
+! scope="row" | ground_rotational_temperature
+| rotational constants in K from anharmonic frequency jobs
+|-
+! scope="row" | centr_rotational_temperature
+| rotational constants in K from anharmonic frequency jobs
+|-
+! scope="row" | E_ZPVE
+| zero-point vibrational energy in E<sub>h</sub>
+|-
+! scope="row" | enthalpy
+| enthalpy in E<sub>h</sub>
+|-
+! scope="row" | free_energy
+| RRHO free energy in E<sub>h</sub>
+|-
+! scope="row" | ZPVE
+| zero-point vibrational energy correction to the electronic energy in E<sub>h</sub>
+|-
+! scope="row" | rotational_symmetry_number
+| rotational symmetry number
+|-
+! scope="row" | electric_potential
+| electric potential for each 
+|-
+! scope="row" | electric_field
+| electric field vector
+|-
+! scope="row" | optical_rotation_(number)
+| optical rotation at the given wavelength
+|-
+! scope="row" | full_point_group
+| point group
+|-
+! scope="row" | abelian_subgroup
+| Abelian subgroup of point group
+|-
+! scope="row" | concise_abelian_subgroup
+| concise Abelian subgroup of point group
+|-
+! scope="row" | forces
+| force vectors for each nucleus in E<sub>h</sub>/Bohr
+|-
+! scope="row" | X Charges
+| partial atomic charges calculated using X scheme (e.g., NBO)
+|-
+! scope="row" | error
+| AaronTools error code if the job errored out
+|-
+! scope="row" | error_msg
+| error message if the job errored out
 |-
 ! scope="row" | theory
-| <code>Theory</code> object 
-| yes  
-| no 
-| no
+| <code>Theory</code> object for this job type (might not be perfect)
+|-
+! scope="row" | finished
+| boolean for whether the job finished without error
+|}
+
+===Gaussian Formatted Checkpoint File===
+The keys for .fchk files are mostly the same as the labels in the .fchk file. 
+No string entries are parsed from .fchk files. 
+There is also an <code>orbitals</code> key with an <code>Orbitals</code> object.
+
+===NBO output===
+AaronTools can read multiple NBO files, including the .47 or .31 file along with a coefficient file (e.g., .36 files).
+
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from NBO output
+|-
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | ao_types 
+| type of each orbital
+|-
+! scope="row" | ao_atom_ndx 
+| index of the atom for each atomic orbital
+|-
+! scope="row" | nao_type 
+| description for the natural orbitals 
+|-
+! scope="row" | ao_occ 
+| orbital occupancies
+|-
+! scope="row" | ao_nrg 
+| orbital energies
+|-
+! scope="row" | Natural Charges 
+| partial atomic charges based on natural population analysis
+|-
+! scope="row" | core_occ
+| core occupancies
+|-
+! scope="row" | valence_occ
+| valence occupancies
+|-
+! scope="row" | rydberg_occ
+| Rydberg occupancies
+|-
+! scope="row" | wiberg_nao
+| Wiberg bond orders
+|-
+! scope="row" | wiberg_nao
+| Wiberg bond orders
+|-
+! scope="row" | shell_to_atom
+| maps each shell to an atom
+|-
+! scope="row" | momentum_label
+| angular momentum label for each atomic orbital
+|-
+! scope="row" | orbit_kinds
+| description for the orbitals (e.g., C 1-O 2 bond)
+|-
+! scope="row" | alpha_coefficients
+| orbital coefficients
+|-
+! scope="row" | funcs_per_shell
+| number of primitive functions in each shell
+|-
+! scope="row" | orbitals
+| <code>Orbitals</code> object
+|-
+! scope="row" | n_prim_per_shell
+| number of primitive functions in each shell
+|-
+! scope="row" | n_prim_per_shell
+| number of primitive functions in each shell
+|}
+
+
+===ORCA output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from ORCA output
+|-
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | energy 
+| energy of the system (E<sub>h</sub>)
+|-
+! scope="row" | scf_energy 
+| energy from SCF (E<sub>h</sub>) - might not include dispersion corrections
+|-
+! scope="row" | SOC CIS/TD root energy
+| TD energy for the specified root from a TD-DFT computation with SOC
+|-
+! scope="row" | CIS/TD root energy
+| TD energy for the specified root from a TD-DFT computation
+|-
+! scope="row" | X correlation energy
+| correlation energy from X method (e.g., MP2)
+|-
+! scope="row" | forces
+| force vectors for each atom in E<sub>h</sub>/Bohr
+|-
+! scope="row" | frequency
+| <code>Frequency</code> object for the vibrational modes
+|-
+! scope="row" | temperature
+| temperature for thermochemistry
+|-
+! scope="row" | mass
+| mass of the system in kg
+|-
+! scope="row" | charge
+| charge of the system
+|-
+! scope="row" | multiplicity
+| spin multiplicity of the system
+|-
+! scope="row" | rotational_symmetry_number
+| rotational symmetry number
+|-
+! scope="row" | ZPVE
+| zero-point energy correction in E<sub>h</sub>
+|-
+! scope="row" | enthalpy
+| enthalpy in E<sub>h</sub>
+|-
+! scope="row" | free_energy
+| free energy in E<sub>h</sub> (ORCA prints Quasi-RRHO)
+|-
+! scope="row" | rotational_temperature
+| rotational constants in K
+|-
+! scope="row" | full_point_group
+| point group
+|-
+! scope="row" | gradient
+| optimization convergence status
+|-
+! scope="row" | Löwdin Charges
+| partial atomic charges based on Löwdin population analysis
+|-
+! scope="row" | Mulliken Charges
+| partial atomic charges based on Mulliken population analysis
+|-
+! scope="row" | basis_set_by_ele
+| basis set parameters for each element
+|-
+! scope="row" | n_basis
+| number of basis functions
+|-
+! scope="row" | SOC GS stabilization energy
+| ground state stabilization due to SOC (E<sub>h</sub>)
+|-
+! scope="row" | soc x
+| X component of the SOC (cm<sup>-1</sup>)
+|-
+! scope="row" | soc y
+| Y component of the SOC (cm<sup>-1</sup>)
+|-
+! scope="row" | soc z
+| Z component of the SOC (cm<sup>-1</sup>)
+|-
+! scope="row" | soc (cm^-1)
+| magnitude of the SOC for each pair of roots from TD-DFT (cm<sup>-1</sup>)
+|-
+! scope="row" | uv_vis
+| <code>ValenceExciations</code> object for excitation data
+|-
+! scope="row" | alpha_coefficients
+| alpha molecular orbital coefficients
+|-
+! scope="row" | beta_coefficients
+| beta molecular orbital coefficients
+|-
+! scope="row" | alpha_nrgs
+| alpha molecular orbital energies
+|-
+! scope="row" | beta_nrgs
+| beta molecular orbital energies
+|-
+! scope="row" | alpha_occupancies
+| molecular orbital occupancies
+|-
+! scope="row" | beta_occupancies
+| molecular orbital occupancies
+|-
+! scope="row" | shell_to_atom
+| maps each basis set function to an atom index
+|-
+! scope="row" | n_alpha
+| number of alpha electrons
+|-
+! scope="row" | n_beta
+| number of beta electrons
+|-
+! scope="row" | opt_steps
+| number of optimization steps
+|-
+! scope="row" | ao_overlap
+| atomic orbital overlap matrix
+|-
+! scope="row" | finished
+| whether the job finished without error
+|-
+! scope="row" | error
+| AaronTools error code if the job errored out
+|-
+! scope="row" | error_msg
+| error message if the job errored out
+|-
+! scope="row" | orbitals
+| <code>Orbitals</code> object
+|}
+
+
+===Psi4 output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from Psi4 output
+|-
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | energy 
+| energy of the system (E<sub>h</sub>)
+|-
+! scope="row" | charge 
+| charge of the system
+|-
+! scope="row" | multiplicity 
+| spin multiplicity of the system
+|-
+! scope="row" | mass 
+| mass of the system (kg)
+|-
+! scope="row" | ZPVE 
+| zero-point energy correction (E<sub>h</sub>)
+|-
+! scope="row" | E_ZPVE 
+| zero-point energy (E<sub>h</sub>)
+|-
+! scope="row" | enthalpy 
+| enthalpy (E<sub>h</sub>)
+|-
+! scope="row" | free_energy 
+| RRHO free energy (E<sub>h</sub>)
+|-
+! scope="row" | rotational_symmetry_number 
+| rotational symmetry number
+|-
+! scope="row" | rotational_temperature 
+| rotational constants in K
+|-
+! scope="row" | frequency
+| <code>Frequency</code> object for the vibrational modes
+|-
+! scope="row" | finished
+| whether the job finished without error
+|-
+! scope="row" | gradient
+| geometry optimization convergence status
+|-
+! scope="row" | forces
+| force vector for each atom (E<sub>h</sub>/Bohr)
+|-
+! scope="row" | scf_energy
+| energy from SCF (E<sub>h</sub>/Bohr)
+|-
+! scope="row" | X correlation energy
+| correlation energy from method X (e.g., MP2)
+|-
+! scope="row" | full_point_group
+| point group
+|-
+! scope="row" | molecular_point_group
+| point group that Psi4 could take advantage of
+|-
+! scope="row" | uv_vis
+| <code>ValenceExciations</code> object for excitation data
+|-
+! scope="row" | error
+| AaronTools error job if the job errored out
+|-
+! scope="row" | error_msg
+| error message
+|}
+
+
+===Q-Chem output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from Q-Chem output
+|-
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | energy 
+| energy of the system (E<sub>h</sub>)
+|-
+! scope="row" | scf_energy 
+| SCF energy of the system (E<sub>h</sub>)
+|-
+! scope="row" | E(corr) 
+| correlation energy (E<sub>h</sub>)
+|-
+! scope="row" | full_point_group
+| point group
+|-
+! scope="row" | abelian_subgroup
+| Abelian point group subgroup
+|-
+! scope="row" | Mulliken Charges
+| partial atomic charges based on Mulliken population analysis
+|-
+! scope="row" | gradient
+| geometry optimization convergence status
+|-
+! scope="row" | frequency
+| <code>Frequency</code> object for vibrational data
+|-
+! scope="row" | temperature
+| temperature for thermochemistry
+|-
+! scope="row" | rotational_symmetry_number
+| rotational symmetry number
+|-
+! scope="row" | mass
+| mass of the system in kg
+|-
+! scope="row" | charge
+| net charge of the system
+|-
+! scope="row" | multiplicity
+| spin multiplicity of the system
+|-
+! scope="row" | uv_vis
+| <code>ValenceExciations</code> object for excitation data
+|-
+! scope="row" | forces
+| force on each atom in E<sub>h</sub>/Bohr (only parsed from analytic force computations)
+|-
+! scope="row" | finished
+| whether the job finished without error
+|-
+! scope="row" | error
+| AaronTools error code if the job errored out
+|}
+
+===SQM output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from SQM output
+|-
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | energy 
+| energy of the system (E<sub>h</sub>)
+|-
+! scope="row" | finished 
+| whether the job finished without error
+|-
+! scope="row" | error 
+| AaronTools error code if the job errored out (currently only UNKNOWN)
+|-
+! scope="row" | error_msg 
+| error message if the job errored out
+|}
+
+===XTB output===
+{| class="wikitable sortable" 
+!colspan="2" | <code>FileReader.other</code> Dictionary Keys from xTB output
+|-
+! scope="col" | key  
+! scope="col" | description 
+|-
+! scope="row" | energy 
+| energy of the system (E<sub>h</sub>)
+|-
+! scope="row" | error 
+| AaronTools error code if the job errored out
+|-
+! scope="row" | error_msg 
+| error message if the job errored out
+|-
+! scope="row" | finished 
+| whether the job finished without error
+|-
+! scope="row" | charge 
+| net charge of the system
+|-
+! scope="row" | multiplicity 
+| spin multiplicity of the system
+|-
+! scope="row" | ZPVE 
+| zero-point energy correction (E<sub>h</sub>)
+|-
+! scope="row" | free_energy 
+| free energy (E<sub>h</sub>)
+|-
+! scope="row" | temperature 
+| temperature for thermochemistry
+|-
+! scope="row" | frequency 
+| <code>Frequency</code> object for vibrational modes
 |}
