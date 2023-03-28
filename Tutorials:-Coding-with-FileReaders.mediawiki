@@ -8,13 +8,6 @@ from AaronTools.fileIO import FileReader
 
 fr = FileReader("benzene.log")
 ```
-Note that by default, FileReader will only read the last geometry and minimal other information from the output file.
-To read all information, invoke FileReader with just_geom=False:
-```python
-from AaronTools.fileIO import FileReader
-
-fr = FileReader("benzene.log", just_geom=False)
-```
 
 The file "benzene.log" will be read as a Gaussian output file because of the .log extension. Creating a Geometry from this FileReader is as simple as passing it to <code>Geometry</code>:
 ```python
