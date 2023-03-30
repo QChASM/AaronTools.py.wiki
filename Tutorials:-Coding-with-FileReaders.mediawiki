@@ -61,7 +61,7 @@ fr = FileReader("benzene.log", get_all=True, just_geom=False)
 ```
 
 == Multiple Structures ==
-The <code>get_all</code> keyword tells <code>FileReader</code> to store all the structures it finds while reading the file (''e.g.'' all steps in an optimization or an XYZ trajectory). These structures are stored in the <code>FileReader</code>'s <code>all_geom</code> attribute. This will be a list with one of the items being a list of atoms. Other items in the list are associated that structure (''i.e.'' a comment). With <code>get_all=False</code>, the <code>FileReader</code>'s only structure will be the last one in the file. 
+The <code>get_all</code> keyword tells <code>FileReader</code> to store all the structures it finds while reading the file (''e.g.'' all steps in an optimization or an XYZ trajectory). These structures are stored in the <code>FileReader</code>'s <code>all_geom</code> attribute. This will be a list of dictionaries, with one of the keys being <code>atoms</code> and the other being either <code>comment</code> or <code>data</code>, depending on the file format. The <code>data</code> key is used for QM output files, and stores whatever data has been parsed at the time the corresponding structure was read. The <code>comment</code> key is used for files that do not have computed data to parse (<i>e.g.</i>, XYZ or Mol files). With <code>get_all=False</code>, the <code>FileReader</code>'s only structure will be the last one in the file. 
 
 Below is sample code for turning each structure in a filereader into a <code>Geometry</code>:
 ```python
@@ -74,8 +74,7 @@ fr = FileReader('benzene.log', get_all=True)
 geom_list = []
 for struc in fr.all_geom:
     from item in struc:
-        if isinstance(item, list) and all([isinstance(x, Atom) for x in item]):
-            geom_list.append(Geometry(item))
+        geom_list.append(Geometry(item["atoms"]))
 ```
 
 == Calculation Information ==
